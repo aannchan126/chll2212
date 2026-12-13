@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="starry">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>研究所概念寓言館｜CHLL 2212 古文獻學概論</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+:root, [data-theme="starry"] {
+  --bg-page: linear-gradient(180deg, #000000 0%, #050d22 35%, #0c214a 72%, #163d7d 100%);
+  --bg-card: rgba(10, 22, 48, 0.80);
+  --bg-card-solid: #0c1b3a;
+  --bg-elevated: rgba(20, 39, 78, 0.86);
+  --bg-nav: rgba(3, 7, 18, 0.88);
+  --bg-quote: rgba(18, 54, 78, 0.48);
+  --bg-tip: rgba(66, 48, 18, 0.48);
+  --bg-prompt: rgba(24, 48, 92, 0.62);
+  --text-main: #eef3fb;
+  --text-muted: #a6bbd8;
+  --text-heading: #f8e4a8;
+  --accent: #7cc4ff;
+  --accent-strong: #f2c96b;
+  --border: rgba(135, 178, 240, 0.26);
+  --border-strong: rgba(242, 201, 107, 0.52);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+  --table-head-bg: #183668;
+  --table-head-text: #ffffff;
+  --table-zebra: rgba(255, 255, 255, 0.04);
+  --pill-bg: rgba(124, 196, 255, 0.15);
+  --pill-active-bg: #f2c96b;
+  --pill-active-text: #071024;
+  --success: #4ade80;
+  --danger: #f87171;
+  --star-opacity: 1;
+}
+
+[data-theme="paper"] {
+  --bg-page: linear-gradient(180deg, #f8f4ea 0%, #f1eadc 100%);
+  --bg-card: #fffdf8;
+  --bg-card-solid: #fffdf8;
+  --bg-elevated: #f5efe2;
+  --bg-nav: rgba(255, 252, 245, 0.95);
+  --bg-quote: #eef6f8;
+  --bg-tip: #fdf6e3;
+  --bg-prompt: #edf2f7;
+  --text-main: #1f2937;
+  --text-muted: #556275;
+  --text-heading: #1b365d;
+  --accent: #245c8f;
+  --accent-strong: #9c3d28;
+  --border: #d7cfc0;
+  --border-strong: #245c8f;
+  --shadow: 0 6px 20px rgba(30, 41, 59, 0.08);
+  --table-head-bg: #1b365d;
+  --table-head-text: #ffffff;
+  --table-zebra: #f8f5ee;
+  --pill-bg: #ebe4d5;
+  --pill-active-bg: #1b365d;
+  --pill-active-text: #ffffff;
+  --success: #15803d;
+  --danger: #b91c1c;
+  --star-opacity: 0;
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+  background: #000000;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Noto Serif TC', 'Source Han Serif TC', 'PMingLiU', serif;
+  background: transparent;
+  color: var(--text-main);
+  line-height: 1.8;
+  position: relative;
+  overflow-x: clip;
+  transition: color 0.35s ease;
+}
+
+/* Fixed full-viewport sky backdrop (works reliably on all desktop & mobile browsers) */
+#skyBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--bg-page);
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+
+/* Crisp HTML5 Canvas Starfield */
+#starCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--star-opacity);
+  transition: opacity 0.45s ease;
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.65rem 1.25rem;
+}
+.nav-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--text-heading);
+  font-weight: 900;
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+}
+.brand-badge {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 0.93rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+.nav-links a:hover {
+  background: var(--pill-bg);
+  color: var(--accent);
+}
+.nav-links a.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+}
+.theme-btn {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--pill-bg);
+  color: var(--text-heading);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.theme-btn:hover { transform: translateY(-1px); }
+
+/* Container */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.8rem 1.25rem 4rem;
+}
+
+/* Hero */
+.hero {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 2rem 2rem 1.7rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.8rem;
+  backdrop-filter: blur(8px);
+}
+.hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.95rem;
+  color: var(--text-heading);
+  letter-spacing: 0.04em;
+}
+.hero p.subtitle {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.meta-chip {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.84rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+
+/* Cards & Grid */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.8rem;
+}
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+  color: var(--text-main);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.nav-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+}
+.nav-card .card-icon { font-size: 1.65rem; margin-bottom: 0.4rem; }
+.nav-card h3 { margin: 0 0 0.35rem; color: var(--text-heading); font-size: 1.15rem; }
+.nav-card p { margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; }
+
+.section-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.6rem 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+.section-banner {
+  background: linear-gradient(90deg, #16315e 0%, #244e85 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 1rem 1.3rem;
+  margin-bottom: 1.1rem;
+}
+.section-banner h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+  color: #f8e4a8;
+}
+.section-banner p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #dbeafe;
+}
+
+h2.sec-title {
+  color: var(--text-heading);
+  border-bottom: 2px solid var(--border-strong);
+  padding-bottom: 0.35rem;
+  margin: 1.3rem 0 0.85rem;
+  font-size: 1.25rem;
+}
+h3.sub-title {
+  color: var(--accent);
+  margin: 1rem 0 0.45rem;
+  font-size: 1.08rem;
+}
+
+/* Callouts & Quote Boxes */
+.quote-box {
+  background: var(--bg-quote);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 0.9rem 0;
+}
+.tip-box {
+  background: var(--bg-tip);
+  border-left: 4px solid var(--accent-strong);
+  border-radius: 0 10px 10px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 0.9rem 0;
+}
+.prompt-box {
+  background: var(--bg-prompt);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin: 0.8rem 0 1rem;
+  font-weight: 600;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 0.9rem 0 1.2rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--table-head-bg);
+  color: var(--table-head-text);
+  font-weight: 700;
+}
+tbody tr:nth-child(even) { background: var(--table-zebra); }
+
+/* Pills / Filters / Search */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+.search-input {
+  flex: 1 1 260px;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.2rem;
+}
+.pill {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--pill-bg);
+  color: var(--text-main);
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: transparent;
+}
+
+/* Collapsible Toggle Button */
+.toggle-btn {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border: none;
+  padding: 0.55rem 1.15rem;
+  border-radius: 10px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+.toggle-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.collapsible-panel {
+  display: none;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border-strong);
+}
+.collapsible-panel.open { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Progress Tracker */
+.progress-bar-bg {
+  height: 12px;
+  background: var(--pill-bg);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 0.5rem 0 1rem;
+}
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  transition: width 0.35s ease;
+}
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.55rem;
+}
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.check-item input { width: 17px; height: 17px; accent-color: var(--accent-strong); cursor: pointer; }
+
+/* Essay paragraphs */
+.essay-p {
+  text-indent: 2em;
+  margin: 0.55rem 0;
+  text-align: justify;
+}
+.fable-text p {
+  text-indent: 2em;
+  margin: 0.75rem 0;
+  font-size: 1.03rem;
+  line-height: 1.95;
+}
+
+/* Back to top */
+.back-top {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 90;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--text-heading);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  box-shadow: var(--shadow);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.back-top.show { display: flex; }
+
+/* Games UI */
+.game-panel { display: none; }
+.game-panel.active { display: block; animation: fadeIn 0.25s ease; }
+.opt-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.97rem;
+  padding: 0.75rem 1rem;
+  margin: 0.45rem 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateX(3px); }
+.opt-btn.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--success); color: var(--text-main); font-weight: 700; }
+.opt-btn.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--danger); }
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+@media (max-width: 640px) { .match-grid { grid-template-columns: 1fr; } }
+.match-card {
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  margin-bottom: 0.55rem;
+  transition: all 0.18s ease;
+  font-size: 0.93rem;
+}
+.match-card.selected { border: 2px solid var(--accent-strong); background: var(--pill-bg); }
+.match-card.matched { opacity: 0.55; border-color: var(--success); background: rgba(34, 197, 94, 0.18); pointer-events: none; }
+.match-card.shake { border-color: var(--danger); background: rgba(239, 68, 68, 0.2); }
+
+/* Flashcard 3D */
+.flashcard-wrap { perspective: 1000px; max-width: 720px; margin: 1rem auto; }
+.flashcard {
+  min-height: 250px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s ease;
+  cursor: pointer;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 1.6rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: var(--shadow);
+}
+.fc-back { transform: rotateY(180deg); background: var(--bg-quote); }
+
+footer.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem 2.5rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  position: relative;
+  z-index: 1;
+}
+
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">CHLL 2212 古文獻學概論 <span class="brand-badge">Open Book</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="">🏠 首頁總覽</a>
+<a href="notes.html" class="">📖 溫習筆記</a>
+<a href="pastpaper.html" class="">📝 歷屆真題＆範文</a>
+<a href="predict.html" class="">🎯 預測十題</a>
+<a href="fables.html" class="active">🏮 概念寓言館</a>
+<a href="games.html" class="">🎮 互動小遊戲</a>
+<a href="podcast.html" class="">🎧 溫習 Podcast</a>
+      </nav>
+      <button id="themeToggle" class="theme-btn" type="button">📜 切換米白書卷</button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<section class="hero">
+  <h1>🏮 研究所概念寓言館（全 9 講・9 則原創寓言）</h1>
+  <p class="subtitle">為你挑選第 1–9 講最核心、最容易拿高分的研究所級專業概念，每講寫成一則不劇透的寓言故事。讀完故事先在心裡猜一猜，再點擊「揭曉背後專業概念與詳細解析」！</p>
+</section>
+<div class="pill-bar"><a class="pill" href="#fable1">寓言 一（第一講）</a><a class="pill" href="#fable2">寓言 二（第二講）</a><a class="pill" href="#fable3">寓言 三（第三講）</a><a class="pill" href="#fable4">寓言 四（第四講）</a><a class="pill" href="#fable5">寓言 五（第五講）</a><a class="pill" href="#fable6">寓言 六（第六講）</a><a class="pill" href="#fable7">寓言 七（第七講）</a><a class="pill" href="#fable8">寓言 八（第八講）</a><a class="pill" href="#fable9">寓言 九（第九講）</a></div>
+
+    <article class="section-card" id="fable1">
+      <div class="section-banner">
+        <h2>寓言 一：〈青燈下的活字典〉</h2>
+        <p>提示：本則寓言對應【第一講】的研究所程度專業概念——先讀故事猜猜看，別急著偷看答案哦！</p>
+      </div>
+      <div class="fable-text">
+        <p>古國有一座瀕海小邦，歷代相傳一套極為莊嚴的祭海大典。某年大旱，年輕的國君想重啟古禮祈雨，卻發現宮中藏書樓裡的竹簡早已被白蟻蛀得殘缺不全，只剩下幾句乾巴巴的條文，誰也說不清每一步該怎麼走。</p><p>老史官嘆道：「陛下，空有紙上的舊帳是不夠的。這套古禮要能成事，還得請城南那位九十歲的白髮老樂師出山——他年輕時親眼見過先王行禮，肚子裡裝著一整套活生生的記憶與口訣。」可惜，使者趕到城南時，老樂師已在前一夜仙逝。國君望著殘簡長嘆：「書不夠全，懂行的長輩也不在了，這古禮終究沒法證明呀！」</p><p>三百年後，這座小邦被大帝國併吞。帝國的新史官奉命重修禮制全書。他在書卷的頂端抄錄了前朝留下的官修典章，又在低兩格的位置，抄進了歷代大臣的奏摺、學者的評論與文人的閒談筆記。別人問他：「老樂師那樣的活人早已不在了，你怎麼還分兩格寫？」新史官笑著說：「活人會老死，但他們說過的話既然已經寫在紙上，我就把這些書面言論當成當年的長輩吧。」</p><p>又過了一百年，帝國皇帝下令把天下所有書卷彙編成一部前無古人的超級巨典，連半句口頭傳說都不再依靠，只收白紙黑字的書冊。這部巨典最初定名時，人們依然沿用了三百年前國君長嘆過的那兩個字——只是從那一天起，再也沒有人想起，這兩個字裡曾經住過一位會說話的白髮老人。</p>
+      </div>
+      <button class="toggle-btn" data-toggle-target="fableReveal1" data-open-text="🔼 隱藏概念與解析" data-close-text="🔍 揭曉背後專業概念與詳細解析">🔍 揭曉背後專業概念與詳細解析</button>
+      <div id="fableReveal1" class="collapsible-panel">
+        <div class="pill-bar" style="margin:0 0 0.8rem;">
+          <a class="pill" href="notes.html#lec1">📖 翻看第 1 講詳細筆記</a>
+          <a class="pill" href="games.html">🎮 去玩小遊戲鞏固</a>
+        </div>
+        <div class="quote-box">
+          <p style="margin:0 0 0.35rem;font-weight:700;color:var(--accent-strong);font-size:1.05rem;">🎓 背後專業概念：「文獻」詞義之歷史演變（由「典籍＋賢才」縮小為專指「典籍」）（第一講）</p>
+          <p style="margin:0;">在中國古文獻學導論中，「文獻」的詞義經歷了從廣義到狹義的縮小過程。最早見於《論語‧八佾》孔子感嘆杞、宋二國「文獻不足故也」，據鄭玄、朱熹、錢穆及董洪利解釋，「文」指歷史典籍，「獻」指博學多識、熟知掌故的賢才（相當於「活材料」）。到了元代馬端臨《文獻通考》，雖然形式上仍分「文」（頂格書本記載）與「獻」（低兩格名賢言論），但「獻」已轉為奏疏、評論等書面材料；至明成祖永樂二年（1404）編纂《永樂大典》，初名《文獻集成》，此時「文獻」已完全定型為專指書面典籍與文字資料。</p>
+        </div>
+        <h3 class="sub-title">🧩 故事情節 ↔ 專業概念精準對應表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:42%">故事情節</th><th>對應古文獻學專業概念與實例</th></tr></thead>
+            <tbody><tr><td><strong>殘缺竹簡 ＋ 九十歲白髮老樂師（活記憶）</strong></td><td>先秦《論語》原義：「文（典籍）」＋「獻（賢才／活材料）」缺一不可。</td></tr><tr><td><strong>頂格抄官修典章、低兩格抄奏摺與名流評論</strong></td><td>元代馬端臨《文獻通考》轉折期：「獻」已轉向書面文字材料。</td></tr><tr><td><strong>只收白紙黑字的超級巨典，沿用舊名卻忘了老人</strong></td><td>明代《永樂大典》初名《文獻集成》：「文獻」徹底縮小為專指典籍。</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+    
+    <article class="section-card" id="fable2">
+      <div class="section-banner">
+        <h2>寓言 二：〈藏書閣的木架難題〉</h2>
+        <p>提示：本則寓言對應【第二講】的研究所程度專業概念——先讀故事猜猜看，別急著偷看答案哦！</p>
+      </div>
+      <div class="fable-text">
+        <p>京城皇家藏書閣新上任了一位總管事。老閣主臨退休前叮囑他：「管書的最高境界，是要讓讀書人一走進書庫，看書架的排法就能看懂天下學問的源流與脈絡。」總管事牢記於心，把書庫整整齊齊地分成六大房間。</p><p>起初相安無事。可兩百年後，事情變了樣。原本只佔第一間房角落的「歷史傳記」越寫越多，堆得連門都推不開；相反，另外幾間放兵書、占卜、醫藥的房間卻因為戰火，空蕩蕩地只剩寥寥幾卷。新管事看著歪斜的書架發了愁：若死守祖宗的六間房規矩，一間擠爆、三間長草，根本沒法管理！於是他咬牙把史書獨立搬進大廳，又把冷清的幾間房合併成一間，從六間改成了四間大房。</p><p>又過了幾百年，天下流行起寫「隨筆」、「詩話」和「套書」，這些新玩意兒在四間大房裡都找不到老祖宗。管事們為了給它們找個落腳處，只好把沒有歸屬的書全都塞進第三間房裡那個原本專門放「治國合集」的櫃子；後來甚至連那幾個只剩一兩本書的老學派，也被一併掃進這個櫃子裡，免得空佔一整個木架。</p><p>有年輕書生來參觀，看著那個塞得滿滿當當、什麼都有的櫃子搖頭冷笑：「這櫃子裡的書簡直不倫不類！」老管事苦笑著拍拍他的肩：「孩子，你只看見了木架上的安排，卻忘了書本是實實在在佔地方的物件。我們既想理清學問的血脈，也得顧著屋子夠不夠放、架子平不平衡啊！」</p>
+      </div>
+      <button class="toggle-btn" data-toggle-target="fableReveal2" data-open-text="🔼 隱藏概念與解析" data-close-text="🔍 揭曉背後專業概念與詳細解析">🔍 揭曉背後專業概念與詳細解析</button>
+      <div id="fableReveal2" class="collapsible-panel">
+        <div class="pill-bar" style="margin:0 0 0.8rem;">
+          <a class="pill" href="notes.html#lec2">📖 翻看第 2 講詳細筆記</a>
+          <a class="pill" href="games.html">🎮 去玩小遊戲鞏固</a>
+        </div>
+        <div class="quote-box">
+          <p style="margin:0 0 0.35rem;font-weight:700;color:var(--accent-strong);font-size:1.05rem;">🎓 背後專業概念：目錄學「辨章學術，考鏡源流」與「現實需要」之間的分類張力（第二講）</p>
+          <p style="margin:0;">中國傳統目錄學的理想宗旨是「辨章學術，考鏡源流」（余嘉錫、鄭樵），但在實際編目過程中，圖書同時是佔據物理空間的物質藏品，分類必然受到「現實需要」的制約。余嘉錫《目錄學發微》指出書庫「分屋列架，各類不能過多亦不能過少」。正是因為史書劇增、諸子兵書方技減少，才促使西漢《七略》六分法演變為魏晉荀勖、李充及唐初《隋書‧經籍志》的「四分法」；也因新興文體湧現與舊學式微，才導致《隋志》、《四庫》合併類目、宋代新立詩文評類、清末張之洞別立「叢書部」成五分法。</p>
+        </div>
+        <h3 class="sub-title">🧩 故事情節 ↔ 專業概念精準對應表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:42%">故事情節</th><th>對應古文獻學專業概念與實例</th></tr></thead>
+            <tbody><tr><td><strong>看書架排法就懂天下學問脈絡</strong></td><td>目錄學最高宗旨：「辨章學術，考鏡源流」（類例既分，學術自明）。</td></tr><tr><td><strong>史書擠爆角落、兵書醫藥空蕩，六間房改四間房</strong></td><td>書籍數量消長促使《七略》六分法演變為《隋志》經史子集四分法。</td></tr><tr><td><strong>把無處安放的新文體與冷門學派全塞進同一個櫃子</strong></td><td>《隋志》與《四庫》基於現實需要將筆記、類書、墨名縱橫併入雜家類。</td></tr><tr><td><strong>書本佔地方，須顧及屋子與架子平衡</strong></td><td>余嘉錫「庋藏分屋列架，須顧及卷帙多寡」之論（2025/26 真題核心）。</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+    
+    <article class="section-card" id="fable3">
+      <div class="section-banner">
+        <h2>寓言 三：〈百味鼎的真意〉</h2>
+        <p>提示：本則寓言對應【第三講】的研究所程度專業概念——先讀故事猜猜看，別急著偷看答案哦！</p>
+      </div>
+      <div class="fable-text">
+        <p>戰國末年，有一位胸懷天下的御廚，眼見各國名廚各自偏執一味——有的只講清淡養生，有的只重猛火嚴鹽，有的專攻繁複禮宴，單獨吃起來各有千秋，卻始終無法滿足一整座大帝國萬民的胃口。於是他廣邀天下食客，取各家之長，以「調和鼎鼐、安邦養民」為核心火候，熬出了一道名為「百味鼎」的國宴名菜。</p><p>當時的宮廷食官品嚐後大為讚賞，特地為它在食譜中單獨立了一席，寫下評語：「此席出自朝廷議政之官，兼採各派精華，以治國大道貫穿全席；唯有後來浮誇無本的學徒亂學，才會煮成一鍋沒有章法的大雜燴。」</p><p>誰知幾百年過去，後來的廚房管事越來越懶。每逢遇到沒地方放的零嘴、野味、甚至外域傳來的點心，他們看「百味鼎」名字裡有個「百」字，便通通往這個盤子裡倒。久而久之，這道菜的盤子裡堆滿了毫不相干的剩菜與小吃。</p><p>到了近代，幾位大美食家打開這個盤子，皺著眉頭大罵：「什麼百味鼎！根本就是左拼右砌的剩菜垃圾桶，毫無原創廚藝可言，頂多算個保存食材的儲藏室！」還有人爭辯說：「它本來就是清淡派的分支，只是當年御廚犯了政治忌諱，食官才不敢把它放進清淡派裡！」</p><p>直到有一位細心的食史學者翻出最早的宮廷食譜，平靜地反駁道：「若食官真忌諱他的政治問題，大可直接把這道菜撤下不錄，何必特地立一席？你們之所以瞧不起它，是因為把後世廚師亂倒東西的『雜物盤』，當成了當年御廚用來治國的『調和之術』啊！」</p>
+      </div>
+      <button class="toggle-btn" data-toggle-target="fableReveal3" data-open-text="🔼 隱藏概念與解析" data-close-text="🔍 揭曉背後專業概念與詳細解析">🔍 揭曉背後專業概念與詳細解析</button>
+      <div id="fableReveal3" class="collapsible-panel">
+        <div class="pill-bar" style="margin:0 0 0.8rem;">
+          <a class="pill" href="notes.html#lec3">📖 翻看第 3 講詳細筆記</a>
+          <a class="pill" href="games.html">🎮 去玩小遊戲鞏固</a>
+        </div>
+        <div class="quote-box">
+          <p style="margin:0 0 0.35rem;font-weight:700;color:var(--accent-strong);font-size:1.05rem;">🎓 背後專業概念：《漢書‧藝文志》「雜家」之「治國之術」定義與後世變質（梁老師專題）（第三講）</p>
+          <p style="margin:0;">前人對「雜家」能否自成一家爭議頗多：蔣伯潛、傅斯年、馮友蘭貶抑其無創見、猶如類書；胡適與熊鐵基則主張其本屬道家（熊氏更以呂不韋、劉安有「政治問題」解釋劉向父子立雜家）。梁德華老師透過溯源《漢書‧藝文志》指出，《漢志》對雜家定義極清（出於議官、兼儒墨合名法、以「王治」貫穿），而「及蕩者為之，則漫羨而無所歸心」僅指末流弊病。援引李零「半學半術」觀點，雜家本是一種綜合各家之長的「治國之術」，完全可以成家；後世學者之所以誤認其「駁雜」，實乃受《隋志》、《四庫》將筆記、類書、佛道及墨名縱橫併入雜家類之影響所致。</p>
+        </div>
+        <h3 class="sub-title">🧩 故事情節 ↔ 專業概念精準對應表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:42%">故事情節</th><th>對應古文獻學專業概念與實例</th></tr></thead>
+            <tbody><tr><td><strong>御廚以「安邦養民」火候調和各派名廚之長</strong></td><td>《漢志》「雜家」定義：以「王治」為主導思想，「兼儒墨，合名法」的治國之術（張琦翔「調和」說）。</td></tr><tr><td><strong>唯有浮誇學徒亂學才會煮成無章法大雜燴</strong></td><td>《漢志》「及蕩者為之，則漫羨而無所歸心」乃針對末流，駁斥馮友蘭誤作本質。</td></tr><tr><td><strong>後世管事把零嘴、野味、外域點心全往盤裡倒</strong></td><td>《隋志》塞入筆記類書佛道、《四庫》併入墨名縱橫並擴為六屬，導致雜家變質。</td></tr><tr><td><strong>大美食家罵剩菜垃圾桶；另一人猜因政治忌諱才另立一席</strong></td><td>分別對應傅斯年／蔣伯潛之貶抑，與熊鐵基「政治問題說」（梁老師反駁：若忌諱大可存而不錄）。</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+    
+    <article class="section-card" id="fable4">
+      <div class="section-banner">
+        <h2>寓言 四：〈漂洋過海的古方〉</h2>
+        <p>提示：本則寓言對應【第四講】的研究所程度專業概念——先讀故事猜猜看，別急著偷看答案哦！</p>
+      </div>
+      <div class="fable-text">
+        <p>江南有一位酷愛收藏古琴譜的富商。某天，書販拿來兩本《廣陵散》琴譜兜售：第一本紙張雪白挺括、裝幀嶄新，卻是粗製濫造的市面翻印本，裡面把「挑弦」刻成了「跳弦」，富商照著彈出來，聽得滿堂賓客掩耳大笑；第二本紙頁泛黃，卻是前朝名師用三種古本細細比對、親筆朱砂批校的完整舊本。</p><p>老琴師告訴富商：「挑好譜，絕不是看它紙白版新，而是要看它有沒有缺頁刪節、有沒有名師精校、年代夠不夠久遠——說到底，要看它有沒有歷史文物價值、學術資料價值與藝術代表性。」</p><p>然而，最令中原琴師痛心的是，有一部失傳已久的十卷本《太古琴傳》，本土早在戰亂中亡佚，京城官府後來只能從零碎筆記裡拼湊出殘缺的八卷本。就在眾人以為再也見不到全貌時，一位出使東鄰島國的使者，竟在海外古寺裡發現了當年傳過去的十卷足本！原來東鄰的刻工對中原古譜抱持極大的敬畏，連發現底本有一兩處可疑字眼，都不敢憑私意妄改一筆，一絲不苟地照原樣翻刻保存了下來。</p><p>更奇妙的是，幾百年後，連現代印刷廠排印的暢銷琴歌集，也因為排版工人粗心，把作者原本精妙的「觸耳驚心」錯排成了「觸目驚心」，後來的編輯又沒查初版，自作聰明改成「刺耳驚心」，把原本的讚嘆改成了厭惡。直到研究者把從初刊到新版全部攤開比對，才終於還原了作者最初的心意。</p>
+      </div>
+      <button class="toggle-btn" data-toggle-target="fableReveal4" data-open-text="🔼 隱藏概念與解析" data-close-text="🔍 揭曉背後專業概念與詳細解析">🔍 揭曉背後專業概念與詳細解析</button>
+      <div id="fableReveal4" class="collapsible-panel">
+        <div class="pill-bar" style="margin:0 0 0.8rem;">
+          <a class="pill" href="notes.html#lec4">📖 翻看第 4 講詳細筆記</a>
+          <a class="pill" href="games.html">🎮 去玩小遊戲鞏固</a>
+        </div>
+        <div class="quote-box">
+          <p style="margin:0 0 0.35rem;font-weight:700;color:var(--accent-strong);font-size:1.05rem;">🎓 背後專業概念：古籍「善本」評定準則（三義與三性九條）、域外漢籍與古今版本學（第四講）</p>
+          <p style="margin:0;">版本學強調「讀書宜求善本」。清代張之洞《輶軒語》指出善本非紙白版新，而具「足本、精本、舊本」三義；當代《中國古籍善本書目》更確立「歷史文物性、學術資料性、藝術代表性」三性及九條標準。除本土舊本外，受漢文化影響的「域外漢籍」（朝鮮本、和刻本、越南本）常保存本土已佚或未刪節之佳本（如元辛文房《唐才子傳》十卷足本賴日本和刻本保存、南宋李壁注《王荊文公詩》賴朝鮮活字本保存倍數原注），且海外刻家態度嚴肅不妄改底本（如 1752 年日本翻刻《漢隸字源》）。此外，版本學同樣適用於現代文學（如張愛玲〈第一爐香〉「觸耳→觸目→刺耳」之版本變異）。</p>
+        </div>
+        <h3 class="sub-title">🧩 故事情節 ↔ 專業概念精準對應表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:42%">故事情節</th><th>對應古文獻學專業概念與實例</th></tr></thead>
+            <tbody><tr><td><strong>紙白版新卻把「挑弦」刻成「跳弦」引賓客大笑</strong></td><td>誤本貽笑之教訓（對應《顏氏家訓》蹲鴟誤羊、《石林燕語》釜誤金）。</td></tr><tr><td><strong>不看紙白版新，看無缺、精校、年代久與三大價值</strong></td><td>張之洞「善本三義」（足本、精本、舊本）與當代「三性九條」評定準則。</td></tr><tr><td><strong>本土只剩殘缺八卷，東鄰島國不妄改一字完整保存十卷足本</strong></td><td>域外漢籍兩大價值：保存本土失傳佳本（《唐才子傳》）與嚴肅覆刻不妄改（《漢隸字源》）。</td></tr><tr><td><strong>現代暢銷集從「觸耳驚心」錯排成「觸目」再妄改「刺耳」</strong></td><td>梁慕靈研究張愛玲〈第一爐香〉，證明版本學同樣適用於現代文學。</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+    
+    <article class="section-card" id="fable5">
+      <div class="section-banner">
+        <h2>寓言 五：〈流霞釀的秘密〉</h2>
+        <p>提示：本則寓言對應【第五講】的研究所程度專業概念——先讀故事猜猜看，別急著偷看答案哦！</p>
+      </div>
+      <div class="fable-text">
+        <p>山谷裡有一座傳承三百年的老酒坊，以名酒「流霞釀」聞名天下。然而近五十年來，釀出的酒卻越來越苦澀。老掌櫃嘆息道，祖傳秘方在數百年間被一代代學徒反覆手抄，早已走樣，卻沒人知道錯在哪裡。</p><p>年輕學徒阿明決心還原秘方。第一步，他先收起自己的聰明。他翻山越嶺向表親借來一本年代更久遠的秘方，兩本並排攤開，絕不憑主觀判誰對誰錯，只是像鏡子般用紅筆一絲不苟地照錄每一處字句異同。這套近乎機械的笨功夫，立刻抓出現行本漏抄了整整一行發酵步驟。但當兩本都同樣寫著「先煮後浸」時，這套方法就束手無策了。</p><p>第二步，阿明把舊本還了回去，把自己關在房裡將秘方從頭到尾誦讀數十遍，熟悉了先祖的語氣與押韻。他忽然眼睛一亮：前文四次寫著「凡草木入酒，皆先浸後煮」，卷末口訣也押「煮」字韻，唯獨中間顛倒寫成「先煮後浸」！單靠秘方前後文與體例互證，便揪出了破綻。</p><p>第三步，秘方裡還有一句怪話：「加三錢生鐵，則酒香溢谷。」兩本皆同，前後也無破綻。阿明走出酒坊，翻遍縣令日記、地方志與老藥師的醫書，終於在一本前朝詩人筆記裡讀到對方引用過秘方原文，寫的竟是「生桂」，老藥師醫書亦載流霞釀「以桂皮提香」。靠著散落在外的旁證，解開了「生鐵」之謎。</p><p>最後，秘方開頭寫原料須取「深山之泉」。所有抄本皆同，外面也無他書引用。阿明納悶：附近根本沒有「深山」，只有一座「淵山」。正當一籌莫展時，他忽然想起秘方抄成那年，開國皇帝名諱裡恰好有個「淵」字，天下百姓為避帝諱一律強制改「淵」為「深」！阿明提筆欲改時，老掌櫃慎重告誡：「孩子，這最後一步是最高妙的功夫，卻也是最危險的懸崖。沒有深厚學識作底氣而胡亂臆改，反而會把本來沒錯的東西改得面目全非啊！」</p>
+      </div>
+      <button class="toggle-btn" data-toggle-target="fableReveal5" data-open-text="🔼 隱藏概念與解析" data-close-text="🔍 揭曉背後專業概念與詳細解析">🔍 揭曉背後專業概念與詳細解析</button>
+      <div id="fableReveal5" class="collapsible-panel">
+        <div class="pill-bar" style="margin:0 0 0.8rem;">
+          <a class="pill" href="notes.html#lec5">📖 翻看第 5 講詳細筆記</a>
+          <a class="pill" href="games.html">🎮 去玩小遊戲鞏固</a>
+        </div>
+        <div class="quote-box">
+          <p style="margin:0 0 0.35rem;font-weight:700;color:var(--accent-strong);font-size:1.05rem;">🎓 背後專業概念：陳垣《校勘學釋例》「校法四例」（對校法、本校法、他校法、理校法）（第五講）</p>
+          <p style="margin:0;">現代史學大師陳垣解剖沈刻《元典章》，於《校勘學釋例》卷六系統提出古籍校勘四法：① 對校法（死校）：以同書祖本或別本機械對讀，只校異同不校是非，最穩當且凡校必先用之；② 本校法：以本書前後文義、文法、韻例、注文互證（如聞一多校《離騷》）；③ 他校法：以他書引文、類書或同時並載史料互校（如劉文典校《淮南子》、梁德華校《漢紀》）；④ 理校法：無古本可據時綜合義理、語言文字與歷史文化知識（如避諱）推理，陳垣警示「最高妙者此法，最危險者亦此法」（如陳垣考《南史》陶淵明避唐諱致誤）。</p>
+        </div>
+        <h3 class="sub-title">🧩 故事情節 ↔ 專業概念精準對應表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:42%">故事情節</th><th>對應古文獻學專業概念與實例</th></tr></thead>
+            <tbody><tr><td><strong>借表親舊本不判是非，紅筆機械照錄異同</strong></td><td>對校法（死校）：保存古本面目，凡校一書必須先行。</td></tr><tr><td><strong>熟讀秘方，據前後四處句式與韻腳糾正「先煮後浸」</strong></td><td>本校法：以本書前後文例與韻例互證（如聞一多《離騷校補》）。</td></tr><tr><td><strong>翻縣令日記、地方志與詩人筆記解開「生鐵／生桂」</strong></td><td>他校法：以他書引文與並載史料校本書（如劉文典、梁德華他校）。</td></tr><tr><td><strong>憑三百年前避皇帝「淵」字諱推理「深山→淵山」，掌櫃警示最危險</strong></td><td>理校法（綜合考證法）：結合歷史避諱推理，最高妙亦最危險（陳垣《史諱舉例》）。</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+    
+    <article class="section-card" id="fable6">
+      <div class="section-banner">
+        <h2>寓言 六：〈剪貼畫師的困局〉</h2>
+        <p>提示：本則寓言對應【第六講】的研究所程度專業概念——先讀故事猜猜看，別急著偷看答案哦！</p>
+      </div>
+      <div class="fable-text">
+        <p>古都裡有一群「剪貼畫師」。他們自己不畫整幅大畫，而是專門把前代名家的畫作剪下一朵花、一隻鶴、一片雲，按照「花卉、飛鳥、天象」分門別類貼進一本厚厚的圖冊裡，方便後來的文人寫詩作畫時隨時翻找現成素材。幾百年後，許多前代名畫都在戰火中燒毀了，人們竟靠著這些剪貼圖冊，拼湊出無數失傳名畫的珍貴片段，甚至還能靠它們修補現存名畫上的缺角。</p><p>然而，一位老鑑賞家卻鄭重提醒年輕弟子：「這圖冊固然是寶庫，但裡頭暗藏四個致命陷阱，絕不可盲信！」</p><p>第一個陷阱，是「二手轉貼串了行」：後來的畫師懶得找原作，直接從別人的剪貼冊再剪一次，結果不小心把西晉畫師的七夕夜景貼到了東漢畫師的春耕圖名下，害得後世歷史學家以為七夕傳說早在東漢就已流行。</p><p>第二個陷阱，是「隨意亂拼時空錯亂」：有位粗心的畫師把西漢畫家畫的戰車圖剪下一半，竟順手在旁邊接貼了一段東漢末年曹、袁大戰的畫面，西漢人怎可能畫得出幾百年後的戰役？</p><p>第三個陷阱，是「全憑腦袋硬背畫錯了」：有位畫師不翻原畫，憑記憶畫了一幅「唐太宗八月十五中秋節賞鏡圖」，查了正史才知道，原本明明是「唐玄宗八月五日千秋節」的故事！</p><p>第四個陷阱，是「反覆臨摹走了形」：圖冊原本畫得沒錯，但被後人翻印太多次，把古人在河面上漂浮禽蛋（「素卵」）的習俗，硬生生刻成了讓人摸不著頭腦的「素卯」。老鑑賞家嘆道：「剪貼冊只可作旁證，必須多方核對，否則極易上當！」</p>
+      </div>
+      <button class="toggle-btn" data-toggle-target="fableReveal6" data-open-text="🔼 隱藏概念與解析" data-close-text="🔍 揭曉背後專業概念與詳細解析">🔍 揭曉背後專業概念與詳細解析</button>
+      <div id="fableReveal6" class="collapsible-panel">
+        <div class="pill-bar" style="margin:0 0 0.8rem;">
+          <a class="pill" href="notes.html#lec6">📖 翻看第 6 講詳細筆記</a>
+          <a class="pill" href="games.html">🎮 去玩小遊戲鞏固</a>
+        </div>
+        <div class="quote-box">
+          <p style="margin:0 0 0.35rem;font-weight:700;color:var(--accent-strong);font-size:1.05rem;">🎓 背後專業概念：古類書的學術價值與引用類書校勘之「四大陷阱」（第六講）</p>
+          <p style="margin:0;">古類書（如《北堂書鈔》、《藝文類聚》、《初學記》、《太平御覽》、《冊府元龜》）是割裂古籍、分門抄撮的資料匯編，在查找史料、查找辭藻、輯佚與校勘上價值極大。但正如朱一新《無邪堂答問》與劉文典《三餘札記》警示類書引文「實不可盡恃」，引用類書校勘必須嚴防四大陷阱：① 轉引致誤（《藝文類聚》將西晉《風土記》七夕注文竄入東漢《四民月令》）；② 隨意刪節拼合（《太平御覽》引西漢《新序》竟提及曹操破袁紹）；③ 憑記憶寫錯（《淵鑒類函》訛唐玄宗八月五日千秋節為唐太宗中秋節）；④ 流傳翻刻致誤（《藝文類聚》「素卵」訛作「素卯」）。</p>
+        </div>
+        <h3 class="sub-title">🧩 故事情節 ↔ 專業概念精準對應表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:42%">故事情節</th><th>對應古文獻學專業概念與實例</th></tr></thead>
+            <tbody><tr><td><strong>剪下名畫片段分類貼冊，戰火後靠它拼出失傳名畫與修補缺角</strong></td><td>類書「割裂抄撮」之性質，以及查找辭藻、輯佚與校勘四大利用。</td></tr><tr><td><strong>二手轉貼把西晉夜景貼到東漢名下，誤導史家</strong></td><td>陷阱一：轉引致誤（《藝文類聚》竄亂《風土記》於《四民月令》下）。</td></tr><tr><td><strong>西漢戰車圖竟接貼東漢末曹袁大戰</strong></td><td>陷阱二：隨意編輯拼合（《太平御覽》引西漢劉向《新序》竟見曹操袁紹）。</td></tr><tr><td><strong>憑記憶把玄宗八月五日千秋節畫成太宗中秋節</strong></td><td>陷阱三：憑記憶寫錯資料（清《淵鑒類函》訛誤例）。</td></tr><tr><td><strong>反覆翻印把漂浮「素卵」刻成「素卯」</strong></td><td>陷阱四：流傳翻刻致誤（《藝文類聚》「素卯」當據《初學記》正為「素卵」）。</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+    
+    <article class="section-card" id="fable7">
+      <div class="section-banner">
+        <h2>寓言 七：〈地底的銅鐘與紙上的傳說〉</h2>
+        <p>提示：本則寓言對應【第七講】的研究所程度專業概念——先讀故事猜猜看，別急著偷看答案哦！</p>
+      </div>
+      <div class="fable-text">
+        <p>古國學界曾掀起一場激烈的「懷疑風暴」。學者們翻著歷代抄來抄去的紙本史書，覺得裡面矛盾百出：有人說開國戰役發生在甲年，有人說晚了一百多年；有人指著一部流傳千年的哲人語錄斷言：「這一定是幾百年後的後人偽造的！」雙方在書齋裡吵得面紅耳赤，因為大家手裡拿的，全都是經過無數代人反覆轉抄、外形遠遠晚於原創年代的「二手紙本」。</p><p>某年秋天，一場暴雨沖開了郊外一座兩千年前封存的古墓。考古隊從地底抬出了一口鑄於開國當年的青銅大鐘，和幾捆未經後世任何人觸碰過的戰國竹簡。一位眼光敏銳的大師走進墓坑，撫摸著銅鐘上的銘文說道：「凡一時代之學問，必有新材料與新問題。如今我們除了紙上的舊書，更得到了地底的實物！讓地底的實物與紙上的文字互相對質印證，許多千古懸案就能迎刃而解！」</p><p>果然，奇蹟接連發生。銅鐘上清清楚楚刻著開國大戰那天黎明的天象，天文學家一算，瞬間終結了四十四種年代爭論；古墓竹簡裡竟藏著那部哲人語錄的早期抄本，裡面根本沒有後世本裡「反對仁義」的激烈字眼，還替幾部被冤枉了數百年的古兵書與家訓平反昭雪；更有另一批竹簡，寫著連官方史書都沒記載過的民間歌謠版本，用字竟比流傳至今的官本還要傳神！</p><p>只是，大師也冷靜地補了一句：「地底寶物雖是最真實的第一手見證，但埋了兩千年，竹簡斷裂殘缺、古字難認，絕不能因此就丟掉紙上的傳世舊書。唯有地上與地下兩相參證，才是治學的正道。」</p>
+      </div>
+      <button class="toggle-btn" data-toggle-target="fableReveal7" data-open-text="🔼 隱藏概念與解析" data-close-text="🔍 揭曉背後專業概念與詳細解析">🔍 揭曉背後專業概念與詳細解析</button>
+      <div id="fableReveal7" class="collapsible-panel">
+        <div class="pill-bar" style="margin:0 0 0.8rem;">
+          <a class="pill" href="notes.html#lec7">📖 翻看第 7 講詳細筆記</a>
+          <a class="pill" href="games.html">🎮 去玩小遊戲鞏固</a>
+        </div>
+        <div class="quote-box">
+          <p style="margin:0 0 0.35rem;font-weight:700;color:var(--accent-strong);font-size:1.05rem;">🎓 背後專業概念：王國維「二重證據法」、太田辰夫「同時／後時資料」與出土文獻三大貢獻（第七講）</p>
+          <p style="margin:0;">陳寅恪強調掌握新材料以求「預流」；王國維於《古史新證》提出「二重證據法」，主張以「地下之新材料」（甲骨、金文、簡帛）與「紙上之材料」（傳世文獻）互相釋證，走出過度疑古。日本學者太田辰夫更將文獻分為「同時資料」（內容與外形文字同時代產生之第一手資料，如甲骨金文手稿）與「後時資料」（經轉寫轉刊之傳世文獻）。出土文獻多屬同時資料或近時抄本，在「判是非」（郭店楚簡《老子》無「絕仁棄義」、《利簋》定武王伐紂於公元前 1046 年）、「補空白」（敦煌《雲謠集》、阜陽與安大簡《詩經》「葛藟豐之」）及「辨真偽」（定縣／阜陽漢簡平反《孔子家語》、銀雀山漢簡平反《六韜》）上立下奇功。</p>
+        </div>
+        <h3 class="sub-title">🧩 故事情節 ↔ 專業概念精準對應表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:42%">故事情節</th><th>對應古文獻學專業概念與實例</th></tr></thead>
+            <tbody><tr><td><strong>紙本經無數轉抄、外形晚於原創年代 vs 封存兩千年鑄於當年的銅鐘</strong></td><td>太田辰夫「後時資料」vs「同時資料」理論。</td></tr><tr><td><strong>讓地底實物與紙上文字互相對質印證</strong></td><td>王國維《古史新證》「二重證據法」（陳寅恪「預流」說）。</td></tr><tr><td><strong>銅鐘天象終結 44 說之爭；竹簡無「反對仁義」字眼</strong></td><td>利用一：判別是非（西周《利簋》定前 1046 年、郭店楚簡《老子》）。</td></tr><tr><td><strong>竹簡藏官方未載民間歌謠且用字更傳神</strong></td><td>利用二：填補空白（阜陽漢簡、安大簡《詩經》〈樛木〉「豐之」勝「荒之」）。</td></tr><tr><td><strong>為被冤枉數百年的兵書與家訓平反昭雪</strong></td><td>利用三：考辨真偽（定縣／阜陽漢簡平反《孔子家語》、銀雀山漢簡平反《六韜》）。</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+    
+    <article class="section-card" id="fable8">
+      <div class="section-banner">
+        <h2>寓言 八：〈兩座抄書樓〉</h2>
+        <p>提示：本則寓言對應【第八講】的研究所程度專業概念——先讀故事猜猜看，別急著偷看答案哦！</p>
+      </div>
+      <div class="fable-text">
+        <p>歷史上曾有兩座舉世聞名的「大書樓」，兩位樓主都發願要把天下最重要的經史子集完整彙集保存起來，免得單行小書散落失傳。</p><p>第一座書樓是盛世帝王動用國庫建成的。皇帝徵集了天下上萬種書，請來兩千八百多位抄手日夜抄寫，整整抄出七套分藏南北七閣，規模空前絕後，確實救下了不少後來失傳的孤本。可是，皇帝私下給館臣下了一道密旨：凡是對本朝先祖不敬的書，一律燒毀（前前後後毀了三千多種）；凡是書裡有「斥責北族」的激烈詩句，抄手必須親手改字！結果，一首傳誦千古的英雄詞作，在樓裡不同書冊中竟被改出了三種軟綿綿的怪樣子。後來的文學家走進這座金碧輝煌的書樓，氣憤地說：「最陰險的還不是燒書，而是悄悄改掉了古人的文章，讓後人以為古人從來沒有骨氣！」</p><p>一百多年後，一位出版家在戰亂頻仍的年代建起了第二座大書樓。他沒有帝王的財力，卻用了一種全新的辦法：他四處向藏書家借來宋元明三朝最珍貴的善本，絕不雇人重抄，更不改動古人一字，而是直接用現代石印照相技術「原樣影印」，只略略縮小版框而不併頁，裝訂得小巧雅觀、字大悅目，還定出平易近人的預約價格讓讀書人買得起。</p><p>幾十年過去，學者們要校勘古書、出版新式標點本時，幾乎不約而同地繞開了第一座金碧輝煌的帝王書樓，紛紛走進了第二座樸實無華的影印書樓。</p>
+      </div>
+      <button class="toggle-btn" data-toggle-target="fableReveal8" data-open-text="🔼 隱藏概念與解析" data-close-text="🔍 揭曉背後專業概念與詳細解析">🔍 揭曉背後專業概念與詳細解析</button>
+      <div id="fableReveal8" class="collapsible-panel">
+        <div class="pill-bar" style="margin:0 0 0.8rem;">
+          <a class="pill" href="notes.html#lec8">📖 翻看第 8 講詳細筆記</a>
+          <a class="pill" href="games.html">🎮 去玩小遊戲鞏固</a>
+        </div>
+        <div class="quote-box">
+          <p style="margin:0 0 0.35rem;font-weight:700;color:var(--accent-strong);font-size:1.05rem;">🎓 背後專業概念：清代《四庫全書》與民國《四部叢刊》在編纂方法與版本價值上之根本分野（第八講）</p>
+          <p style="margin:0;">清乾隆官修《四庫全書》（收約 3,460 種、分藏北四閣南三閣）雖為古代最大叢書且具存舊之功，但因採用「人工手抄」既多訛誤，又貫徹清廷政治意圖：禁毀書籍逾 3,100 種，更肆意刪改古書原文（如岳飛〈滿江紅〉「胡虜肉」在《四庫》內被改成三種不同面貌），遭魯迅〈病後雜談之餘〉痛批。反觀民國張元濟輯印《四部叢刊》（收 477 種），以現代「石印」直接影印宋元明善本，具備張氏所言「七善」（皆要籍、存原貌、廣借秘帙、省時、冊小字大、版型劃一、廉價預約），完整保存古籍原真，故今人整理古籍多奉《四部叢刊》為底本。</p>
+        </div>
+        <h3 class="sub-title">🧩 故事情節 ↔ 專業概念精準對應表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:42%">故事情節</th><th>對應古文獻學專業概念與實例</th></tr></thead>
+            <tbody><tr><td><strong>帝王動員 2,841 名抄手抄成七套分藏南北七閣，救下不少孤本</strong></td><td>清乾隆《四庫全書》四步編纂、北四閣與南三閣及「存舊之功」。</td></tr><tr><td><strong>燒毀三千多種書，英雄詞作被不同抄手改出三種怪樣子，文學家痛批</strong></td><td>《四庫》禁毀 3,100 餘種、岳飛〈滿江紅〉三改與魯迅《且介亭雜文》批評。</td></tr><tr><td><strong>借宋元明善本不重抄不改字，直接石印影印、冊小字大、廉價預約</strong></td><td>民國張元濟《四部叢刊》之石印影印法與〈刊行啟〉「七善」。</td></tr><tr><td><strong>後世校勘出版皆繞開第一座，奉第二座為底本</strong></td><td>《四庫》手抄刪改 vs《四部叢刊》影印存真之版本價值分野。</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+    
+    <article class="section-card" id="fable9">
+      <div class="section-banner">
+        <h2>寓言 九：〈巨樹之下的小草〉</h2>
+        <p>提示：本則寓言對應【第九講】的研究所程度專業概念——先讀故事猜猜看，別急著偷看答案哦！</p>
+      </div>
+      <div class="fable-text">
+        <p>人們總以為，森林裡的野花小草之所以滅絕，全都是因為山火、洪水或砍伐。可老林學家卻搖頭說：「有時候，在風調雨順的太平盛世裡，野花死得比戰亂時期還慘——只要森林裡長出了一棵枝繁葉茂、遮天蔽日的『巨樹』。」</p><p>這座古書之林正是如此。兩漢時期，林子裡原本長滿了十幾種各具特色的經學小花，你開你的、我開我的。直到一位學貫古今的大師出現，他把所有花草的養分全吸收進來，種出了一棵融會百家的參天巨樹；幾百年後，朝廷又在林子正中央立了一座官方認定的「標準巨木」，規定天下讀書人考試只認這棵樹。從此，沒人再去澆灌樹蔭底下那些古老的小花小草，不到幾代，數十百家的舊花竟無聲無息地全數枯萎滅絕了。</p><p>又過了數百年，一群熱心的植物學家決心讓這些絕種的古花復活。他們在林子裡到處尋找殘留的種子——有的沾在百科圖冊裡，有的夾在正史傳記和古人注腳裡，有的藏在地方縣志、字典、雜抄筆記和石碑拓片裡，甚至還得坐船去海外島國把流失的標本帶回來。</p><p>可復活的過程處處是坑：有一種花明明是同一株，卻有四個不同名字，粗心的專家竟把它割裂成兩盆來種；有七種完全不同的食譜草都簡稱同一個名字，差點被混進同一個花盆；還有幾位前輩太輕信一本早已把標籤貼亂了的二手雜鈔冊，結果把甲花的種子種進了乙花的盆裡，鬧出了大笑話！老林學家嘆道：「讓古花重生固然功德無量，但若不細心核對名實與來源，反而會造出四不像啊！」</p>
+      </div>
+      <button class="toggle-btn" data-toggle-target="fableReveal9" data-open-text="🔼 隱藏概念與解析" data-close-text="🔍 揭曉背後專業概念與詳細解析">🔍 揭曉背後專業概念與詳細解析</button>
+      <div id="fableReveal9" class="collapsible-panel">
+        <div class="pill-bar" style="margin:0 0 0.8rem;">
+          <a class="pill" href="notes.html#lec9">📖 翻看第 9 講詳細筆記</a>
+          <a class="pill" href="games.html">🎮 去玩小遊戲鞏固</a>
+        </div>
+        <div class="quote-box">
+          <p style="margin:0 0 0.35rem;font-weight:700;color:var(--accent-strong);font-size:1.05rem;">🎓 背後專業概念：古籍散佚的特別原因（「集大成書籍出現」）與輯佚學七大來源、三大陷阱（第九講）</p>
+          <p style="margin:0;">除牛弘五厄、胡應麟十厄及統治者禁燬、戰亂、水火災外，古書散佚還有一個極為特別的學術原因——「集大成性質書籍的出現」：東漢鄭玄遍注群經，致兩漢今古文各家舊說不行（皮錫瑞說）；唐太宗命孔穎達撰《五經正義》頒行科舉，致漢以來數十百家古注盡廢（元戈直說）。後世學者為恢復舊典，遂從類書、史書、古注、地志、字書、雜鈔、金石七大來源（及海外《佚存》《古逸》）進行輯佚，惟須嚴防三大陷阱：① 同書異名、異書同名（嚴可均割裂《別錄》與書錄、七種《食經》）；② 同人異名、異人同名；③ 輯佚源文獻有誤（《御覽》誤引謝承書、道藏本《意林》錯亂《傅子》《中論》《物理論》致孫星衍、黃奭誤輯）。</p>
+        </div>
+        <h3 class="sub-title">🧩 故事情節 ↔ 專業概念精準對應表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:42%">故事情節</th><th>對應古文獻學專業概念與實例</th></tr></thead>
+            <tbody><tr><td><strong>太平盛世長出融會百家的參天巨樹與官方標準巨木，樹下古花全枯萎</strong></td><td>古書散佚特別原因：東漢鄭玄遍注群經、唐孔穎達《五經正義》致舊注盡廢。</td></tr><tr><td><strong>從百科圖冊、正史、古人注腳、縣志、字典、雜鈔、石碑與海外找種子</strong></td><td>輯佚七大資料來源（類書、史書、古注、地志、字書、雜鈔、金石）與海外存佚。</td></tr><tr><td><strong>同一株花因異名被割裂成兩盆；七種草簡稱同名混進一盆</strong></td><td>輯佚陷阱一：同書異名（嚴可均割裂劉向《別錄》）與異書同名（七種《食經》）。</td></tr><tr><td><strong>輕信標籤貼亂的二手雜鈔冊，把甲花種進乙花盆</strong></td><td>輯佚陷阱三：源文獻有誤（孫星衍、黃奭輕信錯亂的《意林》誤輯《物理論》）。</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+    
+
+  <!-- PAGE_PAGER_START -->
+<div class="section-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;padding:1.1rem 1.4rem;">
+  <a class="toggle-btn" style="text-decoration:none;" href="predict.html">← 上一頁：🎯 2026 預測十題</a>
+  <a class="toggle-btn" style="text-decoration:none;" href="games.html">下一頁：🎮 互動溫習小遊戲 →</a>
+</div>
+<!-- PAGE_PAGER_END -->
+
+  </main>
+
+  <button id="backTop" class="back-top" title="回到頂部" aria-label="回到頂部">↑</button>
+  <footer class="site-footer">
+    CHLL 2212A 古文獻學概論（梁德華博士）｜2026 期終 Open Book 考試專屬溫習網站
+  </footer>
+  <script>
+(function() {
+  const savedTheme = localStorage.getItem('chll2212_theme') || 'starry';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+
+  function updateThemeBtn() {
+    const btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    const cur = document.documentElement.getAttribute('data-theme');
+    btn.textContent = cur === 'starry' ? '📜 切換米白書卷' : '🌌 切換深藍星空';
+  }
+
+  function initStarfield() {
+    if (!document.getElementById('skyBackdrop')) {
+      const bg = document.createElement('div');
+      bg.id = 'skyBackdrop';
+      document.body.prepend(bg);
+    }
+    let canvas = document.getElementById('starCanvas');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.id = 'starCanvas';
+      document.body.prepend(canvas);
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let stars = [];
+    let meteors = [];
+
+    function resize() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = Math.max(140, Math.min(240, Math.floor((w * h) / 6500)));
+      const palette = ['#ffffff', '#ffffff', '#e0f2fe', '#dbeafe', '#fef3c7'];
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.55,
+        baseAlpha: Math.random() * 0.55 + 0.4,
+        speed: Math.random() * 0.022 + 0.008,
+        phase: Math.random() * Math.PI * 2,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        bright: Math.random() > 0.84
+      }));
+    }
+
+    function spawnMeteor() {
+      if (meteors.length >= 2) return;
+      meteors.push({
+        x: Math.random() * w * 0.8 + w * 0.1,
+        y: Math.random() * h * 0.35,
+        len: Math.random() * 90 + 60,
+        vx: -(Math.random() * 6 + 6),
+        vy: Math.random() * 3.5 + 2.5,
+        alpha: 1
+      });
+    }
+
+    let frame = 0;
+    function draw() {
+      frame++;
+      const isStarry = document.documentElement.getAttribute('data-theme') !== 'paper';
+      if (isStarry) {
+        ctx.clearRect(0, 0, w, h);
+
+        // Soft glowing stars
+        for (const s of stars) {
+          const twinkle = 0.5 + 0.5 * Math.sin(frame * s.speed + s.phase);
+          const alpha = Math.min(1, s.baseAlpha * (0.55 + 0.55 * twinkle));
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (s.bright) {
+            ctx.globalAlpha = alpha * 0.32;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r * 3.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Occasional gentle shooting star
+        if (Math.random() < 0.0045) spawnMeteor();
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 8, m.y - m.vy * 8);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${m.alpha})`);
+          grad.addColorStop(1, 'rgba(124, 196, 255, 0)');
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m.x - m.vx * 8, m.y - m.vy * 8);
+          ctx.stroke();
+          m.x += m.vx;
+          m.y += m.vy;
+          m.alpha -= 0.018;
+          if (m.alpha <= 0 || m.x < -100 || m.y > h + 100) meteors.splice(i, 1);
+        }
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    draw();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initStarfield();
+    updateThemeBtn();
+
+    const btn = document.getElementById('themeToggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const next = cur === 'starry' ? 'paper' : 'starry';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('chll2212_theme', next);
+        updateThemeBtn();
+      });
+    }
+
+    const topBtn = document.getElementById('backTop');
+    if (topBtn) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 320) topBtn.classList.add('show');
+        else topBtn.classList.remove('show');
+      });
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    document.querySelectorAll('[data-toggle-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-toggle-target'));
+        if (!target) return;
+        const isOpen = target.classList.toggle('open');
+        const openTxt = btn.getAttribute('data-open-text') || '🔼 收起內容';
+        const closeTxt = btn.getAttribute('data-close-text') || '🔽 展開內容';
+        btn.textContent = isOpen ? openTxt : closeTxt;
+      });
+    });
+  });
+})();
+
+</script>
+  
+</body>
+</html>

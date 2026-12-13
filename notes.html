@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="starry">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>溫習筆記館｜CHLL 2212 古文獻學概論</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+:root, [data-theme="starry"] {
+  --bg-page: linear-gradient(180deg, #000000 0%, #050d22 35%, #0c214a 72%, #163d7d 100%);
+  --bg-card: rgba(10, 22, 48, 0.80);
+  --bg-card-solid: #0c1b3a;
+  --bg-elevated: rgba(20, 39, 78, 0.86);
+  --bg-nav: rgba(3, 7, 18, 0.88);
+  --bg-quote: rgba(18, 54, 78, 0.48);
+  --bg-tip: rgba(66, 48, 18, 0.48);
+  --bg-prompt: rgba(24, 48, 92, 0.62);
+  --text-main: #eef3fb;
+  --text-muted: #a6bbd8;
+  --text-heading: #f8e4a8;
+  --accent: #7cc4ff;
+  --accent-strong: #f2c96b;
+  --border: rgba(135, 178, 240, 0.26);
+  --border-strong: rgba(242, 201, 107, 0.52);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+  --table-head-bg: #183668;
+  --table-head-text: #ffffff;
+  --table-zebra: rgba(255, 255, 255, 0.04);
+  --pill-bg: rgba(124, 196, 255, 0.15);
+  --pill-active-bg: #f2c96b;
+  --pill-active-text: #071024;
+  --success: #4ade80;
+  --danger: #f87171;
+  --star-opacity: 1;
+}
+
+[data-theme="paper"] {
+  --bg-page: linear-gradient(180deg, #f8f4ea 0%, #f1eadc 100%);
+  --bg-card: #fffdf8;
+  --bg-card-solid: #fffdf8;
+  --bg-elevated: #f5efe2;
+  --bg-nav: rgba(255, 252, 245, 0.95);
+  --bg-quote: #eef6f8;
+  --bg-tip: #fdf6e3;
+  --bg-prompt: #edf2f7;
+  --text-main: #1f2937;
+  --text-muted: #556275;
+  --text-heading: #1b365d;
+  --accent: #245c8f;
+  --accent-strong: #9c3d28;
+  --border: #d7cfc0;
+  --border-strong: #245c8f;
+  --shadow: 0 6px 20px rgba(30, 41, 59, 0.08);
+  --table-head-bg: #1b365d;
+  --table-head-text: #ffffff;
+  --table-zebra: #f8f5ee;
+  --pill-bg: #ebe4d5;
+  --pill-active-bg: #1b365d;
+  --pill-active-text: #ffffff;
+  --success: #15803d;
+  --danger: #b91c1c;
+  --star-opacity: 0;
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+  background: #000000;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Noto Serif TC', 'Source Han Serif TC', 'PMingLiU', serif;
+  background: transparent;
+  color: var(--text-main);
+  line-height: 1.8;
+  position: relative;
+  overflow-x: clip;
+  transition: color 0.35s ease;
+}
+
+/* Fixed full-viewport sky backdrop (works reliably on all desktop & mobile browsers) */
+#skyBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--bg-page);
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+
+/* Crisp HTML5 Canvas Starfield */
+#starCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--star-opacity);
+  transition: opacity 0.45s ease;
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.65rem 1.25rem;
+}
+.nav-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--text-heading);
+  font-weight: 900;
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+}
+.brand-badge {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 0.93rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+.nav-links a:hover {
+  background: var(--pill-bg);
+  color: var(--accent);
+}
+.nav-links a.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+}
+.theme-btn {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--pill-bg);
+  color: var(--text-heading);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.theme-btn:hover { transform: translateY(-1px); }
+
+/* Container */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.8rem 1.25rem 4rem;
+}
+
+/* Hero */
+.hero {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 2rem 2rem 1.7rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.8rem;
+  backdrop-filter: blur(8px);
+}
+.hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.95rem;
+  color: var(--text-heading);
+  letter-spacing: 0.04em;
+}
+.hero p.subtitle {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.meta-chip {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.84rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+
+/* Cards & Grid */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.8rem;
+}
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+  color: var(--text-main);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.nav-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+}
+.nav-card .card-icon { font-size: 1.65rem; margin-bottom: 0.4rem; }
+.nav-card h3 { margin: 0 0 0.35rem; color: var(--text-heading); font-size: 1.15rem; }
+.nav-card p { margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; }
+
+.section-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.6rem 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+.section-banner {
+  background: linear-gradient(90deg, #16315e 0%, #244e85 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 1rem 1.3rem;
+  margin-bottom: 1.1rem;
+}
+.section-banner h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+  color: #f8e4a8;
+}
+.section-banner p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #dbeafe;
+}
+
+h2.sec-title {
+  color: var(--text-heading);
+  border-bottom: 2px solid var(--border-strong);
+  padding-bottom: 0.35rem;
+  margin: 1.3rem 0 0.85rem;
+  font-size: 1.25rem;
+}
+h3.sub-title {
+  color: var(--accent);
+  margin: 1rem 0 0.45rem;
+  font-size: 1.08rem;
+}
+
+/* Callouts & Quote Boxes */
+.quote-box {
+  background: var(--bg-quote);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 0.9rem 0;
+}
+.tip-box {
+  background: var(--bg-tip);
+  border-left: 4px solid var(--accent-strong);
+  border-radius: 0 10px 10px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 0.9rem 0;
+}
+.prompt-box {
+  background: var(--bg-prompt);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin: 0.8rem 0 1rem;
+  font-weight: 600;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 0.9rem 0 1.2rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--table-head-bg);
+  color: var(--table-head-text);
+  font-weight: 700;
+}
+tbody tr:nth-child(even) { background: var(--table-zebra); }
+
+/* Pills / Filters / Search */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+.search-input {
+  flex: 1 1 260px;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.2rem;
+}
+.pill {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--pill-bg);
+  color: var(--text-main);
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: transparent;
+}
+
+/* Collapsible Toggle Button */
+.toggle-btn {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border: none;
+  padding: 0.55rem 1.15rem;
+  border-radius: 10px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+.toggle-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.collapsible-panel {
+  display: none;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border-strong);
+}
+.collapsible-panel.open { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Progress Tracker */
+.progress-bar-bg {
+  height: 12px;
+  background: var(--pill-bg);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 0.5rem 0 1rem;
+}
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  transition: width 0.35s ease;
+}
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.55rem;
+}
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.check-item input { width: 17px; height: 17px; accent-color: var(--accent-strong); cursor: pointer; }
+
+/* Essay paragraphs */
+.essay-p {
+  text-indent: 2em;
+  margin: 0.55rem 0;
+  text-align: justify;
+}
+.fable-text p {
+  text-indent: 2em;
+  margin: 0.75rem 0;
+  font-size: 1.03rem;
+  line-height: 1.95;
+}
+
+/* Back to top */
+.back-top {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 90;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--text-heading);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  box-shadow: var(--shadow);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.back-top.show { display: flex; }
+
+/* Games UI */
+.game-panel { display: none; }
+.game-panel.active { display: block; animation: fadeIn 0.25s ease; }
+.opt-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.97rem;
+  padding: 0.75rem 1rem;
+  margin: 0.45rem 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateX(3px); }
+.opt-btn.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--success); color: var(--text-main); font-weight: 700; }
+.opt-btn.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--danger); }
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+@media (max-width: 640px) { .match-grid { grid-template-columns: 1fr; } }
+.match-card {
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  margin-bottom: 0.55rem;
+  transition: all 0.18s ease;
+  font-size: 0.93rem;
+}
+.match-card.selected { border: 2px solid var(--accent-strong); background: var(--pill-bg); }
+.match-card.matched { opacity: 0.55; border-color: var(--success); background: rgba(34, 197, 94, 0.18); pointer-events: none; }
+.match-card.shake { border-color: var(--danger); background: rgba(239, 68, 68, 0.2); }
+
+/* Flashcard 3D */
+.flashcard-wrap { perspective: 1000px; max-width: 720px; margin: 1rem auto; }
+.flashcard {
+  min-height: 250px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s ease;
+  cursor: pointer;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 1.6rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: var(--shadow);
+}
+.fc-back { transform: rotateY(180deg); background: var(--bg-quote); }
+
+footer.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem 2.5rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  position: relative;
+  z-index: 1;
+}
+
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">CHLL 2212 古文獻學概論 <span class="brand-badge">Open Book</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="">🏠 首頁總覽</a>
+<a href="notes.html" class="active">📖 溫習筆記</a>
+<a href="pastpaper.html" class="">📝 歷屆真題＆範文</a>
+<a href="predict.html" class="">🎯 預測十題</a>
+<a href="fables.html" class="">🏮 概念寓言館</a>
+<a href="games.html" class="">🎮 互動小遊戲</a>
+<a href="podcast.html" class="">🎧 溫習 Podcast</a>
+      </nav>
+      <button id="themeToggle" class="theme-btn" type="button">📜 切換米白書卷</button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<section class="hero">
+  <h1>📖 溫習筆記館（第 1–9 講終極詳細版）</h1>
+  <p class="subtitle">完整收錄全部 9 講核心理論、必引原文、學者觀點與古籍實例。輸入任何關鍵字（如「二重證據法」「三性九條」「五厄」）即可即時篩選！</p>
+</section>
+
+<div class="toolbar">
+  <input id="noteSearch" class="search-input" type="search" placeholder="🔍 輸入關鍵字即時搜尋筆記（例：王念孫、雜家、四部叢刊、集大成、意林）...">
+</div>
+<div class="pill-bar" id="notePills"><button class="pill active" data-filter="all">全部顯示</button><button class="pill" data-filter="lec1">第一講</button><button class="pill" data-filter="lec2">第二講</button><button class="pill" data-filter="lec3">第三講</button><button class="pill" data-filter="lec4">第四講</button><button class="pill" data-filter="lec5">第五講</button><button class="pill" data-filter="lec6">第六講</button><button class="pill" data-filter="lec7">第七講</button><button class="pill" data-filter="lec8">第八講</button><button class="pill" data-filter="lec9">第九講</button><button class="pill" data-filter="appendix">考場附錄</button></div>
+<div id="notesList">
+  
+    <article class="section-card note-section" id="lec1" data-lec="lec1">
+      <div class="section-banner">
+        <h2>【第一講】 古文獻學概要導論</h2>
+        <p>重點：文獻詞義演變｜文獻學定義與三大分支｜中大古籍庫｜七種載體｜文獻形成（著述編譯）｜五種流布方式</p>
+      </div>
+      <div class="pill-bar" style="margin:0.4rem 0 0.8rem;">
+        <a class="pill" href="fables.html#fable1">🏮 讀本講寓言故事</a>
+        <a class="pill" href="games.html">🎮 玩互動小遊戲測驗</a>
+        <a class="pill" href="predict.html">🎯 看相關預測題</a>
+      </div>
+      <div class="note-content"><h2 class="sec-title">一、學習古代文獻的日常意義</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>「別來無恙」的由來：</strong>《資治通鑑》卷五〈周紀五〉：「魏王使須賈聘於秦，應侯敝衣間步而往見之。須賈驚曰：『范叔固無恙乎！』」朱熹注：「古者草居，多被噬蟲之毒，故相問曰『無恙乎？』」說明學習古文獻有助準確理解日常詞彙。</p>
+<h2 class="sec-title">二、何謂「文獻」？（詞義由廣義「書＋人」縮小為狹義「專指書」）</h2>
+<h3 class="sub-title">1. 最早出處與早期原義：典籍 ＋ 賢才</h3>
+<div class="quote-box"><p style='margin:0.3rem 0'>【必引原文】《論語‧八佾》孔子曰：「夏禮，吾能言之，杞不足徵也。殷禮，吾能言之，宋不足徵也。文獻不足故也。足，則吾能徵之矣。」</p><p style='margin:0.3rem 0'>白話解讀／考場用法：禮＝典章制度、社會規範；杞＝夏禹後代；宋＝商湯後代；徵＝徵驗、證明。清‧劉寶楠言：「周監二代，周禮存，則夏、殷之禮，可推而知。」</p></div>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>歷代學者對「文」「獻」之注釋：</strong></p>
+<p style="margin:0.35rem 0"><strong>◦ </strong><strong>何晏《論語集解》引鄭玄：</strong>「獻，猶賢也。我不能以其禮成之者，以此二國之君文章賢才不足故也。」</p>
+<p style="margin:0.35rem 0"><strong>◦ </strong><strong>朱熹《論語集注》：</strong>「杞，夏之後。宋，殷之後。徵，證也。文，典籍也。獻，賢也。」</p>
+<p style="margin:0.35rem 0"><strong>◦ </strong><strong>錢穆《論語新解》：</strong>「文指典籍，獻指賢人。」；潘重規《論語今注》：「文是歷史典冊。獻是賢人。」</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>現代總結——董洪利《古典文獻學基礎》：</strong>早期「文獻」包含兩方面：① 歷史典籍、檔案等文字資料；② 博學多識、熟知掌故的賢才（著眼於其文化記憶和口傳議論，相當於「活材料」）。</p>
+<h3 class="sub-title">2. 詞義演變與縮小：逐漸專指「典籍」</h3>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>轉折期——元代馬端臨《文獻通考‧自序》：</strong>「凡敘事，則本之經史而參之以歷代會要，以及百家傳記之書……所謂文也。凡論事，則先取當時臣僚之奏疏，次及近代諸儒之評論，以至名流之燕談，稗官之紀錄……所謂獻也。」（《文獻通考》書影中，頂格為書本記載「文」，低兩格為名賢言論「獻」）。關鍵變化：馬氏所謂「獻」已集中在奏疏、評論、紀錄等書面材料上，可見「文獻」逐漸專指典籍。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>定型期——明成祖《永樂大典》：</strong>共有 22,937 卷、11,095 冊、約 3.7 億字。屢遭浩劫，正本不知去向，副本今存不到 800 卷（約原書 4%），《大英百科全書》譽為「世界有史以來最大的百科全書」。永樂二年（1404）首次成書時初名《文獻集成》，此時「文獻」已完全專指典籍和文字資料。</p>
+<h2 class="sec-title">三、何謂「文獻學」？</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>最早提出者——梁啟超：</strong>《中國近三百年學術史》：「明清之交各大師，大率都重視史學，或廣義的史學，即文獻學。意指以文獻為研究對象的傳統學問。」又《論中國學術思想變遷之大勢》：「我中華有三十世紀前傳來之古書，世界莫能及。」強調中國古文獻延綿不絕的重要性。</p>
+<div class="quote-box"><p style='margin:0.3rem 0'>【必引原文】杜澤遜《文獻學概要》定義與宗旨：「文獻學主要是研究文獻的形態、文獻的整理方法、文獻的鑒別、文獻的分類與編目、文獻的收藏、文獻形成發展的歷史、各種文獻的特點與用途、文獻的檢索等等……一句話，文獻學是通向文獻寶庫的門徑，是打開文獻庫的鎖匙。」</p><p style='margin:0.3rem 0'>白話解讀／考場用法：目的：在浩如煙海的文獻中，用較少時間找到盡可能全的資料，鑒別較早、較全、較可靠的版本，並整理加工供人使用。</p></div>
+<div class="table-wrap"><table><thead><tr><th>核心分支</th><th>利用文獻學回應的問題（核心任務）</th></tr></thead><tbody><tr><td><strong>目錄學</strong></td><td>了解古籍的內容、作者、類別、成書年代等問題</td></tr><tr><td><strong>版本學</strong></td><td>了解古籍的流傳及其存在狀態、古籍印刷與裝潢的方法、版本之間的異同等問題</td></tr><tr><td><strong>校勘學</strong></td><td>發現古籍中文字的錯訛，並加以改正，從而還原古籍原來的狀態</td></tr></tbody></table></div>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>版本學常識現實新聞例（「宋本何價？」）：</strong>日本千葉縣銚子市圓福寺住持平幡照正整理寺廟書庫，意外發現九冊祖父遺留古書《韓昌黎集》（韓愈），經專家鑑定為中國宋朝珍品，估值三億日圓（約一千六百萬港元）。</p>
+<h2 class="sec-title">四、香港中文大學圖書館「中國古籍庫」舉例</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>館藏與《善本書錄》編例：</strong>中大圖書館藏古籍善本 900 多種、普通古籍 4,000 種。《香港中文大學圖書館古籍善本書錄》（2001 增訂版）收錄大學圖書館及聯合、新亞、崇基三分館善本 848 種、14,018 冊（含復本 69 種、1,196 冊）。收錄標準基本以清乾隆六十年（1795）為下限，稿本、抄本、批校本、罕見史料及日本、朝鮮刊本一併錄入。分類依傳統「經、史、子、集、叢」五部編排（註：叢書在古代多入子部）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>四部古籍實例：</strong>① 經部：元代李恕《五經旁訓》（19 卷，訓解五經，注《禮記》稱《禮經旁訓》；已無元槧，現存最早為明萬曆 16 年朱鴻謨、陳文燭刻本；中大藏明萬曆 23 年／1595 鄭汝璧、田疇刻本，徐龍峰梓行）；② 史部：明代蔣之翹《刪補晉書》（130 卷，明崇禎 12 年／1639 繡水蔣氏刻本）；③ 子部：明萬曆 6 年（1578）吳興刊《韓子迂評》（韓非著，20 卷，利氏北山堂贈）；④ 集部（他館例）：天津圖書館藏清成占春光緒 23 年（1897）刻本《海琴仙館詩鈔》。</p>
+<h2 class="sec-title">五、文獻之七種載體（完整對照表）</h2>
+<div class="table-wrap"><table><thead><tr><th>載體</th><th>起源／發現與時代</th><th>核心特點與必引實例</th></tr></thead><tbody><tr><td><strong>1. 甲骨文</strong></td><td>1899 年山東人王懿榮於河南安陽市西北郊小屯村首次發現</td><td>刻於龜甲、獸骨，內容以占卜為主（例：「王占曰：丙戌其雨，不吉」）。漢達資料庫（CHANT）提供全文檢索。</td></tr><tr><td><strong>2. 金文</strong></td><td>以商周青銅器銘文為主</td><td>又稱吉金文字、鐘鼎文字、鐘鼎彝器款識。<br>• 《毛公鼎》：出土商周青銅器銘文最長者，共 499 字（今藏台北國立故宮博物院）。<br>• 《利簋》：周武王時製，記武王伐紂滅商之事（「珷征商。隹甲子朝。歲鼎……」），與史書相符。<br>• 兵器例：春秋《吳王夫差劍》。</td></tr><tr><td><strong>3. 簡牘</strong></td><td>紙發明前；多在三國或以前（最晚至晉）</td><td>竹子或木材製成：單個竹片叫「簡」，較寬木片叫「牘」，以線繩編連成書。<br>• 實例：武威漢簡（如〈王杖十簡〉）、睡虎地秦墓竹簡、銀雀山漢墓竹簡（如《孫子兵法》）、居延漢簡。</td></tr><tr><td><strong>4. 帛書</strong></td><td>始自春秋</td><td>又名「繒書」，寫於白色絲帛。<br>• 最早出土：子彈庫楚墓帛書。<br>• 著名例：楚帛書、馬王堆帛書（例：《戰國縱橫家書‧蘇秦自趙獻書燕王章》）。</td></tr><tr><td><strong>5. 寫本文獻</strong></td><td>東漢元興元年蔡倫造紙；東晉元興元年（403）桓玄代簡</td><td>• 《後漢書‧宦者傳》：「縑貴而簡重，並不便於人。倫乃造意，用樹膚、麻頭及敝布、魚網以為紙……故天下咸稱『蔡侯紙』。」<br>• 《初學記》卷 21 引桓玄《偽事》：「今諸用簡者，皆以黃紙代之。」<br>• 代表：敦煌文獻（如敦煌遺書寫本《金剛經》）。</td></tr><tr><td><strong>6. 雕版古籍</strong></td><td>唐代起源</td><td>• 文獻記載：唐馮贄《雲仙散錄》記唐玄奘印施普賢菩薩像（約 645–664 年）。<br>• 現存最早印刷實物：1966 年韓國慶州佛塔發現《無垢淨光大陀羅尼經》（約 704–751 年，西安翻譯刻印），卷裝長 640 厘米、12 張印紙，刻唐人寫經楷體，含四個「武則天制字」，屬唐代武周後期。</td></tr><tr><td><strong>7. 電子文獻</strong></td><td>現代</td><td>張三夕《中國古代文獻學》指其迅速改變古典文獻閱讀、使用與收藏方式，含文字、圖像、聲音、視頻等多媒體形態。例：漢達資料庫（http://www.chant.org）。</td></tr></tbody></table></div>
+<h2 class="sec-title">六、文獻的形成方式（杜澤遜四分法：著、述、編、譯）</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>補充背景：</strong>張舜徽《中國文獻學》原將古代文獻依內容來源分為「著作、編述、鈔纂」三大類；杜澤遜《文獻學概要》在張說基礎上增補「譯」，成著、述、編、譯四種。</p>
+<div class="table-wrap"><table><thead><tr><th>方式</th><th>核心定義與重要引文</th><th>代表例子與深入辨析</th></tr></thead><tbody><tr><td><strong>1. 著<br>（作、造、著作）</strong></td><td>• 重「原創性／開創性」（前始未有）。<br>• 王充《論衡‧對作篇》：「造端更為，前始未有，若倉頡作書，奚仲作車……伏羲作八卦」。<br>• 清焦循《雕菰集‧述難篇》：「人未知而己先知，人未覺而己先覺……天下之知覺自我始，是為作。」<br>• 張舜徽：從感性認識提高到理性認識，抽出精要結論成創造性理論。</td><td>• 古人標準極高、態度謙虛：孔子自言「述而不作，信而好古」；司馬遷自序言「余所謂述故事……非所謂作也」（但本紀仍稱「作《五帝本紀》」）；班固《漢書‧敘傳》全稱「述《高紀》第一」，唐顏師古注：「班固謙，不言作而改言述，蓋避『作者之謂聖』，而取『述者之謂明』也。」<br>• 現代認定：孔子《春秋》、司馬遷《史記》、班固《漢書》雖剪裁舊史料，但極具原創性，均屬「著作」。</td></tr><tr><td><strong>2. 述</strong></td><td>• 重「遵循、承繼與闡發」（非死搬，而是消化理解、增損彰顯）。<br>• 《禮記‧中庸》：「仲尼祖述堯舜，憲章文武。」<br>• 《說文》：「述，循也。」<br>• 焦循〈述難篇〉：「已有知之覺之者，自我而損益之……而作者之義復明，是之謂述。」</td><td>• 主要形式為古書注解（傳、注、義疏）：如《毛詩‧關雎》小序（「后妃之德也」）、《詩》毛傳鄭箋孔疏、《三禮》鄭玄注、《春秋左傳》杜注、《史記》三家注、《後漢書》李賢注。<br>• 著與述界線：有時難度不分上下，如清段玉裁《說文解字注》既有闡釋辯證，又發揮個人識見並提古音學說，看作「著」亦無不可。</td></tr><tr><td><strong>3. 編<br>（纂、輯）</strong></td><td>• 按一定體例綴輯舊文，保留其他文獻原文不加改竄（一般注出處，有時不注）。</td><td>• 五大類：（A）總集（《詩經》《楚辭》《昭明文選》）；（B）類書（《初學記》《北堂書鈔》《太平御覽》）；（C）叢書（《漢魏叢書》《四庫全書》《四部叢刊》）；（D）檔案類編（《清代文字獄檔案》《四庫全書檔案》）；（E）資料摘抄（《清稗類鈔》；現代《先秦文學史參考資料》等）。<br>• 「輯佚書」亦屬此類：如清邵晉涵據《永樂大典》《冊府元龜》輯出已佚《舊五代史》。</td></tr><tr><td><strong>4. 譯</strong></td><td>• 將一種語文的文獻轉換成另一種語文的文獻。</td><td>• 中國譯著三大類：（A）佛典翻譯（唐代玄奘）；（B）學術翻譯（明代徐光啟譯《幾何原本》）；（C）文學翻譯（近代林紓譯歐美小說 170 餘種）。</td></tr></tbody></table></div>
+<h2 class="sec-title">七、文獻的流布（五種傳播方式）</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>1. 口耳相傳：</strong>文字產生前的「歷史傳說階段」，常見神話與長篇史詩。① 漢族例子一：《詩經‧大雅》〈生民〉、〈公劉〉、〈大明〉由周代史官樂官據民間口頭傳說改編；〈生民〉記姜嫄「履帝武敏歆」生周始祖后稷，棄於隘巷（牛羊腓字之）、平林、寒冰（鳥覆翼之）而不死；② 漢族例子二：唐宋「說話」藝術（書場口傳故事）發展出文字記錄本，統稱「話本」；③ 少數民族：藏、蒙古、柯爾克孜族口傳史詩豐富。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>2. 鐫刻：</strong>把文字刻寫在甲、骨、金屬、石頭上（例：石鼓文）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>3. 抄寫：</strong>印刷術前靠手抄（如郭店楚簡、上海博物館藏楚竹書）；即使雕版印刷普及的明清時期，浩繁大書如《永樂大典》《四庫全書》仍靠抄寫流傳。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>4. 印刷：</strong>大量複製、省時。杜澤遜據兩件武則天時期佛經殘卷、唐咸通九年（868）刻本《金剛經》及玄奘印普賢像記載，認為「可以基本肯定印刷術起源於初唐貞觀間」。至北宋進入雕版印刷繁榮期。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>5. 攝影（縮微膠卷）：</strong>各大圖書館將善本拍成縮微膠卷，保護原件兼便於複印閱讀（如台灣國家圖書館「微縮與古籍調閱服務」）。【梁老師實地考證例】：《中國古籍善本書目》記台灣國圖藏「明萬曆 24 年陳大科刻本」元李恕《五經旁訓》；梁老師親赴國圖調閱原書（書號 01224，17 卷缺《易》卷二、三，半頁七行行十七字，無序跋），再赴台北故宮調閱明朱升《五經旁訓》（卷前載萬曆丙申／24 年陳大科序），證實《善本書目》誤把朱升著作記到李恕名下。</p></div>
+    </article>
+    
+    <article class="section-card note-section" id="lec2" data-lec="lec2">
+      <div class="section-banner">
+        <h2>【第二講】 目錄學概說</h2>
+        <p>重點：重要性引文｜目錄釋名與《晏子書錄》｜三大類別｜三種體制｜分類演變｜七大作用與三大實例</p>
+      </div>
+      <div class="pill-bar" style="margin:0.4rem 0 0.8rem;">
+        <a class="pill" href="fables.html#fable2">🏮 讀本講寓言故事</a>
+        <a class="pill" href="games.html">🎮 玩互動小遊戲測驗</a>
+        <a class="pill" href="predict.html">🎯 看相關預測題</a>
+      </div>
+      <div class="note-content"><h2 class="sec-title">一、前人論評目錄學之重要性（考場必背／必抄金句）</h2>
+<div class="quote-box"><p style='margin:0.3rem 0'>【必引原文】清‧王鳴盛《十七史商榷》：卷一：「目錄之學，學中第一緊要事，必從此問塗，方能得其門而入。」卷七：「凡讀書最切要者，目錄之學；目錄明，方可讀書，不明，終是亂讀。」卷二十二引金榜：「不通《漢‧藝文志》，不可以讀天下書。〈藝文志〉者，學問之眉目，著述之門戶也。」</p><p style='margin:0.3rem 0'>白話解讀／考場用法：寫目錄學重要性時，這三句是最高分開頭引文！</p></div>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>清‧張之洞：</strong>①《書目答問‧略例》：「讀書不知要領，勞而無功；知某書宜讀而不得精校精注本，事倍功半。」編目令初學者易買易讀，門徑秩然；②《輶軒語‧語學》：「汎濫無歸，終身無得。得門而入，事半功倍……書即師也。今為諸君指一良師，將《四庫全書總目提要》讀一過，即略知學術門徑矣。」</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>周祖謨《余嘉錫說文獻學‧前言》＆余嘉錫《目錄學發微》：</strong>總結中國傳統目錄學的核心意義在於「辨章學術，考鏡源流」（與現代僅便查找的圖書館編目、藏書簿籍不同）。</p>
+<h2 class="sec-title">二、目錄釋名與早期形態</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>釋名：</strong>「目」指篇名（細名/小名/小題）或書名（總名/大名/大題）；「錄」指對目的說明和編次（序錄/書錄，可作包含目在內的簡稱）。「目錄」一詞最早見於《七略》「《尚書》有青絲編目錄」（一書目錄）；《漢書‧敘傳》「劉向司籍，九流以別，爰著目錄……述《藝文志》第十」專指群書目錄。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>起源（西漢劉向、劉歆父子）：</strong>劉向受漢成帝命系統整理國家藏書，訂正訛誤、補脫刪衍、別其重複，又將同類未結集文獻輯為定型文獻（如《楚辭》《戰國策》《說苑》《新序》《列女傳》）。每校定一書寫一篇「書錄」（相當於今天「目次」＋「序」），匯集眾錄成《別錄》；子劉歆據以成《七略》。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>早期書錄實例——劉向《晏子書錄》四大結構：</strong>① 目次：內篇六篇＋外篇二篇，總八篇 215 章；② 校讎整理情況：校中外書共 30 篇 838 章，除複重 22 篇 638 章，定著 8 篇 215 章，並記錄中書字誤（「夭」為「芳」、「又」為「備」、「先」為「牛」、「章」為「長」），「以殺青書，可繕寫」；③ 作者生平：記晏嬰（平仲）節儉力行、諫齊靈/莊/景公、不受崔杼之劫、衣苴布之衣、祿給親友；④ 內容評價：六篇合六經之義可常置御觀，另兩篇「複重文辭頗異」及「頗不合經術，疑後世辯士所為」不敢遺失，亦附列成篇。</p>
+<h2 class="sec-title">三、目錄書的三大類別（清‧湯紀尚《周鄭堂別傳》按纂集體制分）</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>歷史總量：</strong>汪辟疆《目錄學研究》統計漢魏迄明末共 151 種（官書 60、私家 77、史家 14）；孫殿起《販書偶記》錄清以來 155 種，合計 306 種。</p>
+<div class="table-wrap"><table><thead><tr><th>類別</th><th>定義與特色</th><th>代表書目</th></tr></thead><tbody><tr><td><strong>1. 朝廷官簿<br>（官修／國家目錄）</strong></td><td>由國家主持，對國家藏書整理編製成目的目錄書</td><td>明‧楊士奇《文淵閣書目》、清‧紀昀《四庫全書總目》</td></tr><tr><td><strong>2. 私家解題<br>（私家目錄）</strong></td><td>私人藏書家或學者對私藏按不同方法編製，包含最豐富、體例最多樣</td><td>宋‧晁公武《郡齋讀書志》、宋‧陳振孫《直齋書錄解題》</td></tr><tr><td><strong>3. 史家著錄<br>（史志目錄）</strong></td><td>正史中的〈藝文志〉或〈經籍志〉（含後人補志），構成上下通貫整體</td><td>二十四史原有六部：（1）《漢書‧藝文志》（2）《隋書‧經籍志》（3）《舊唐書‧經籍志》（4）《新唐書‧藝文志》（5）《宋史‧藝文志》（6）《明史‧藝文志》</td></tr></tbody></table></div>
+<h2 class="sec-title">四、如何透過目錄學「辨章學術，考鏡源流」（徐有富《目錄學與學術史》三法）</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>1. 透過目錄分類：</strong>《四庫總目‧凡例》：「文章流別，歷代增新，古來有是一家，即應立是一類。」朱自清舉例：詩文評著作至宋代才另立「文史類」（後演變為「詩文評類」），反映其獲得獨立學術地位與普遍承認。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>2. 利用書目之序（全目序、大類序、小類序、按語）：</strong>如某些學者批評道家為「沒落階級的消極退讓思想」，但《漢書‧藝文志》道家類序明言：「道家者流蓋出於史官，歷記成敗禍亡之道，然後知秉要知本，清虛以自守，卑弱以自持，此君人南面之術也。」符合西漢前期黃老治國實踐。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>3. 利用著錄情況與統計數據：</strong>包括書名、作者、稽核、版本、提要、附注及統計數據。例：《清史稿‧藝文志》著錄目錄 138 部＋補編 96 部＋拾遺 761 部＝共 995 部，清楚證明目錄學為清代顯學。</p>
+<h2 class="sec-title">五、目錄書的三種體制（由「書名、小序、解題」三要素組合）</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>三要素解釋：</strong>書名（直接反映主旨，如《論語》）；小序（論述某類學術流派、演變與特點）；解題（又稱敘錄/書錄/提要，揭示圖書主旨、用途與流傳情況，書佚亦可藉解題見大略）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>第一類：每部類有小序 ＋ 書名下有解題（最完備）</strong>代表：宋晁公武《郡齋讀書志》、陳振孫《直齋書錄解題》、《文獻通考‧經籍考》、《四庫全書總目》。余嘉錫評其功用：「在論其指歸，辨其訛謬。」</p>
+<p style="margin:0.35rem 0"><strong>◦ </strong><strong>詳例 A：《四庫全書總目‧子部總敘》：</strong>「自六經以外，立說者皆子書也。」分析子部由《七略》十家、《隋志》十四類至《四庫》十四類之分合（《四庫》合名、墨、縱橫於雜家，併天文曆數為一，易五行為術數，新立藝術、譜錄、類書、釋家）。十四類敘次極講究：① 儒、兵、法、農、醫、天文算法（「治世者所有事也」六家；紀昀《濟眾新編序》特將農、醫升至四、五位因關民命）；② 術數、藝術（「小道之可觀者也」二家）；③ 譜錄、雜家、類書、小說（「旁資參考者也」四家）；④ 釋家、道家（「二氏，外學也」終焉）。主張「博收而慎取」。</p>
+<p style="margin:0.35rem 0"><strong>◦ </strong><strong>詳例 B：《四庫提要‧御選唐宋詩醇》（47 卷）：</strong>乾隆十五年（1750）御定，實由梁詩正、錢陳群等館臣集體編評。選唐四家（李白 375、杜甫 722、白居易 363、韓愈 103）與宋二家（蘇軾 541、陸游 561），共 2,665 首（唐詩佔 58%，杜甫獨佔 27%，顯「崇唐尊杜」）。不錄元稹（浮華少忠愛）、黃庭堅（生澀且出於韓杜）、范成大（才力不及陸游）。又批評王士禎《古詩選》《唐賢三昧集》獨倡嚴羽「神韻」只取王孟韋柳而不錄李杜，認為宋詩直露失孔子「溫柔敦厚」（《禮記‧經解》），王士禎光景流連失「興觀群怨」（《論語‧陽貨》）。實質反映乾隆借推行儒家詩教與尊崇杜甫忠君愛國來維護封建政權。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>第二類：有小序，無解題</strong>代表：《漢書‧藝文志》、《隋書‧經籍志》。余嘉錫評其功用：「在窮源至委，竟其流別，以辨章學術，考鏡源流。」例：《漢志‧六藝略‧論語類》列十二家 229 篇後，附小序解釋《論語》成書名義及漢代齊論、魯論師承流傳（張禹最後行於世）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>第三類：無小序，無解題（只登記書名）</strong>代表：鄭樵《通志‧藝文略》（如〈墨家〉僅列書名卷數）、張之洞《書目答問》（如〈春秋左傳之屬〉列書名卷數版本）。余嘉錫評其功用：「在類例分明，使百家九流各有條理……令其門徑秩然，緩急易見。」（學術作用遜於前兩類，但三類「體制雖異，功用則同」）。</p>
+<h2 class="sec-title">六、古代圖書分類的演變（從六分法 → 四分法 → 五分法）</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>分類兩大目的（宋‧鄭樵《通志‧校讎略》）：</strong>① 查找方便（「即類求書，因書究學」）；② 總結學術源流（「類例既分，學術自明」）。</p>
+<div class="table-wrap"><table><thead><tr><th>朝代與代表書目</th><th>分類體系</th><th>具體框架與演變關鍵</th></tr></thead><tbody><tr><td><strong>西漢 劉向、劉歆《七略》<br>（《漢書‧藝文志》因襲）</strong></td><td>六分法<br>（六大類 38 小類）</td><td>前有《輯略》（六篇之總最，非獨立一類），下分：<br>① 六藝略（易書詩禮樂春秋論語孝經小學）；② 諸子略（儒道陰陽法名墨縱橫雜農小說）；③ 詩賦略；④ 兵書略；⑤ 數術略；⑥ 方技略。<br>※ 關鍵：此時「史書」尚未獨立，附於六藝略《春秋》之下。</td></tr><tr><td><strong>西晉 荀勖《晉中經簿》<br>（因三國魏鄭默《中經》）</strong></td><td>四分法萌芽<br>（甲乙丙丁）</td><td>甲部：六藝、小學；乙部：古諸子、近世子家、兵書、數術；丙部：史記、舊事、皇覽簿、雜事；丁部：詩賦、圖贊、汲冢書。<br>※ 關鍵：史部首次獨立（排第三「丙部」），子部開始合併兵書、數術。</td></tr><tr><td><strong>東晉 李充《晉元帝書目》</strong></td><td>四部格局確立</td><td>因戰亂西晉藏書 29,945 卷至東晉僅存 3,014 卷（約十分之一）。李充重編，將荀勖的乙、丙部互換：史書升至第二（乙部），子書降至第三（丙部）。「經、史、子、集」次序從此基本定型（時稱甲乙丙丁）。</td></tr><tr><td><strong>唐初官修《隋書‧經籍志》</strong></td><td>現存最早四部分類</td><td>正式定名經、史、子、集四部 40 類，附道經、佛經 15 類（不列書目）。子部徹底合併《七略》諸子、兵書、數術、方技。後世圖書分類基本不出四部體系。</td></tr><tr><td><strong>清代《四庫全書總目》</strong></td><td>四分法成熟代表</td><td>經（10類）、史（15類）、子（14類）、集（5類），共四部 44 類，下設三級類目，體系最周備。</td></tr><tr><td><strong>清末 張之洞《書目答問》</strong></td><td>五分法</td><td>將「叢書」從子部雜家類雜編之屬分出，別立「叢書部」次於集部後，成經、史、子、集、叢五部（《中國古籍善本書目》沿用）。</td></tr></tbody></table></div>
+<h2 class="sec-title">七、目錄學對古籍整理的七大作用與三大綜合實例</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>1. 查著者生平：</strong>例：《漢書‧藝文志》班固自注《鶡冠子》：「楚人，居深山，以鶡為冠。」</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>2. 查本書源流：</strong>例：晁公武《郡齋讀書志》詳載北宋景德二年至祥符六年修《冊府元龜》一千卷經過，列王欽若、楊億及同修十五人姓名、孫奭作音釋。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>3. 查古今版本：</strong>例：《賈誼新書》卷數演變（《漢志》58篇→《隋志》10卷→《舊唐志》9卷→《直齋》11卷）；另善本目錄如《天祿琳琅書目》《增訂四庫簡明目錄標注》《藏園群書經眼錄》《中國善本書目》。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>4. 查內容體例：</strong>亡佚或未見之書可查《直齋》《四庫總目》等解題目錄及歸類推斷性質。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>5. 查前人評價：</strong>查《四庫提要》《文獻通考‧經籍考》、朱彝尊《經義考》、陸心源《皕宋樓藏書志》。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>6. 查本書真偽：</strong>例：《西京雜記》舊題劉向/劉歆撰、葛洪抄；《直齋書錄解題》指史傳並無葛洪撰是書之載，質疑非成於葛洪之手。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>7. 查研究動態：</strong>查《全國新書目》《全國總書目》《全國期刊聯合目錄》等。</p>
+<h3 class="sub-title">三大綜合運用實例（考場直接照抄！）</h3>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>實例一（考篇次、訪缺失）——東漢荀悅《漢紀》：</strong>檢索《隋志》《舊唐》《新唐》《崇文總目》《郡齋》《直齋》《文獻通考》《四庫提要》以至明清私家書目共二十種，全部著錄為「三十卷」（或稱《前漢紀》），證明《漢紀》流傳至今無殘缺、無作者爭議。呼應余嘉錫《古籍校讀法》：「欲知其時代、撰人及書之真偽、篇之完缺，皆非考之目錄不為功。」</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>實例二（看書名變化）——賈誼《新書》：</strong>透過十種書目可見：漢代《漢志》無書名僅作「《賈誼》五十八篇」；六朝《隋志》始題《賈子》十卷（張舜徽指周秦諸子死後由後人追題某子，自命曰子乃魏以後事）；北宋歐陽修《新唐書‧藝文志》首見題作「賈誼《新書》十卷」；此後《賈子》與《新書》互見，明清以《賈誼新書》最常見。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>實例三（了解時代學術面貌）——明代《周禮》學：</strong>從黃虞稷《千頃堂書目》入手，結合王鍔《三禮研究論著提要》，可知明代《周禮》著作多達 90 種、學者約 80 位，可歸納為七大類型：①漢唐注疏派（張采）；②發揮義理派（魏校）；③冬官未亡說派（何喬新）；④古本派（郭良翰）；⑤漢宋兼採派（王志長）；⑥專研《考工記》（徐光啟）；⑦以圖釋經派（王應電）。</p></div>
+    </article>
+    
+    <article class="section-card note-section" id="lec3" data-lec="lec3">
+      <div class="section-banner">
+        <h2>【第三講】 目錄學專題——「雜家」釋論（梁老師專題研究）</h2>
+        <p>重點：前人三派爭議｜先秦至漢初流變｜《漢志》四定義｜《隋志》《四庫》變質｜梁德華核心結論</p>
+      </div>
+      <div class="pill-bar" style="margin:0.4rem 0 0.8rem;">
+        <a class="pill" href="fables.html#fable3">🏮 讀本講寓言故事</a>
+        <a class="pill" href="games.html">🎮 玩互動小遊戲測驗</a>
+        <a class="pill" href="predict.html">🎯 看相關預測題</a>
+      </div>
+      <div class="note-content"><h2 class="sec-title">一、前人對「雜家」之三派看法（詳盡學者與引文）</h2>
+<div class="table-wrap"><table><thead><tr><th>立場</th><th>代表學者與著作</th><th>核心論點與關鍵引文</th></tr></thead><tbody><tr><td><strong>一、反對成立<br>（視為駁雜、無創見、類書）</strong></td><td>• 蔣伯潛《諸子通考》<br>• 傅斯年〈戰國子家敘論〉<br>• 謝無量《中國哲學史》<br>• 馮友蘭《中國哲學史新編》</td><td>• 蔣伯潛：《呂覽》《淮南》出於門客非一人所著，「專門乃可名家，家而曰『雜』，實為不詞。」<br>• 傅斯年：「雜而曰家，本不詞」；《呂覽》思想毫無創作，只是「後來人類書故事集之祖」，著書法是「諸子精神的腐化」，兩書自身無內含價值，僅在保存早年材料（猶如《北堂書鈔》《太平御覽》）。<br>• 謝無量：雜取古說，不能自樹為一宗。<br>• 馮友蘭：左拼右砌無中心思想與體系；將《淮南子》改歸道家，與《呂覽》割裂。</td></tr><tr><td><strong>二、等同道家<br>（主張歸入道家／黃老）</strong></td><td>• 胡適《中國中古思想史長篇》<br>• 熊鐵基《秦漢新道家》</td><td>• 胡適：「雜家是道家的前身，道家是雜家的新名。」司馬談所謂廣義道家（「因陰陽之大順，采儒墨之善，撮名法之要」）就是《漢志》雜家；因《漢志》把道家範圍縮小為老莊，才容不下《呂覽》《淮南》。<br>• 熊鐵基：劉向父子因呂不韋、劉安皆有「政治問題」，不願列入曾是漢家指導思想的黃老道家，才「臨時」設雜家；兩書實為「秦漢新道家」。</td></tr><tr><td><strong>三、認同成立<br>（肯定其調和宗旨）</strong></td><td>• 江瑔《讀子卮言》<br>• 張琦翔《秦漢雜家學術》</td><td>• 江瑔：「蓋雜家者，道家之宗子，而諸家者皆道家之旁支也。」本於道家而旁通博綜。<br>• 張琦翔：「雜取眾說而能自立宗旨，雜而能成家也。」此「雜」乃「調和」（兼揉眾長、捨短免矛盾、融合為一），非湊合或混合。</td></tr></tbody></table></div>
+<h2 class="sec-title">二、「雜家」的索源與《漢書‧藝文志》的準確定義</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>先秦至漢初未有「雜家」之名：</strong>①《莊子‧天下篇》並列諸子未分派；②《荀子‧非十二子篇》分諸子為七類（與《天下篇》對宋鈃歸類已異）；③《韓非子‧顯學》只談儒墨；④《呂氏春秋‧不二篇》點評十人要旨（「老耽貴柔，孔子貴仁…」）；⑤《淮南子‧要略》未提學派觀念；⑥ 漢武帝時司馬談〈論六家要旨〉提出道、儒、墨、陰陽、法、名六家（尊道家）；⑦ 漢哀帝時劉向《別錄》、劉歆《七略》（獨尊儒術）分諸子為「九流十家」，班固《漢書‧藝文志》因襲之，始見「雜家」一名。</p>
+<div class="quote-box"><p style='margin:0.3rem 0'>【必引原文】《漢書‧藝文志‧諸子略》雜家小序：「雜家者流，蓋出於議官。兼儒、墨，合名、法，知國體之有此，見王治之無不貫，此其所長也。及蕩者為之，則漫羨而無所歸心。」</p><p style='margin:0.3rem 0'>白話解讀／考場用法：代表作：《呂氏春秋》《淮南子內篇》（另有輯本《尸子》及部份存於今本《尉繚子》之《尉繚》，餘皆佚）。</p></div>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>《漢志》定義的四個核心重點：</strong>① 淵源：出於「議官」，與他家同出於王官；② 特點：「兼儒、墨，合名、法」，整合各家成己說；③ 宗旨：重「治道／王治」（顏師古注：「王者之治，於百家之道無不貫綜」），此「雜」是「會聚」而非「雜糅」，以主導思想貫穿各家（張雙隸語）；④ 末流弊病：「蕩者為之」才漫羨無歸心——此處針對末流而言（反駁馮友蘭誤將此句當雜家本質！《漢志》論儒家「辟者」、道家「放者」、陰陽家「拘者」文末皆批末流）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>《漢志》雜家為何收《東方朔》賦、《臣說》賦？</strong>余嘉錫提出兩大原因：① 東方朔「其學為雜家，而詩賦非其所長」；② 現實庋藏需要（分屋列架，須顧及各類卷帙多寡均衡）。此現實權宜並不影響班固對雜家學派的清晰定義。</p>
+<h2 class="sec-title">三、後世書目中「雜家」的變質（從「治國之術」→「龐雜垃圾桶」）</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>1. 《隋書‧經籍志》的轉折：</strong>定義承《漢志》（「雜者，兼儒、墨之道，通眾家之意，以見王者之化，無所不冠者也……放者為之……是以雜錯漫羨，無所指歸」），但有三大變化：① 因《周禮》無「議官」（姚明輝語），改稱出於「史官」；② 改「合名法」為「通眾家之意」；③【最關鍵】因魏晉後子書式微、新體裁湧現，《隋志》出於現實分類需要，把筆記（崔豹《古今注》）、類書（《華林遍略》）甚至佛道之作（《高僧傳》）全塞進雜家！高路明指《隋志》令雜家由綜合各家變成「駁雜」。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>2. 清《四庫全書總目》的徹底擴大：</strong>四庫館臣見墨家（僅《墨子》《晏子》）、名家（僅《公孫龍子》等三書）、縱橫家（僅《鬼谷子》）書太少，從明黃虞稷《千頃堂書目》全併入雜家，並將雜家擴為六屬：「雜學（立說）、雜考（辨證）、雜說（議論兼敘述）、雜品（物理纖瑣）、雜纂（類輯舊文）、雜編（合刻諸書）」。余嘉錫嚴批《四庫》不解《漢志》本意：「若如所言，則可並九流於一家，易子部為雜部矣。」</p>
+<h2 class="sec-title">四、梁德華老師的核心觀點與總結（論文高分關鍵！）</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>1. 援引李零「半學半術」說重新定位雜家：</strong>李零《人往低處走》指出司馬談六家非平衡思想派別，而是「半學半術」（儒、墨、道為「學」；法、名刑名法術、陰陽數術方技為「術」）。梁老師指出：用此視角審視《漢志》雜家，它並非先秦意義上的傳統思想學派，而是一種兼採百家之長、反映戰國以來學派融合趨勢的「治國之術」。不應以先秦學術眼光去否定它，班固據圖書內容與思想特點設立雜家完全合理。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>2. 有力反駁熊鐵基「政治問題說」：</strong>① 若劉向父子真忌諱呂不韋、劉安的政治問題，大可「存而不錄」，何必多此一舉另立「雜家」與道家並列？②《漢志》道家類已收錄大量黃老道家之作（如《黃帝四經》《管子》），班固不將《呂覽》《淮南》歸入道家，正因認為兩者學術特點確有差異。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>3. 結語：</strong>後世學者之所以貶抑「雜家」不成一家，主要是混淆了後世目錄學（《隋志》《四庫》）中「龐雜的圖書分類」與《漢志》原本清晰定義的「綜合眾長的治國之術」。</p></div>
+    </article>
+    
+    <article class="section-card note-section" id="lec4" data-lec="lec4">
+      <div class="section-banner">
+        <h2>【第四講】 版本學概要</h2>
+        <p>重點：釋名｜寫本與刻本｜版式與外形｜域外漢籍｜善本準則「三性九條」｜古今四大應用實例</p>
+      </div>
+      <div class="pill-bar" style="margin:0.4rem 0 0.8rem;">
+        <a class="pill" href="fables.html#fable4">🏮 讀本講寓言故事</a>
+        <a class="pill" href="games.html">🎮 玩互動小遊戲測驗</a>
+        <a class="pill" href="predict.html">🎯 看相關預測題</a>
+      </div>
+      <div class="note-content"><h2 class="sec-title">一、「版」、「本」、「版本」與「版本學」釋名</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>「版」：</strong>《說文》：「片也，從片，反聲。」（段玉裁注：一分為二之半木）。又解作「牘」或「方」：王充《論衡‧量知》「析之為板，力加刮削，乃成奏牘」；《儀禮‧聘禮》鄭玄注「百名（字）以上書於策（編連的竹簡），不及百名書於方（木板）」。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>「本」：</strong>《說文》原義樹根。最早指稱書籍見劉向《別錄》：「一人持本，一人讀書，若怨家相對。」原本指需校定的國家藏書，「書」指據以校對的他書，後來通用。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>「版本」連用與含義演變：</strong>連用始於宋代（《宋史‧崔頤正傳》咸平初、朱熹《上蔡語錄》後跋、沈括《夢溪筆談》記馮瀛王印五經後皆為板本）。宋代專指雕版印書（清葉德輝《書林清話》：「雕板謂之板，藏本謂之本」）。現代含義擴大（王欣夫、顧廷龍、杜澤遜）：不再限於雕版或紙本，包含寫本、鈔本、稿本、鉛印、影印，乃至光盤等「電子版」，概念相當於「異本」（一種書的各種不同本子）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>早期雕版實物：</strong>唐咸通九年（868）刻本《金剛經》（1899 年斯坦因於敦煌石窟發現，現藏英國國家圖書館）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>「版本學」源流與定義：</strong>狹義研漢後紙質圖書，廣義含先秦簡策。西漢誕生，宋代確立為獨立學科，清代鼎盛，清末葉德輝《書林清話》正式定名（惟專指宋元舊鈔過狹）。顧廷龍、毛春翔定義：研究寫本、歷代刊本、批校本、稿本的雕版與傳抄源流、善劣原翻、印紙墨色、字體刀法、藏書印記、版式行款、裝潢式樣及鑒定規律之專門科學。</p>
+<h2 class="sec-title">二、紙本文獻的版本類型</h2>
+<div class="table-wrap"><table><thead><tr><th>大類</th><th>細分類型與具體說明</th></tr></thead><tbody><tr><td><strong>（一）寫本<br>（又叫抄本）<br>※明清大部頭如《永樂大典》《四庫全書》僅有寫本</strong></td><td>1. 手稿本：作者親筆所寫，往往多勾改塗乙。<br>2. 清稿本：多請人謄清再經作者校定，有少量作者手跡添改與印鑒（例：蒲松齡《聊齋志異》清稿本）。<br>3. 影鈔本：照底本影摹，不爽毫髮逼近原本（例：明毛晉「影宋鈔」；上海涵芬樓景印劉泖生影寫北宋本《淮南子》）。<br>4. 一般抄本：名家抄本極珍貴，常用自家專印格紙（版心印堂號）、有校語題記印記（例：明毛晉汲古閣、清錢曾述古堂、鮑廷博知不足齋、黃丕烈士禮居）。</td></tr><tr><td><strong>（二）刻本<br>（多維分類）</strong></td><td>• 按時代：唐五代、宋、金、元、明、清、民國刻本。<br>• 按地域：南宋蜀本（四川）、浙本（浙江）、建本／閩本（福建）；金元平水本（山西臨汾）。<br>• 按出資者：官刻本（例：清武英殿本《史記》）、家刻本（例：毛晉汲古閣蜀大字本《孔氏家語》）、坊刻本。<br>• 按先後／刷印：初刻、重刻、覆刻（影刻）；初印、重修、增修、遞修。<br>• 按墨色：藍印（明人多）、朱印（清人多）多作校樣；墨印。<br>• 按大小／版式／行款：開版小稱「巾箱本／袖珍本」；黑口／白口本；十行／八行本；大字／小字本。</td></tr><tr><td><strong>（三）特別刻本<br>（三大特種）</strong></td><td>1. 套印本：兩色以上多版套印（例：明《十竹齋畫譜》）。<br>2. 活字本：單字字模排版，印完可拆版再用，經濟方便（例：清雍正四年武英殿銅活字本《古今圖書集成》）。<br>3. 批校本、題跋本：經讀書人批注校勘或加題跋。名家批校（清初何焯、清中葉黃丕烈/盧文弨/顧廣圻、清末民國繆荃孫/傅增湘/王國維批校《水經注箋》）、題跋（錢謙益/朱彝尊/葉德輝/鄭振鐸）均極名貴。</td></tr></tbody></table></div>
+<h2 class="sec-title">三、古籍之單頁版式、外形結構與出版標記（術語全集）</h2>
+<div class="table-wrap"><table><thead><tr><th>類別</th><th>專業術語詳解（名詞解釋必備！）</th></tr></thead><tbody><tr><td><strong>單頁版式<br>（共 8 項）</strong></td><td>• 版框（邊欄）：四周粗線（上欄、下欄、左右欄）；分單邊、雙邊、左右雙邊（上下單線兩旁雙線）。<br>• 界行：字行間分界線；紅線稱「朱絲欄」，黑線稱「烏絲欄」。<br>• 版心（中縫／書口／版口）：每頁正中較窄一格，常刻書名、卷次、頁碼、字數、刻工姓名。<br>• 魚尾：版心中間作折頁基準之魚尾形圖案（單魚尾、上下對稱雙魚尾）。<br>• 象鼻：連接魚尾與版框之線。粗稱「大黑口／闊黑口」；細稱「小黑口／線黑口／細黑口」；無象鼻稱「白口」；白口刻字稱「花口」。<br>• 天頭（書眉）：上欄以外空白處；地腳：下欄以外空白處。<br>• 書耳（耳格）：版框左欄外上方題寫篇名的小方格，主要見於宋代「蝴蝶裝」版面。</td></tr><tr><td><strong>外形結構<br>（共 7 項）</strong></td><td>• 書衣（書皮）：最外層較厚保護紙（毛晉用宋箋藏經紙/宣德紙；錢曾用五色箋紙）。<br>• 書簽：貼於書衣左上方的長方形紙/絲條，標書名（常請名人題寫）。<br>• 書名頁：書衣之後題有書名的一頁。<br>• 書首（書頭）：書上端；書根：書下端（古書多平放，常於書根題書名簡稱、冊數「凡X／X止」與冊次）。<br>• 書腦：裝訂線右邊部分；書脊（書背）：裝訂線右側截面。</td></tr><tr><td><strong>出版標記<br>（共 2 項）</strong></td><td>• 刊語：非正文，刊印者加刻的姓名、時間與地點（例：南宋紹興 22 年／1152 刻《抱朴子內篇》卷二十末刊語）。<br>• 牌記（牌子／書牌子）：出版者說明版本情況的專門標誌，記刊刻時間地點姓名，常有版權聲明（例：宋光宗紹熙年間《東都事略》牌記「眉山程舍人宅刊行 已申上司 不許覆板」；他書如「不許翻刻 千里必究」）。</td></tr></tbody></table></div>
+<h2 class="sec-title">四、域外漢籍的重要性</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>定義與分類：</strong>古代中國周邊受漢文化影響國家以漢文（文言文）撰寫刊行之書。分「嚴格意義上的漢籍」（以中國古籍為底本抄寫翻刻）與「准漢籍」（外國作者用漢文撰著）。主要三類印本：① 朝鮮本（高麗本：漢文、諺文、漢字諺解本）；② 和刻本（日本本：純漢文、日文、日文假名訓讀注釋本）；③ 越南本（漢文、喃字、漢喃合璧本）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>兩大核心學術價值＋三大實例：</strong></p>
+<p style="margin:0.35rem 0"><strong>◦ </strong><strong>價值 1：保存本土已佚或更佳的版本：</strong>① 元辛文房《唐才子傳》十卷足本清初在華佚失，《四庫全書》僅從《永樂大典》輯出殘缺八卷本；賴早年傳入日本「五山版」不斷翻刻（收入《佚存叢書》），方存十卷全貌。② 南宋李壁箋注《王荊文公詩》，中國現存刻本均經劉辰翁刪節原注；惟日本蓬左文庫藏「朝鮮活字本」底本源自未刪節宋刻本，保留多至一倍注釋，為已知最佳本。</p>
+<p style="margin:0.35rem 0"><strong>◦ </strong><strong>價值 2：翻刻態度嚴肅，不妄改底本：</strong>明知底本有誤亦照樣覆刻，兼作細緻校勘。例：1752 年（日本寶曆二年）日本東都崇文堂、文蔭堂據明汲古閣本翻刻宋婁機《漢隸字源》，序言堅持「原本微有可疑，亦弗妄加一毫私意以增損之，具有其舊，他日重考」。</p>
+<h2 class="sec-title">五、古籍善本之重要性與評定準則</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>讀誤本貽笑的三個經典故事：</strong>①《顏氏家訓‧勉學》：江南權貴讀誤本〈蜀都賦〉注「蹲鴟，芋也」誤作「羊也」，人送羊肉竟然回信「損惠蹲鴟」，舉朝驚駭；② 葉夢得《石林燕語》：教官偶檢誤刻福建本《周易》出題「乾為金，坤亦為金，何也？」（實為「釜」字漏刻上兩點）；③ 歐陽修《六一詩話》：陳世卿得杜甫〈送蔡都尉詩〉脫字舊本「身輕一鳥□」，眾客試補疾、落、起、下皆莫能定，後得善本乃「身輕一鳥過」，嘆服一字千金。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>清‧張之洞《輶軒語‧語學篇》「善本三義」：</strong>善本非「紙白版新」，乃前輩精校細勘、不訛不闕之本。簡法：看序跋是否本朝校刻、卷尾附《校勘記》。三義：① 足本（無闕卷、未刪削）；② 精本（精校、精注）；③ 舊本（舊刻、舊鈔）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>清‧丁丙《善本書室藏書志‧自序》四準則：</strong>① 舊刊（宋元舊刊）；② 精本（明洪武迄嘉靖翻宋精刻）；③ 舊鈔（清代名家如知不足齋鮑氏等影鈔宋元精本）；④ 舊校（乾嘉盧抱經、黃蕘圃、孫星衍精校本）。</p>
+<div class="tip-box"><p style='margin:0.25rem 0'>當今善本評定標準——《中國古籍善本書目》「三性九條」（必考！）</p><p style='margin:0.25rem 0'>【三性】：① 歷史文物性、② 學術資料性、③ 藝術代表性。</p><p style='margin:0.25rem 0'>【九條】：1. 元代及元代以前刻印、抄寫圖書（含殘本零頁）；2. 明代刻印、抄寫圖書（版印模糊、流傳尚多者不收）；3. 清乾隆及乾隆以前流傳較少的印本、抄本；4. 太平天國及歷代農民革命政權印行圖書；5. 辛亥革命前具獨到見解／學派特點／系統之稿本及罕見刻抄本；6. 辛亥前反映特定時期、領域、事件資料之稿本及罕見本；7. 辛亥前名人學者批校、題跋或過錄前人批校有參考價值本；8. 反映古代印刷技術水平之活字本、套印本、精版畫刻本；9. 明代印譜全收，清代集古／篆刻印譜有特色或親筆題記者收。</p><p style='margin:0.25rem 0'>【善本珍品實例】：南宋世彩堂本《昌黎先生集》（廖瑩中刻，書法擬褚遂良、柳公權，歷經項元汴、海源閣楊氏等遞藏，現藏中國國家圖書館）。</p></div>
+<h2 class="sec-title">六、版本學之古今四大應用實例</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>例一（古籍彙校）：《鶡冠子彙校集注》：</strong>以明萬曆五年《子彙》本為底本，廣求明正統《道藏》本、《四部叢刊》明翻宋本、明弘治碧雲館活字本、清武英殿活字本、《四庫》本、唐《群書治要》及「唐人寫本」殘卷等十種舊本比對，校正字句還原原貌。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>例二（發現注文混入正文）：清乾隆武英殿本《後漢書‧郭太傳》：</strong>范曄因父名「泰」避諱改作「郭太」。殿本於李賢小注後竟將「初太始至南州……」一段排作正文。清錢大昕《廿二史考異》提「四疑」：① 避父名篇中前後稱林宗，此獨書名；② 其事已載《黃憲傳》不當重出；③ 叔度書字不書姓；④ 與前「名震京師」詞重。後見明嘉靖汪文盛刻本，證實該段確為注文，殿本、元大德本、汲古閣本皆誤混入正文。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>例三（現代文學版本研究）：張愛玲〈第一爐香〉（梁慕靈研究）：</strong>比對 1943《紫羅蘭》初刊本、1944《傳奇》初版本、1946 上海/香港增訂本、1968 台灣皇冠本、大陸十月本。關鍵異文：初刊/初版/上海增訂本作「這一席話，觸耳驚心」→香港增訂本誤作「觸目驚心」（說話非目見，不合情理）→皇冠/十月本妄改「刺耳驚心」（張愛玲他處用「刺耳」皆指難聽反感，然此處薇龍實認同梁太太所言）。證實初刊本最佳，見編輯排版植字亦致版本變異。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>例四（梁老師實地版本考證）：元‧李恕《五經旁訓》：</strong>《中國古籍善本書目》記台灣國圖藏「明萬曆 24 年陳大科刻本」，梁老師親赴台灣國圖（見原書無序跋）及台北故宮（見明朱升《五經旁訓》卷前有萬曆 24 年陳大科序），修正了《善本書目》張冠李戴之誤；又考證中大善本書庫藏本為萬曆 23 年鄭汝璧本（底本為嘉靖游居敬校本），且為哈佛燕京藏清印本之底本。證實結合目錄與調研原書能修正目錄訛誤。</p></div>
+    </article>
+    
+    <article class="section-card note-section" id="lec5" data-lec="lec5">
+      <div class="section-banner">
+        <h2>【第五講】 校勘學概要</h2>
+        <p>重點：校勘與校讎｜歷史與功用｜古籍四大訛誤（訛脫衍倒＋兩重誤）｜陳垣「校法四例」全實例</p>
+      </div>
+      <div class="pill-bar" style="margin:0.4rem 0 0.8rem;">
+        <a class="pill" href="fables.html#fable5">🏮 讀本講寓言故事</a>
+        <a class="pill" href="games.html">🎮 玩互動小遊戲測驗</a>
+        <a class="pill" href="predict.html">🎯 看相關預測題</a>
+      </div>
+      <div class="note-content"><h2 class="sec-title">一、校勘、校讎與校勘學</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>釋名：</strong>「校」本義犯人木枷（《說文》「木囚也」），兩片比對大小，引申為比勘核對（《國語》正考父校商頌）；「勘」亦作「刊」（清鈕樹玉考：古書用竹簡，發現錯誤削除訂定，故《玉篇》訓「削也，定也」；應劭記劉向「先書竹，改易刊定」）。「校勘」一詞見於南北朝（梁沈約、《北史》）；「校讎」首見劉向《孫卿新書書錄》，應劭解「一人持本，一人讀書，若怨家相對，故曰讎」。狹義校讎＝校勘（改正字句篇章錯誤）；廣義校讎兼指版本、校勘、目錄、典藏。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>發展史與名著：</strong>① 先秦實例：《呂氏春秋‧察傳》子夏過衛，聞讀史記「晉師三豕涉河」，據字形文義斷為「己亥涉河」；② 西漢劉向總結形近誤（「見/典」「陶/陰」）、音近誤（「盡/進」「賢/形」）；③ 陳朝陸德明《經典釋文》；④ 宋彭叔夏《文苑英華辨證》分「承訛當改、別有依據不可妄改、義可兩存不必遽改」三例，謹嚴不輕改古書；⑤ 清代確立為專門學科（梁啟超《清代學術概論》）：王念孫《讀書雜志》（《淮南內篇》後序列 62 種誤例，分誤脫衍倒）、俞樾《古書疑義舉例》、劉師培補、楊樹達續補、孫詒讓《札迻》。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>兩大功用＋必引實例：</strong>① 恢復古籍本來面目，為讀書治學之本（胡適〈校勘學方法論〉；王叔岷〈校讎通例〉引昔人讚盧文弨「他人讀書，受書之益；子讀書，則書受子之益」）。【經典實例】：《漢書‧藝文志》記孔安國獻《古文尚書》遭巫蠱事，與《史記‧孔子世家》記孔安國「蚤卒」矛盾；清初閻若璩《尚書古文疏證》據荀悅《漢紀‧成帝紀》「孔安國家獻之」，補《漢書》脫去的「家」字，疑問渙然冰釋。② 鑒別善本的有效方法：如顧千里以元刊本《韓詩外傳》勘明程榮、毛晉諸刻，定其遠勝明本。</p>
+<h2 class="sec-title">二、古籍訛誤之四大類型（訛、脫、衍、倒）＋兩重錯誤</h2>
+<div class="table-wrap"><table><thead><tr><th>類型</th><th>定義與成因</th><th>講義全部經典實例（考場任選引用）</th></tr></thead><tbody><tr><td><strong>1. 訛<br>（誤字）</strong></td><td>原有文字寫錯（形近、音近、不明典故等）</td><td>• 洪邁《容齋四筆》：周必大刻《蘇魏公集》，〈東山長老語錄序〉「側定政宗」四字皆誤，洪邁據《莊子‧外物》「廁足而墊之致黃泉」證當作「廁足致泉」。<br>• 王念孫《讀書雜志》校《墨子‧非儒下》：「昔大以治人…遠施用偏，近以循身」，「昔/用/循」因形近致誤，當作「皆/周/脩」。<br>• 段玉裁《戴東原先生年譜》：明鍾惺評《水經注》「水出松果之山」，本訛作「之上」，鍾惺不知松果為山名（見《山海經》），誤作松樹之果反連圈讚為妙景（王國維據《大典》證作「山」）。</td></tr><tr><td><strong>2. 脫<br>（漏字）</strong></td><td>原有文字丟失（脫字/句/簡/行/頁；鈔刻或臆改）</td><td>• 王叔岷《校讎通例》校《莊子‧天地》：「夫道，覆載萬物者也」據《鶡冠子》陸佃注、《淮南子》及成玄英疏，證今本脫「天地化生」四字，當作「覆載天地，化生萬物者也」。<br>• 張舜徽校武英殿本《二十四史》：對校百衲本發現殿本嚴重脫頁（《宋書》《南齊書》《宋史》《金史》）與缺行（如《宋史‧田況傳》竟缺 18 行）。</td></tr><tr><td><strong>3. 衍<br>（羨文）</strong></td><td>增加原來沒有之文字（鈔刻而衍、臆加而衍、涉上下文而衍）</td><td>• 南宋黃善夫刻《史記》（三家注合刻第一本）：〈龜策列傳〉重複 26 字；〈司馬相如列傳〉正文 19 字加索隱 40 字共 59 字重複出現。<br>• 王念孫校《淮南子‧氾論》：「誦先王之詩書，不若聞得其言，聞得其言」→涉上文《詩》《春秋》衍「詩」字，涉下文衍兩「得」字（據高注及《文子‧上義》證）。</td></tr><tr><td><strong>4. 倒<br>（倒文／錯簡）</strong></td><td>文字位置顛倒錯亂（糾正稱「乙正／乙轉」；字數多稱「錯簡」）</td><td>• 王念孫、王叔岷校《淮南子‧人間》：「家富良馬」當乙正為「家富馬良」（與「家富」相對，《漢書》注、《藝文類聚》《太平御覽》等諸書引並同）。<br>• 王念孫《荀子雜志》校〈非相〉：「分別以喻之，譬稱以明之」據《韓詩外傳》《說苑》乙正為「譬稱以喻之，分別以明之」。</td></tr><tr><td><strong>兩重錯誤</strong></td><td>同句同時包含兩類錯誤</td><td>• 既訛且脫：《論衡‧超奇》「孫叔敖決期，令君之兆著」→孫詒讓《札迻》據《淮南子》指「期」下脫「思」字（期思之水），「君」訛為「尹」（令尹）。<br>• 既脫且衍：《呂氏春秋‧忠廉》「摯執妻子」→王叔岷指摯/執古通，寫者誤合兩本又奪「其」字，當作「執其妻子」（《文選》注可證）。</td></tr></tbody></table></div>
+<h2 class="sec-title">三、陳垣《校勘學釋例》「校法四例」（必考大題！）</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>背景：</strong>陳垣選取「寫刻極精，校對極差，錯漏極多」的沈刻《元典章》作反面教材，於卷六「第四十三．校法四例」系統提出四種校勘方法：</p>
+<div class="table-wrap"><table><thead><tr><th>校法</th><th>原理、步驟與優缺點評價</th><th>講義全部經典實例</th></tr></thead><tbody><tr><td><strong>1. 對校法<br>（機械法／死校）</strong></td><td>• 方法：以同書祖本或別本對讀，遇異處注於旁。<br>• 優點：最簡單穩當、不參己見，能保存古本面目（如「校宋本」「校元本」；清陸貽典、黃丕烈、顧千里善用）。<br>• 缺點：只校異同，不校是非。<br>• 操作原則（杜澤遜補充）：凡校一書必先用對校；異本多時須先審序跋、清版本系統，同系統連怪錯皆同，只需「祖本與祖本通校」，衍生本作「參校本」。</td><td>• 張元濟校《史記》：以南宋黃善夫本與清武英殿本通校，其餘百衲宋本、汲古閣本等作參校本。<br>• 張元濟以南宋紹興刻本對校明嘉靖聞人詮刻本《舊唐書‧李白傳》，發現明本脫去 26 字（「既而玄宗召筠赴京師…白」）。</td></tr><tr><td><strong>2. 本校法</strong></td><td>• 方法：以本書前後互證（循覽上下文義、文法文例、韻例、目錄與正文、注文與正文互校）。<br>• 適用時機：未得祖本或別本前最宜用，要求熟讀全書、爛熟於胸。</td><td>• 聞一多《離騷校補》：「時亦猶其未央」→據《離騷》四句「其猶未」文法及王逸注「尚未盡」，乙正為「其猶未央」。<br>• 俞樾《諸子平議》校《莊子‧刻意》：「聖人休休焉，則平易矣」→據〈天道篇〉「休焉，休則虛」，正為「聖人休焉，休則平易矣」。</td></tr><tr><td><strong>3. 他校法</strong></td><td>• 方法：以他書校本書（採自前人書、後人引用/類書、同時並載史料）。杜澤遜指實屬「片段對校」。<br>• 特點：範圍廣、用力勞，但有時非此不能證訛。</td><td>• 劉文典《淮南鴻烈集解》：遍取《書鈔》《治要》《御覽》《文選注》引文逾千條互校，並區分許慎/高誘注。<br>• 梁老師用「漢達文庫」他校實例①：排比《荀子‧君道》與《韓詩外傳》卷四（顧千里據之校《荀子》「貴名果明→白」；許維遹補《韓詩》脫字；補《荀子》「惟明主能愛其所愛」二句脫文）。<br>• 梁老師他校實例②：排比《史記》《漢書》《漢紀》，校出今本《漢紀》「張耳→張良」、「齊桓公→齊襄公」、「文帝之恭儉→文景之恭儉」。</td></tr><tr><td><strong>4. 理校法<br>（綜合考證法）</strong></td><td>• 方法：無古本可據或數本互異時，綜合①義理（思想內容）、②語言文字（文字音韻訓詁）、③歷史文化知識（如避諱）推理判斷（董洪利、杜澤遜語）。<br>• 評價：段玉裁謂「定其是非最難」；陳垣警示「最高妙者此法，最危險者亦此法」，須通識為之，否則鹵莽滅裂以不誤為誤。</td><td>• 陳垣《史諱舉例》：《南史‧隱逸傳》「陶潛字淵明。或云深明，字元亮」→結合《宋書》他校與唐代避高祖諱改「淵」為「深」的歷史知識，推斷乃後人回改顛倒致誤。<br>• 王念孫《讀書雜志》校《戰國策》「觸讋」實為「觸龍言」→綜合《史記》《太平御覽》《漢書》北宋姚宏注及《荀子注》五種證據（梁啟超讚王氏「校法最精最慎」）。</td></tr></tbody></table></div>
+<h2 class="sec-title">四、藏書家校勘觀與綜合校勘實例</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>葉德輝《藏書十約》：</strong>「書不校勘，不如不讀。」列校勘八善（習靜養心、有功古人、不生潮霉、名傳後世、免忘、增記問、破睡禦寒、熟習源流）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>張之洞《輶軒語》：</strong>「讀書先宜校書，校者以善本與俗本對勘，正其偽脫也……但校後宜讀，若校而不讀便成笑柄。」</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>綜合校勘實例：</strong>① 王念孫校《漢書‧賈誼傳》「為官名悉更，奏之」，據《史記》及顏師古注證當作「悉更秦之法」（秦訛為奏、脫法字）；② 梁德華校荀悅《漢紀》「令兩女子洗足」，綜合《漢書》、六朝抄本、王叔岷考證及王充《論衡‧譏日》「洗，去足垢」，證「洗」已有洗足義，「足」字乃後人妄加當刪。</p></div>
+    </article>
+    
+    <article class="section-card note-section" id="lec6" data-lec="lec6">
+      <div class="section-banner">
+        <h2>【第六講】 古類書及其利用</h2>
+        <p>重點：類書辨析｜起源成因三分類｜唐宋四大名著｜四大利用｜引用四大陷阱｜電子檢索</p>
+      </div>
+      <div class="pill-bar" style="margin:0.4rem 0 0.8rem;">
+        <a class="pill" href="fables.html#fable6">🏮 讀本講寓言故事</a>
+        <a class="pill" href="games.html">🎮 玩互動小遊戲測驗</a>
+        <a class="pill" href="predict.html">🎯 看相關預測題</a>
+      </div>
+      <div class="note-content"><h2 class="sec-title">一、何謂「類書」？（與百科全書、辭書的精準辨析）</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>定義：</strong>中國古代工具書，采輯古籍所載有關事物，依類或按韻編排，以備檢索文章辭藻、掌故事實之用。胡道靜稱其為「百科全書」和「資料匯編」之綜合體（例：《太平御覽》卷三十〈正月十五日〉抄撮各種古籍中元宵節起源、祭祀、迎紫姑神及詩詞）。</p>
+<div class="table-wrap"><table><thead><tr><th>比較對象</th><th>核心分別（考場必寫辨析）</th></tr></thead><tbody><tr><td><strong>類書 vs 百科全書</strong></td><td>百科全書是「系統化闡述」各門知識；類書只是將古籍「部分且片段資料抄撮成書」，並不加以論述說明。</td></tr><tr><td><strong>類書 vs 辭書（字書）</strong></td><td>辭書重心在「歸納釋義」，引例句只為印證詞義（例句限於句子、數量少、以時代早為佳）；類書重心在「摘取文句」，不作新歸納（釋義只引《說文》《爾雅》《廣韻》），追求抄集文句豐富廣泛。<br>※ 必舉例：清《佩文韻府》雖依韻編排看似字書，但編輯目的在彙集詞藻、重心在摘句，故仍屬類書（《永樂大典》亦依韻編排）。</td></tr></tbody></table></div>
+<h2 class="sec-title">二、類書之起源、定名、成因與三大分類</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>類書之祖：</strong>三國魏文帝曹丕（延康元年至黃初三年，220–222）命繆襲、王象等諸儒撰《皇覽》（千餘篇，《隋志》120 卷，今早佚）。宋王應麟《玉海》：「類事之書，始於《皇覽》。」《四庫提要》：「考割裂古書分隸門目者，始魏繆襲、王象之《皇覽》。」六朝其他類書（多佚）：北齊《修文殿御覽》、梁《華林遍略》。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>定名過程：</strong>後晉劉昫《舊唐書‧經籍志》首立「類事」一目（著錄 22 部）；北宋歐陽修《新唐書》改「類事」為「類書」，自此流行。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>產生原因（兩大背景）：</strong>① 朝野「炫博」風氣：以博聞強識為上，記憶有限須類輯群書備問對（唐杜寶《大業雜記》載梁武帝不服隱士劉孝標《類苑》120 卷，即敕華林園學士 700 餘人撰《華林遍略》事類數倍於之）；② 六朝駢文辭賦講究用典與辭藻（黃侃《文心雕龍札記》、張滌華《類書流別》所論）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>三大分類：</strong>① 義系類書：按材料義類分部（天文、地理、人事），古代大多屬此，分綜合性與專科性；② 音系類書：摘 2–4 字短語按末字韻編排，供找詞藻出處（例：元《韻府群玉》、清《佩文韻府》）；③ 形系類書：按二字詞「上一字」字形歸類（例：清《駢字類編》）。</p>
+<h2 class="sec-title">三、唐宋類書大盛與四部著名類書詳覽</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>唐宋盛況：</strong>唐代《新唐志》錄 40 餘部，三部官修（《藝文類聚》《文館詞林》《初學記》）、兩部私撰（《北堂書鈔》《白孔六帖》）；其中《北堂書鈔》《藝文類聚》《白氏六帖》《初學記》合稱「唐代四大類書」。宋代大盛，《宋史‧藝文志》逾 300 部（幾等於前代總和），乃因宋太宗「欲以文化成天下」，詔修大型類書（《太平御覽》《太平廣記》《文苑英華》《冊府元龜》）。</p>
+<div class="table-wrap"><table><thead><tr><th>書名與朝代</th><th>編者與規模</th><th>體例特色與必引文獻價值實例</th></tr></thead><tbody><tr><td><strong>1. 《北堂書鈔》<br>（隋編／唐初）</strong></td><td>虞世南任隋秘書郎時於省後堂私撰（原 173 卷，現存 160 卷）。唐太宗稱世南有「五絕」。</td><td>• 體例：每目先用大字摘群書字句，再用雙行小字注書名或原文（例：卷 140〈指南車〉大字「周公所作，馬鈞遺法」，下注崔豹《古今輿服注》），專為寫文章遣詞用事備檢。<br>• 價值：引隋前古書 800 餘種（不含詩文集），十之八九已佚，於輯佚、校勘、保存史料用途極大。</td></tr><tr><td><strong>2. 《初學記》<br>（唐玄宗開元）</strong></td><td>唐玄宗命徐堅等官修，便諸皇子寫詩文查典故（30 卷，23 部 313 子目）。通行中華書局司義祖點校本（附許逸民索引）。</td><td>• 體例：每子目分「敘事」（古籍論述）、「事對」（提煉對偶句並注典故，如「再昇—周歷」）、「詩文」（詩賦）三部分。<br>• 價值：篇幅小但選編精審，多《藝文類聚》所無。實例：李玲玲《〈初學記〉引經考》比勘 1,566 條經注，據〈天部‧雷〉引《周易‧解卦》作「皆坼（裂開）」而非今本「圻（邊際）」，證實阮元《校勘記》正確。</td></tr><tr><td><strong>3. 《太平御覽》<br>（北宋太宗）</strong></td><td>李昉等奉詔編修（977–984），初名《太平總類》，太宗日進三卷欲一年讀遍，改今名。1,000 卷，55 部 4,558 子目。通行中華書局影印《四部叢刊》宋刻本。</td><td>• 體例：據已佚北齊《修文殿御覽》、唐《藝文類聚》、已佚唐《文思博要》編成；先列訓釋，再按經史子集排列，經史最豐、詩賦最少，呈「重事輕文」特點（對比九月九日：《類聚》引詩 15 首，《御覽》僅 7 首無賦）。<br>• 價值：徵引古書 1,690 餘種，保存佚書最豐富。實例：陳綺婷中大碩論〈《太平御覽》引《淮南子》研究〉證其可校訂正文、收輯佚文，並區分相混的許慎注與高誘注。</td></tr><tr><td><strong>4. 《冊府元龜》<br>（北宋真宗）</strong></td><td>王欽若、楊億等 15 人奉敕修（9 年成書）。1,000 卷，31 部 1,104 門，篇幅超《御覽》一倍。</td><td>• 體例：專輯歷代君臣事跡（上古至五代），以正史（十七史）為主，不取雜書小說。每部總序、每門小序極精彩，按時代排；缺點是「材料不注出處」故使用不便。<br>• 價值：所引十七史為北宋本，且保存大量唐五代實錄。三大實例：① 校《舊唐書‧李惠登傳》「居官無拔萃」當作「無枝葉」；② 陳垣據卷 567 補《魏書‧樂志》宋版缺頁 289 字；③ 清邵晉涵及現代陳尚君《舊五代史新輯會證》（歷時 11 年、320 萬字）均藉《永樂大典》與《冊府元龜》輯出《舊五代史》。</td></tr></tbody></table></div>
+<h2 class="sec-title">四、類書的四大利用與審慎態度</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>1. 查找史料：</strong>依類查歷史、民俗、典制。例：唐歐陽詢《藝文類聚》卷 21〈人部‧交友〉提供唐前 19 部書 36 條材料及詩、賦、贊、箴（惟屬片段且有刪脫，應盡可能溯查原書）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>2. 查找辭藻：</strong>供作詩對偶用典及為古詩注出典（如《文選》李善注最長於注出典）。例：《初學記》卷三〈秋〉「事對」列「木落—草衰」等 26 對並一一注出典。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>3. 輯佚：</strong>《太平廣記》引古小說約 500 種大半失傳；《舊五代史》從《永樂大典》《冊府元龜》輯出；《太平御覽》引 1,689 種十之七八不傳，為輯佚寶庫。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>4. 校勘、考訂古書：</strong>汪辟疆稱乾嘉諸公（尤以高郵王念孫《讀書雜志》為最）先檢古本類書考證異文。王念孫校《漢書》三例：①〈張陳王周傳〉據《書鈔》《類聚》《御覽》《史記》刪衍字「各」；②〈蘇武傳〉據三類書及《漢紀》訂正「絕不飲食」為「絕不與飲食」（破顏師古曲解）；③〈張湯傳〉據《書鈔》《御覽》補脫一「光」字。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>學者警示（不可盲從類書）：</strong>朱一新《無邪堂答問》指《書鈔》《御覽》世無善本、出於眾手，不可單文孤證妄改；劉文典《三餘札記》指類書引文「實不可盡恃」，數書相同亦因轉抄沿訛（例：唐人避太宗諱改《四民月令》為「人」，宋《御覽》仍沿而不改）。</p>
+<h2 class="sec-title">五、引用類書校勘時必須注意的四大問題（必考論述題！）</h2>
+<div class="table-wrap"><table><thead><tr><th>問題類型</th><th>成因與講義必引經典實例</th></tr></thead><tbody><tr><td><strong>1. 因轉引而致誤</strong></td><td>類書多轉抄前人類書非見原書（如《御覽》轉抄《修文殿御覽》《藝文類聚》）。<br>• 經典例：《藝文類聚》卷四引東漢崔寔《四民月令》記七夕向河鼓織女祈請，學者曾據以斷牛郎織女傳說始於東漢；然檢《玉燭寶典》《初學記》《御覽》引《四民月令》皆無此文，實係竄亂了西晉周處《風土記》注文！楊琳考證該情節西晉才見記載。</td></tr><tr><td><strong>2. 常隨意編輯材料<br>（刪節拼合）</strong></td><td>摘錄原書時隨意刪節、張冠李戴拼合。<br>• 經典例：《太平御覽》卷 316 引《論語》載「太公陰謀」（實出《論衡‧語增篇》）；卷 271 引西漢劉向《新序》竟接以「又曰」談及後世東漢末曹操與袁紹之戰！</td></tr><tr><td><strong>3. 所載資料有誤<br>（憑記憶寫錯）</strong></td><td>編者憑記憶默寫致誤。<br>• 經典例：清《淵鑒類函》引不知何書的《唐太宗記》稱「八月十五為中秋節，三公以下獻鏡及盛露囊」；考《舊唐書‧玄宗本紀》開元 17 年、《封氏聞見記》《唐會要》，實為唐玄宗降誕日「八月五日千秋節」之訛誤。</td></tr><tr><td><strong>4. 流傳翻刻致誤</strong></td><td>原書無誤但多次翻刻產生形訛。<br>• 經典例：《藝文類聚》卷四〈三月三日〉引晉潘尼詩與張協賦均作「素卯」；據《初學記》引均作「素卵」（上巳節浮禽蛋習俗），證「卯」乃「卵」之翻刻形訛。</td></tr></tbody></table></div>
+<h2 class="sec-title">六、類書之電子檢索系統</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>漢達文庫「類書」資料庫：</strong>收唐宋主要類書（《北堂書鈔》《太平御覽》《冊府元龜》等）逾 3,400 萬字，據舊刻善本重新標點校勘，可按年代、作者、書名分類，並支援關鍵字及引書書名（如「淮南子」）檢索。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>中大圖書館「古今圖書集成」資料庫：</strong>清康熙年間編，中國現存古代規模最宏大、體例最完善、用處最廣、引文最準確的類書（1 萬卷、目錄 40 卷、1.6 億字；分曆象、方輿、明倫、博物、理學、經濟 6 彙編、32 典，每部下分匯考、總論、圖、表、列傳、藝文、選句、紀事、雜錄、外編十項），提供全文檢索、後分類檢索及原書圖像瀏覽。</p></div>
+    </article>
+    
+    <article class="section-card note-section" id="lec7" data-lec="lec7">
+      <div class="section-banner">
+        <h2>【第七講】 出土文獻及其利用</h2>
+        <p>重點：預流與二重證據法｜同時vs後時資料｜古今出土舉隅｜三大利用與六大實例｜電子檢索</p>
+      </div>
+      <div class="pill-bar" style="margin:0.4rem 0 0.8rem;">
+        <a class="pill" href="fables.html#fable7">🏮 讀本講寓言故事</a>
+        <a class="pill" href="games.html">🎮 玩互動小遊戲測驗</a>
+        <a class="pill" href="predict.html">🎯 看相關預測題</a>
+      </div>
+      <div class="note-content"><h2 class="sec-title">一、出土文獻的核心理論（寫論文開頭必用！）</h2>
+<div class="quote-box"><p style='margin:0.3rem 0'>【必引原文】陳寅恪〈陳垣燉煌劫餘錄序〉「預流」說：「一時代之學術，必有其新材料與新問題。取用此材料，以研求問題，則為此時代學術之新潮流。治學之士，得預於此潮流者，謂之預流……其未得預者，謂之未入流。」</p><p style='margin:0.3rem 0'>白話解讀／考場用法：強調做學問必須充分掌握新出土史料，才能跟上時代學術潮流。</p></div>
+<div class="quote-box"><p style='margin:0.3rem 0'>【必引原文】王國維《古史新證》「二重證據法」：「吾輩生於今日，幸於紙上之材料外，更得地下之新材料。由此種材料，我輩固得據以補正紙上之材料，亦得證明古書之某部分全為實錄……此二重證據法惟在今日始得為之。」</p><p style='margin:0.3rem 0'>白話解讀／考場用法：批評當時過分疑古思潮，提出以「地下之新材料」（甲骨、金文等）印證「紙上之材料」（傳世文獻）。陳寅恪序《王靜安先生遺書》概括其治學三目，第一目即「取地下之實物與紙上之遺文互相釋證」（其二為異族故書與吾國舊籍互補；其三為外來觀念與固有材料參證）。</p></div>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>日本學者太田辰夫「同時資料」vs「後時資料」：</strong>①「同時資料」：內容與外形（文字）同一時期產生（甲骨、金石、木簡、作者手稿，粗略言同朝代刊本如宋人宋刊亦可），屬第一手資料；②「後時資料」：外形比內容產生得晚，經轉寫轉刊者（如唐人集子的宋刊本；中國傳世文獻絕大部分屬此，經歷脫衍訛刪，成為語言與歷史研究障礙）。出土文獻多為同時資料，即屬後時資料亦遠較傳世本接近作者原意，故文獻價值極高。</p>
+<h2 class="sec-title">二、出土文獻的定義與古今重要發現</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>定義（張三夕《中國古典文獻學》）：</strong>從地下發現、著於出土文物上的「文字材料」（不含圖畫飾物等文物）；現代多指 1840 年鴉片戰爭以來藉現代田野考古出土的甲骨金石、簡帛及敦煌文獻。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>古代三大出土事例：</strong>① 許慎《說文‧序》記郡國山川得古鼎彝銘文；② 漢武帝末魯恭王壞孔子宅壁得古文《尚書》《禮記》《論語》《孝經》數十篇（「孔壁古文」，見《漢志》）；③ 西晉武帝太康二年（281）汲郡人不準盜發魏襄王墓，得戰國竹書數十車《汲冢書》75 篇（含《竹書紀年》《穆天子傳》等，見《晉書‧束晳傳》）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>現代六大重要出土發現：</strong>① 1899 年河南安陽殷墟甲骨文；② 1900 年敦煌莫高窟藏經洞（六朝、隋唐至宋初寫本、刻本，涵蓋政經軍事哲學宗教文學科技與中西交流）；③ 1973 年 12 月長沙馬王堆 3 號西漢墓簡帛（29 件約 12 萬字，含《老子》甲乙本、《黃帝四經》《周易》《戰國縱橫家書》《五十二病方》《導引圖》等）；④ 1972 年山東銀雀山西漢墓竹簡（含《孫子兵法》《孫臏兵法》《尉繚子》《六韜》《晏子》等）；⑤ 1960 年代以來湖北戰國楚簡（江陵望山/包山/郭店楚簡、曾侯乙墓竹簡及上博從香港市場收購 1,200 枚楚簡）；⑥ 2008 年清華大學藏戰國竹簡（校友趙偉國拍賣捐贈 2,388 枚戰國中晚期楚簡，含《尚書》殘篇、《系年》記西周至戰國前期史、《楚居》記楚起源都居）。</p>
+<h2 class="sec-title">三、出土文獻之三大利用與六大實例（必考大題！）</h2>
+<div class="table-wrap"><table><thead><tr><th>三大利用方向</th><th>具體出土實例與學術意義（考場直接照寫！）</th></tr></thead><tbody><tr><td><strong>1. 判別傳世文獻記載之是非</strong></td><td>• 例一（郭店楚簡《老子》）：<br>  ① 解決年代之爭：1993 年湖北荊門郭店戰國中期楚墓出土三組《老子》抄本，抄本必早於墓葬，徹底否定老子為漢初人或晚於莊子之說。<br>  ② 還原思想原貌：今本《老子》第 19 章作「絕聖棄智…絕仁棄義，民復孝慈」；郭店甲本僅作「絕智棄辯…絕偽棄慮，民復孝慈」，並無「絕仁棄義」！證先秦老子並不全然否定儒家仁義，今本或是漢後儒道互絀或受《莊子》外雜篇影響（張豐乾說）。<br>• 例二（臨潼西周青銅器《利簋》）：<br>  過去武王伐紂年代多達 44 說（前 1127 至前 1018，相差 109 年）。「夏商周斷代工程」據 1976 年臨潼出土《利簋》銘文記「甲子朝，歲鼎」（歲星位於中天），經天文學精算確定武王伐紂在公元前 1046 年。</td></tr><tr><td><strong>2. 填補傳世文獻記載之空白</strong></td><td>• 例三（敦煌《雲謠集雜曲子》）：<br>  晚唐歌詞選集，早於傳統認為最早的五代後蜀趙崇祚《花間集》。唐圭璋指其一舉攻破「詞為詩餘」「詞起中唐」「慢詞創自柳永」「唐無雙調《望江南》」「李白不能作《菩薩蠻》」「杜牧不能作《八六子》」六大傳統偏見。<br>• 例四（阜陽漢簡《詩經》）：<br>  漢代傳《詩》有今文魯、齊、韓三家及古文毛詩；胡道靜、胡平生、韓自強考證《阜詩》異文及篇次均不合於四家，推斷為秦漢間未見《漢志》著錄、流傳於民間的另一家傳《詩》別派。<br>• 補充例（安大簡《詩經》）：<br>  2015 年入藏安徽大學，存簡 97 支（國風 58 篇），為現見最早先秦《詩經》抄本。例：〈樛木〉今本《毛詩》作「葛藟荒之」，安大簡作「葛藟豐之」（茂盛茂密覆蓋），更貼近詩意，可見出土本有勝於今本者。</td></tr><tr><td><strong>3. 判別傳世文獻之真偽<br>（走出過度疑古）</strong></td><td>• 背景：宋元以來疑古盛行，清姚際恒《古今偽書考》疑 92 種，民國張心澂《偽書通考》更疑 1,105 種。出土文獻為許多古籍平反：<br>• 例五（定縣與阜陽漢簡《儒家者言》）：<br>  1973 年河北定縣八角廊、1977 年阜陽雙古堆西漢墓出土簡書內容多見於今本《孔子家語》。李學勤稱其為《家語》原型（「竹簡本《家語》」），徹底推翻清人指三國王肅偽造《家語》之說。<br>• 例六（銀雀山漢簡《六韜》）：<br>  古人將著作權歸於「思想創始者」而非寫定者，《六韜》題周呂望撰僅表本於其軍事思想，清人不解古書成書過程誤判偽書；1972 年銀雀山西漢墓出土《六韜》證實戰國已有此書，確為先秦典籍。</td></tr></tbody></table></div>
+<h2 class="sec-title">四、出土文獻之檢索工具</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>漢達文庫「出土文獻資料庫」：</strong>① 甲骨文（收 13 冊《甲骨文合集釋文》及 7 種國外藏品，最完整全文檢索）；② 金文（據《殷周金文集成釋文》收 12,021 項銅器、1.8 萬張拓片及 14 萬字校勘隸定釋文）；③ 竹簡帛書（分兩期：一期含馬王堆、武威、睡虎地、居延、銀雀山；二期含定縣、阜陽、張家山、郭店、楚竹書、清華簡等，支援釋文檢索與竹簡原圖對照）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>武漢大學簡帛研究中心「簡帛網」（http://www.bsm.org.cn/）：</strong>查閱最新出土簡帛材料與國際學術動態。</p></div>
+    </article>
+    
+    <article class="section-card note-section" id="lec8" data-lec="lec8">
+      <div class="section-banner">
+        <h2>【第八講】 叢書及其利用</h2>
+        <p>重點：定義分類與起源之爭｜《四庫全書》vs《四部叢刊》vs《續修四庫》｜三大作用｜《中國叢書綜錄》</p>
+      </div>
+      <div class="pill-bar" style="margin:0.4rem 0 0.8rem;">
+        <a class="pill" href="fables.html#fable8">🏮 讀本講寓言故事</a>
+        <a class="pill" href="games.html">🎮 玩互動小遊戲測驗</a>
+        <a class="pill" href="predict.html">🎯 看相關預測題</a>
+      </div>
+      <div class="note-content"><h2 class="sec-title">一、叢書概說、名稱演變、分類與最早之爭</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>定義：</strong>廣義指收兩種以上著作冠以總名（今多取廣義）；狹義指收兩種以上「不同門類」冠以總名。《中國叢書綜錄‧前言》：「叢書是彙集許多種重要著作，依一定的原則、體例編輯的書。」</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>「叢書」名稱演變：</strong>① 唐韓愈〈剝啄行〉「門以兩版，叢書其間」首連用，但「叢」為動詞（聚集書籍）；② 唐末陸龜蒙《笠澤叢書》首用作書名，然「叢脞猶細碎」，實為個人雜收各種文章之一部書；③ 首次用於今義者：明代萬曆年間程榮所編《漢魏叢書》（收兩漢至南北朝四部 38 種）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>分類（兩大類）：</strong>① 綜合性叢書（收多門類），分四小類：雜纂類（不拘地域作者，如《百川學海》《說郛》《四庫全書》）、地方類（如《金陵叢書》《關中叢書》）、氏族類（如朱熹編《河南程氏全書》、清《顏氏遺書》）、個人類（如《歐陽文忠公全集》《嘉定錢大昕全集》）；② 專科性叢書（只收一門類，如《地理書》《地記》《九經》《武經七書》）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>最早叢書之爭（必記辨析！）：</strong>① 現存最早：五代國子監刻《九經》；② 現存最早最完整：北宋佚名輯《武經七書》；③ 廣義最早：南齊陸澄《地理書》與蕭梁任昉《地記》；④ 綜合性叢書之祖辨析：有人謂南宋俞鼎孫、俞經《儒學警悟》（1202）最早，但該書所收六種在《四庫》與《宋志》皆入子部，實非綜合性！真正「綜合性叢書之祖」應為南宋左圭《百川學海》（1273，收書豐富未經刪削，近人陶湘《序》譽為「開從來彙刻之風，為後世叢書之祖」）。</p>
+<h2 class="sec-title">二、三大著名叢書詳覽（重點必考：《四庫全書》vs《四部叢刊》！）</h2>
+<div class="table-wrap"><table><thead><tr><th>叢書名稱</th><th>編纂過程與規模</th><th>學術價值、嚴重缺陷與核心對比</th></tr></thead><tbody><tr><td><strong>1. 《四庫全書》<br>（清乾隆）</strong></td><td>• 起因：乾隆 37 年（1772）徵書，安徽學政朱筠建議從《永樂大典》輯佚引發；38 年命按經史子集編為《四庫全書》。<br>• 四步驟：① 徵集（歷時 7 年，連內府、敕撰、大典本共約 15,400 種）；② 整理甄別（成《四庫全書考證》100 卷）；③ 抄寫底本（抄手總計 2,841 人）；④ 校訂（訂《功過處分條例》，錯一字記過、查原誤記功，完工後仍訛謬甚多再重校兩次）。<br>• 七閣貯藏：北四閣（紫禁城文淵、圓明園文源、承德文津、瀋陽文溯，不對外）；南三閣（揚州文匯、鎮江文宗、杭州文瀾，對外開放閱抄）。<br>• 規模：文淵閣收約 3,460 種、約 7 億字（金毓黻指現行《總目》3,461 種與實收本僅書名著者卷數已有 661 種差別）。</td><td>• 存舊之功：古代最大叢書，保存大量典籍（如漏收的《衛生十全文》今已失傳）。<br>• 三大嚴重缺陷：<br>  1. 政治禁毀：禁毀對清統治不利書籍逾 3,100 種（幾與收書數相當）。<br>  2. 任意刪改原文：乾隆 41 年上諭凡南宋斥金、明初斥元之語「自當從改」。【必考經典例】岳飛〈滿江紅〉「壯志飢餐胡虜肉，笑談渴飲匈奴血」在《四庫》內竟被不同抄手改成三種面貌：①《岳武穆遺文》「壯志肯忘飛食肉，笑談欲灑盈腔淚」；②《西湖遊覽志》「壯志飢餐狼虎肉」；③《宋稗類鈔》「壯志飢餐讎恨肉」。魯迅《且介亭雜文‧病後雜談之餘》痛批其「最陰險的是刪改了古書的內容」。<br>  3. 手抄仍多訛誤（電子版亦無標點）。</td></tr><tr><td><strong>2. 《四部叢刊》<br>（民國 張元濟）</strong></td><td>• 初編（1919，323 種）、續編（1934，81 種）、三編（1936，73 種），合計收書 477 種、11,921 卷。<br>• 採用「石印」直接影印宋元明珍稀善本（初編即含宋本 45 種、金本 2、元本 19、影寫宋元本、明活字本、日韓舊刻本等）。</td><td>• 張元濟〈刊行《四部叢刊》啟〉「七善」：<br>  一善：皆四部必需之書；二善：仍存原書全貌（不似《大典》《集成》剪裁）；三善：廣借秘帙舊本善本；四善：彙於一編省時省事；五善：石印略小其匡不併頁，冊小便藏、字大悅目；六善：版型紙色劃一精雅；七善：廉價且行預約，便於流通。<br>• 【與《四庫全書》根本分別】：《四庫》靠人工手抄且肆意篡改；《四部叢刊》直接「石印影印善本」，完整保存古籍原真，故今人重印點校古籍多奉為底本！</td></tr><tr><td><strong>3. 《續修四庫全書》<br>（1994–2002）</strong></td><td>• 補《四庫》只收乾隆前典籍之缺。查閱國內外 115 館 15,000 餘種，精選 5,213 種、1,800 冊（超《四庫》1.5 倍），迄今最大叢書。<br>• 另有《四庫全書存目叢書》補收大量明代文獻（如明代《周禮》學著作）。</td><td>• 不開版雕刻，擇內容完整、字跡清晰之善本直接複印，保留善本原真。</td></tr></tbody></table></div>
+<h2 class="sec-title">三、叢書的三大作用（附具體實例）</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>1. 保存典籍，免於失傳：</strong>將單行本匯集產生規模效應。例：南宋汪應辰《石林燕語辨》無單行本，賴《儒學警悟》保存；元趙汸《周易文詮》賴《四庫全書》收錄得以普及。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>2. 集中存放，便於查找：</strong>我國古籍約 14 萬種，叢書收約 9 萬多種（佔三分之二）。例：清末黎庶昌從日本搜 26 種失傳珍本（如宋《太平寰宇記》殘本、宋蜀刻《爾雅》）摹印《古逸叢書》；清胡世琦《小爾雅義證》從未刊刻，賴台灣《清代稿本百種匯刊》影印重見天日。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>3. 方便專題研究：</strong>專科性叢書最便學者。例：《中國古代易學叢書》（50 卷）收周至清末易學代表作；近人嚴式誨輯刻《音韻學叢書》（20 種 123 卷）收顧炎武、戴震、段玉裁、王念孫等名著。</p>
+<h2 class="sec-title">四、叢書之檢索工具——《中國叢書綜錄》（上海圖書館編）</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>功能總覽：</strong>收叢書 2,797 種，分三冊，讀者可從叢書分類、叢書書名、子目分類、子目書名、子目著者、收藏單位任一途徑一索即得，並解決同書異名問題：</p>
+<p style="margin:0.35rem 0"><strong>◦ </strong><strong>第一冊《總目分類目錄》：</strong>分「彙編」（綜合性：雜纂、輯佚、郡邑、氏族、獨撰五類）與「類編」（專門性：按經史子集四部）。書後附《叢書書名索引》及《全國主要圖書館收藏情況表》（查收藏單位與現存量）。</p>
+<p style="margin:0.35rem 0"><strong>◦ </strong><strong>第二冊《子目分類目錄》：</strong>按子目性質分經、史、子、集四部（下析類、屬），著錄書名、著者及所屬叢書，方便查某古籍收於何套叢書。</p>
+<p style="margin:0.35rem 0"><strong>◦ </strong><strong>第三冊《索引》：</strong>含《子目書名索引》（解決同書異名）與《子目著者索引》（同名按時代、籍貫區分），按四角號碼檢字法排列，前附筆劃、拼音檢字表。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>電子檢索系統：</strong>① 中大圖書館「文淵閣四庫全書電子版」（3,460 種，可原文圖像對照、拷貝，缺點無標點）；② 中大圖書館「《四部叢刊 09 增補版》全文檢索系統」（增補《四部備要》1.3 億字，附原圖對照）；③ 免費網站「中國哲學書電子化計劃」（ctext.org，缺點錯別字多，難直接使用，必核對原圖）。</p></div>
+    </article>
+    
+    <article class="section-card note-section" id="lec9" data-lec="lec9">
+      <div class="section-banner">
+        <h2>【第九講（★最新加入）】 古籍聚散與輯佚學概要</h2>
+        <p>重點：牛弘五厄與胡應麟十厄｜散佚四大原因｜輯佚定義與三類散佚｜四大意義｜七大來源｜三大陷阱｜清代輯佚</p>
+      </div>
+      <div class="pill-bar" style="margin:0.4rem 0 0.8rem;">
+        <a class="pill" href="fables.html#fable9">🏮 讀本講寓言故事</a>
+        <a class="pill" href="games.html">🎮 玩互動小遊戲測驗</a>
+        <a class="pill" href="predict.html">🎯 看相關預測題</a>
+      </div>
+      <div class="note-content"><h2 class="sec-title">一、古代文獻之聚散（書厄史與散佚四大原因）</h2>
+<h3 class="sub-title">1. 歷代「書厄」名論（牛弘五厄 → 胡應麟十厄 → 近現代書厄）</h3>
+<div class="table-wrap"><table><thead><tr><th>學者與著作</th><th>書厄分期與具體內容</th></tr></thead><tbody><tr><td><strong>隋‧牛弘<br>〈請開獻書之路表〉<br>「五厄」<br>（向隋文帝上書建議廣訪書籍）</strong></td><td>一厄：秦始皇災書（下焚書令、行偶語之刑，見《史記‧秦始皇本紀》李斯之議）。<br>二厄：西漢末年王莽戰亂（長安兵起，《七略》三萬三千九十卷被焚，見《後漢書‧儒林傳》《隋志》）。<br>三厄：東漢末年董卓戰亂（孝獻移都，圖書縑帛皆取為帷囊，所收西行裁七十餘乘，西京大亂一時燔蕩）。<br>四厄：西晉末年懷帝永嘉之亂（永嘉五年劉曜、石勒攻占洛陽，朝章國典失墜）。<br>五厄：侯景之亂與梁元帝災書（西魏「周師」入郢，梁元帝蕭繹悉焚之於外城，所收十纔一二）。</td></tr><tr><td><strong>明‧胡應麟<br>《少室山房筆叢‧經籍會通一》<br>「十厄」＆「八盛八厄」</strong></td><td>• 補充六朝後五厄（通前為「十厄」）：① 大業（隋煬帝，廣陵焚燼）；② 天寶（唐安史之亂）；③ 廣明（唐黃巢之亂）；④ 靖康（北宋女真／金之禍）；⑤ 紹定／德祐（南宋蒙古之師）。<br>• 又論「盛聚之時」與「大厄之會」各有八：<br>  八盛：春秋、西漢、蕭梁、隋文、開元、太和、慶曆、淳熙。<br>  八厄：祖龍（秦始皇）、新莽、蕭繹、隋煬、安史、黃巢、女真、蒙古。（胡氏認為東漢董卓之亂與西晉惠懷之亂「於聚於厄俱未足云」，不算十厄／八厄）。</td></tr><tr><td><strong>其他名著與近現代書厄</strong></td><td>• 宋洪邁《容齋五筆》：《太平御覽》引書 1,690 種，至南宋無傳者十之七八，「承平百七十年，翻不若極亂之世」。<br>• 元馬端臨《文獻通考‧自序》：《漢志》所載至《隋志》十亡六七，至《宋志》隋唐亦然。<br>• 其他專論：洪邁《容齋續筆》、周密《齊東野語》、明邱浚《大學衍義補》、錢振東《書厄述要》、陳登原《古今典籍聚散考》（「以書之聚散為經，以年事為緯」，分政治、兵燹、藏弆、人事四卷）。<br>• 近現代書厄（杜澤遜《文獻學概要》）：日本侵華戰爭、文化大革命。<br>• 散佚最嚴重實例：《漢書‧藝文志》所載「小說家」典籍（《伊尹說》《虞初周說》等）今已全部亡佚！</td></tr></tbody></table></div>
+<h3 class="sub-title">2. 古書散佚的四大原因（三常見 ＋ 一特別原因，必考！）</h3>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>1. 統治者之禁燬：</strong>① 秦始皇焚書坑儒（始皇 34 年，李斯駁淳于越，燒非秦記及民間詩書百家語，僅留醫藥、卜筮、種樹之書）；② 明太祖朱元璋不滿《孟子》「民為貴，社稷次之，君為輕」，命劉三吾刪節 85 條成《孟子節文》二卷，所刪條目科舉不命題。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>2. 大規模社會動亂：</strong>① 東漢末董卓兵亂（《後漢書‧儒林傳》：辟雍、東觀、蘭臺等藏書剖散為帷蓋縢囊，王允西遷 70 餘乘復棄其半，長安之亂焚蕩泯盡）；② 唐代安史之亂與黃巢起義（《舊唐書‧經籍志》：開成初四部書逾五萬六千卷，黃巢再陷兩京「曩時遺籍，尺簡無存」）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>3. 保管不善與自然災害：</strong>① 火災：《左傳‧哀公三年》魯國司鐸官署火災，南宮敬叔救國君之書、子服景伯救禮書；② 水災：近代廣東徐信符「南州書樓」藏籍逾 600 萬卷，民國壬申（1932）淫雨大水傾塌，400 餘箱悉化紙漿。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>4. 【特別原因】集大成性質書籍的出現（論文高分亮點！）：</strong>① 東漢鄭玄遍注群經、融會今古文，清末皮錫瑞指出：「鄭《易注》行而施、孟、梁丘、京之《易》不行；鄭《書注》行而歐陽大小夏侯之《書》不行；鄭《詩箋》行而魯、齊、韓之《詩》不行；鄭《禮注》行而大小戴之《禮》不行；鄭《論語注》行而齊、魯《論語》不行矣。」② 唐太宗命孔穎達撰《五經正義》（元戈直《貞觀政要集論》）：《易》主王弼、《書》主安國、《詩》主毛鄭、《三禮》主康成、《左傳》主杜預等，「其他數十百家盡廢」，直接造成漢以來其他古注失傳。</p>
+<h2 class="sec-title">二、輯佚學概論：定義、三類散佚與起源之爭</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>定義與地位：</strong>將散見於現存文獻中的散佚文獻逐一摘錄，按一定方法加工編輯成文（篇、冊），使之復現流傳的文獻整理活動（須與目錄、版本、校勘、辨偽配合）。清末皮錫瑞總結清代經師有功後學有三事：「一曰輯佚書」、「一曰精校勘」、「一曰通小學」，輯佚居首。《漢志》552 家至梁阮孝緒《七錄》僅存 44 家；五代前集部多為輯佚本。</p>
+<div class="table-wrap"><table><thead><tr><th>散佚文獻類型</th><th>定義與必引實例</th></tr></thead><tbody><tr><td><strong>1. 散佚之書</strong></td><td>曾獨立流傳，後世獨立文獻不存，僅個別篇章字句被他書轉引。<br>• 經典例：《東觀漢記》（東漢四次遞修，魏晉與《史》《漢》並稱「三史」；《隋志》143 卷→《舊唐志》127 卷→《新唐志》126 卷→《直齋》10 卷→《宋志》僅餘 8 卷；清乾隆修《四庫》據《永樂大典》輯成 24 卷）。</td></tr><tr><td><strong>2. 散佚之篇</strong></td><td>某作家全集或時代總集未收錄之作品。<br>• 經典例：先秦著述所引未見《詩經》之「逸詩」（採詩未入或整理刪除）；清華簡《尹誥》為《古文尚書》佚篇。</td></tr><tr><td><strong>3. 脫佚之文</strong></td><td>看似完整傳世之書，實有被他書徵引而不見今本之文句。<br>• 經典例：《史記》雖存 130 篇，但西漢已有缺佚（褚少孫補撰，班固時「十篇缺，有錄無書」），洪邁《容齋三筆》指《御覽》引《史記‧樂書》今本無，清王仁俊據類書輯得《史記佚文》1 卷；又何志華、朱國藩《唐宋類書徵引〈莊子〉資料彙編》輯出《北堂書鈔》所引《莊子》佚文。</td></tr></tbody></table></div>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>最早輯佚書之爭：</strong>① 南宋王應麟說（學界主流）：清章學誠《校讎通義‧補鄭》指始自王應麟輯《周易鄭康成注》《尚書鄭康成注》及《詩考》（《三家詩考》），影響最鉅大；②《相鶴經》說：清末葉德輝《書林清話》引宋黃伯思《東觀餘論》，指北宋陳景元已從馬總《意林》及李善《文選注》輯出《相鶴經》，應為鼻祖。</p>
+<h2 class="sec-title">三、輯佚的四大意義</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>1. 恢復舊典：</strong>中國古籍約 18 萬部，散佚逾 7 萬種。例：①《太平御覽》卷 63 引《尚書考靈曜》佚文：「地恒動不止，而人不知，譬如人在大舟中，閉牖而坐，舟行而人不覺也」（證漢人已懂運動相對性）；② 清全祖望讚《永樂大典》為「宇宙之鴻寶」，《四庫》從中輯出佚書 385 種；③ 中華書局《永樂大典方志輯佚》輯出佚失方志 900 種，令可確定時代的宋元方志由原本僅 40 種大增至 170 餘種。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>2. 完備資料：</strong>例：三國吳韋昭《漢書音義》因唐顏師古集大成注行世而漸佚；今人李步嘉《韋昭〈漢書音義〉輯佚》（1990）開創現代《漢書》23 家古注全面輯佚，揭示顏注「明引、暗引」韋昭之例。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>3. 保存文獻：</strong>清馬國翰《玉函山房輯佚書》（經史子三編，700 多卷，輯佚書 594／617 種）保存大量魏晉群經佚注（如中大「漢達文庫」三國十家《詩經》著述中王基、王肅、韋昭、劉楨等八種皆據此書輸入）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>4. 存目備考：</strong>原文無從輯錄但保存書名，助了解藏書與學術變遷。例：北宋雍熙元年詔以《開元四庫書目》列闕書訪求，後有《嘉祐訪書詔并目》《秘書省四庫闕書目》等。</p>
+<h2 class="sec-title">四、輯佚的七大資料來源（必考！）</h2>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>理論引文：</strong>明‧祁承㸁《澹生堂藏書約》：「書有著於三代而亡於漢者，然漢人之引經多據之；書有著於漢而亡於唐者，然唐人之著述尚有之；書有著於唐而亡於宋者，然宋人之纂集多存之。」凡正文引用、注解徵據、纂集類皆為輯佚資源。</p>
+<div class="table-wrap"><table><thead><tr><th>來源類別</th><th>特點與必引經典實例</th></tr></thead><tbody><tr><td><strong>1. 類書</strong></td><td>盡採四部。明胡應麟《少室山房類稿》讚宋初三大類書：「非《御覽》，西京以迄六代諸史乘煨燼矣；非《英華》，典午以迄三唐諸文賦煙埃矣；非《廣記》，汲冢以迄五朝諸小說烏有矣。」清《四庫》從《永樂大典》輯出經 69、史 103、子 133、集 182 種（趙萬里統計）。</td></tr><tr><td><strong>2. 史書</strong></td><td>史家多襲用前修。例：《史記》采《世本》《戰國策》，後世從《史記》輯《世本》；《漢書》記 200 年卻用 80 萬字（多於《史記》52 萬字），因班固多載經世有用之文章奏疏（趙翼《廿二史劄記》），清嚴可均《全上古三代秦漢三國六朝文》大量採自正史。</td></tr><tr><td><strong>3. 古注</strong></td><td>四大名注最要：① 裴松之《三國志注》（65 卷，首尾完具，考證家引據反多於陳壽本書）；② 酈道元《水經注》（40 卷）；③ 劉孝標《世說新語注》（3 卷，所引今佚十之九）；④ 李善《文選注》（60 卷）。另《史記》三家注、顏師古《漢書注》、胡三省《通鑑注》、杜預《左傳集解》、韋昭《國語解》、《十三經注疏》。</td></tr><tr><td><strong>4. 地志<br>（方志）</strong></td><td>分專志、地方志、一統志。章學誠譽為「一方之全史」「志屬信史」。來新夏指舊方志藝文、金石、古跡保存大量《全唐詩》未收作品與碑刻。例：宋樂史《太平寰宇記》保存百餘種亡佚地志（西晉《太康土地志》、梁顧野王《輿地記》、唐李泰《括地志》）。</td></tr><tr><td><strong>5. 字書</strong></td><td>釋形音義每引舊說。例：唐釋慧琳《一切經音義》（100 卷）援引典籍 700 餘種大半已佚（李斯《蒼頡篇》、服虔《通俗文》、張揖《埤蒼》、呂忱《字林》等），丁福保讚為「輯隋唐前逸書之一大淵海」。</td></tr><tr><td><strong>6. 雜鈔</strong></td><td>摘錄古籍而成，如唐馬總《意林》、魏徵《群書治要》、林寶《元和姓纂》、宋《太平廣記》《類說》。例：北宋陳景元以《意林》輯《相鶴經》；魯迅以《太平廣記》輯《古小說鈎沉》。</td></tr><tr><td><strong>7. 金石</strong></td><td>金文、石刻及拓本。例：清王昶《金石萃編》（160 卷，收三代至宋末石刻 1,500 餘件）；清嚴可均輯錄金石文獻 200 餘篇。</td></tr></tbody></table></div>
+<h2 class="sec-title">五、輯佚時必須注意的三大問題（必考陷阱！）</h2>
+<div class="table-wrap"><table><thead><tr><th>問題類型</th><th>成因與講義必引經典實例</th></tr></thead><tbody><tr><td><strong>1. 同書異名、<br>異書同名</strong></td><td>• 同書異名：《括地志》又名《坤元錄》《貞觀地記》《魏王地記》。劉向「書錄」彙集成《別錄》，只是分合稱謂；清嚴可均《全漢文》竟將九篇完整書錄（《戰國策》《晏子》等，卷 37）與《別錄》（卷 38）割裂分輯，屬嚴重失察。<br>• 異書同名：《隋志》醫方類載崔浩、劉休、馬琬等七種書省稱皆叫《食經》，不察必誤作同書錯輯。</td></tr><tr><td><strong>2. 同人異名、<br>異人同名</strong></td><td>• 古人除本名外有字、號、諡號、室名、官爵、郡望（同人異名）；又常稱「某子」致異人同名：如《七略》《通志》《御覽》《冊府》著錄兩個孟子/荀子/董子、三個賈子/莊子、四個李子/鄒子、五個孫子，不細辨必錯輯。</td></tr><tr><td><strong>3. 輯佚源文獻有誤</strong></td><td>• 源文獻本身出錯而輯者未察：<br>  例一：《太平御覽》卷 420 引謝承《後漢書》「姜肱」條與范曄《後漢書》李賢注異，可證《御覽》有誤，清汪文台未察誤收。<br>  例二：道藏本《意林》將《傅子》《中論》《物理論》條文嚴重錯亂混淆（如《物理論》第 5–97 條實為《傅子》）；清孫星衍、黃奭輕信《意林》輯《物理論》，既誤收《傅子》又漏輯真《物理論》。</td></tr></tbody></table></div>
+<h2 class="sec-title">六、清代輯佚學與海外存佚典籍</h2>
+<div class="quote-box"><p style='margin:0.3rem 0'>【必引原文】梁啟超《清代學術概論》：「吾輩尤有一事當感謝清儒者，曰輯佚。書籍經久必漸散亡……名著失墜，則國民之遺產損焉。」</p><p style='margin:0.3rem 0'>白話解讀／考場用法：乾嘉考據盛行，余蕭客《古經解鈎沉》、任大椿《小學鈎沉》、孫馮翼《經典集林》、張澍《二酉堂叢書》、王謨《漢魏遺書鈔》、茆泮林《十種古逸書》等蔚然成風。</p></div>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>清代輯佚三派：</strong>① 純輯佚：馬國翰《玉函山房輯佚書》、黃奭《漢學堂叢書》；② 輯佚加評議：邵瑛《春秋左傳校注規過》；③ 輯佚加引申：陳壽祺《尚書大傳》《駁五經異義》、李貽德《左傳賈服注》。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>清代三大輯佚巨著：</strong>① 成就最大：嚴可均《全上古三代秦漢三國六朝文》（輯唐前作家 3,490 人）；② 黃奭《漢學堂叢書》（收經 85 種、緯 56 種、子史 74 種）；③ 馬國翰《玉函山房輯佚書》（共輯 617 種）。</p>
+<p style="margin:0.35rem 0"><strong>▪ </strong><strong>海外存佚典籍（日本）：</strong>①《佚存叢書》：日人林衡（天瀑山人）輯刊（清嘉慶，17 種 110 卷），阮元奏進《四庫》未收書多採之（含《五行大義》《臣軌》《文館詞林》等）；②《古逸叢書》：清光緒十年黎庶昌出使日本輯、楊守敬校（26 種 200 卷，多宋元善本如《爾雅》郭璞注、《楚辭集注》）；③ 日人服部宇之吉《佚存書目》：查日本 40 餘館，錄華佚日存經 22、史 31、子 45、集 27 種。</p></div>
+    </article>
+    
+    <article class="section-card note-section" id="appendix" data-lec="appendix">
+      <div class="section-banner">
+        <h2>【考場實戰附錄】 12 道高頻必考論文題庫＋萬用寫作模板</h2>
+        <p>考前掃一遍這頁，進考場直接「按題找講次 → 套模板 → 填實例」！</p>
+      </div>
+      <div class="note-content"><h2 class="sec-title">一、萬用論文寫作「四步砌積木」句式模板</h2>
+<div class="tip-box"><p style='margin:0.25rem 0'>遇到任何問答／論文題，照這 4 段結構寫，邏輯滿分不離題！</p><p style='margin:0.25rem 0'>【第 1 段：破題釋名（抄【必引原文】）】</p><p style='margin:0.25rem 0'>「所謂『＿＿＿』，乃中國古文獻學之核心範疇。據＿＿＿（如《論語》／王鳴盛／杜澤遜／陳垣／皮錫瑞）所言：『＿＿＿』。其旨在＿＿＿（如辨章學術、還原古籍原貌、恢復舊典）。本文將從其源流、方法與實踐價值三方面加以論述。」</p><p style='margin:0.25rem 0'>【第 2 段：核心論述（分 3–4 點，每點必配 1–2 個具體古籍實例）】</p><p style='margin:0.25rem 0'>「首先／其次／再者，＿＿＿（直接抄筆記小標題）。具體而言，＿＿＿（簡述原理）。例如＿＿＿（寫出朝代＋人名＋書名＋具體字句或事實，如王念孫校《漢書》、郭店楚簡《老子》、《東觀漢記》等）。由此可見，＿＿＿（點題）。」</p><p style='margin:0.25rem 0'>【第 3 段：辯證反思／使用限制（拿 A 必備加分段！）】</p><p style='margin:0.25rem 0'>「然而，學者在運用＿＿＿時亦須保持審慎，切忌盲從。例如＿＿＿（例：類書有轉引/刪拼/記憶/翻刻四大陷阱；《四庫全書》有禁毀與刪改；理校法最高妙亦最危險；輯佚有同書異名、源文獻有誤三大問題）。故必結合多種證據互校方為穩妥。」</p><p style='margin:0.25rem 0'>【第 4 段：簡短結尾】</p><p style='margin:0.25rem 0'>「綜上所述，＿＿＿不僅是整理古籍之關鍵工具，更有助後人深入理解中國古代學術源流與典籍原貌，在古文獻學研究中具有不可替代的價值。」</p></div>
+<h2 class="sec-title">二、12 道高頻必考模擬論文題＋直接翻頁指引</h2>
+<div class="table-wrap"><table><thead><tr><th>高頻模擬論文題</th><th>直接翻頁與必寫要點清單</th></tr></thead><tbody><tr><td><strong>1. 試述「文獻」詞義之演變，並舉例說明古代文獻的載體與形成方式。</strong></td><td>翻【第一講】第二、五、六節：《論語》（典籍＋賢才）→《文獻通考》→《永樂大典》（專指典籍）；7種載體；杜澤遜「著、述、編、譯」四法。</td></tr><tr><td><strong>2. 何謂「辨章學術，考鏡源流」？試結合古代圖書分類演變與實例論目錄學之作用。</strong></td><td>翻【第二講】第一、四、六、七節：王鳴盛/張之洞/余嘉錫引文；徐有富三法；《七略》六分法→荀勖/李充/《隋志》四分法→張之洞五分法；《漢紀》《賈誼新書》明代《周禮》學例。</td></tr><tr><td><strong>3. 前人對「雜家」能否成家爭議頗多，試評述諸家觀點並論《漢書‧藝文志》設立「雜家」之合理性。</strong></td><td>翻【第三講】全講：反對派（蔣/傅/馮）、道家派（胡/熊）、認同派（江/張）；《漢志》四定義（駁馮誤讀「蕩者」）；《隋志》《四庫》變質；梁老師援引李零「半學半術」論其為「治國之術」並駁熊鐵基政治說。</td></tr><tr><td><strong>4. 讀書為何宜求「善本」？試述善本之評定標準，並舉古今版本實例（含域外漢籍）說明版本學之重要性。</strong></td><td>翻【第四講】第四、五、六節：三誤本故事（蹲鴟/金釜/一鳥過）；張之洞三義＋丁丙四準則＋「三性九條」；域外漢籍（《唐才子傳》《王荊文公詩》）；《郭太傳》錢大昕四疑、張愛玲〈第一爐香〉、李恕《五經旁訓》。</td></tr><tr><td><strong>5. 古籍在流傳過程中常產生哪幾類訛誤？試結合陳垣「校法四例」舉例說明如何進行古籍校勘。</strong></td><td>翻【第五講】第二、三節：訛、脫、衍、倒＋兩重錯誤（各舉1例）；陳垣對校、本校、他校、理校四法定義、優缺點與實例（特別強調理校「最高妙亦最危險」）。</td></tr><tr><td><strong>6. 類書與百科全書、辭書有何分別？試評述古類書之學術利用，並指出引用類書校勘時須注意之問題。</strong></td><td>翻【第六講】第一、三、四、五節：三者辨析（《佩文韻府》例）；四部代表類書；四大利用（史料/辭藻/輯佚/校勘）；朱一新/劉文典警示＋四大陷阱（轉引《四民月令》、刪拼《御覽》、記憶《淵鑒類函》、翻刻素卯）。</td></tr><tr><td><strong>7. 試論王國維「二重證據法」與太田辰夫「同時／後時資料」說，並舉例闡述出土文獻對古籍研究之貢獻。</strong></td><td>翻【第七講】第一、三節：陳寅恪預流、王國維二重證據法、太田辰夫理論；三大利用六大實例（判是非：郭店《老子》《利簋》；補空白：《雲謠集》阜陽/安大簡《詩經》；辨真偽：《家語》《六韜》）。</td></tr><tr><td><strong>8. 試比較清代《四庫全書》與民國《四部叢刊》在編纂方法與版本價值上之異同，並論叢書之學術作用。</strong></td><td>翻【第八講】第二、三、四節：《四庫》四步/七閣/存舊之功 vs 禁毀與刪改（岳飛〈滿江紅〉三改、魯迅批評）；《四部叢刊》張元濟七善、石印影印保存原貌；叢書三大作用與《中國叢書綜錄》。</td></tr><tr><td><strong>9. 中國古籍在流傳過程中有哪些主要「書厄」與散佚原因？除戰亂天災外，有何特別原因？★新題</strong></td><td>翻【第九講】第一節：牛弘五厄、胡應麟十厄＆八盛八厄、近現代書厄；四大原因（禁燬：秦焚書/明《孟子節文》；動亂：董卓/安史/黃巢；天災：魯火災/徐信符水災；特別原因：集大成書出現——鄭玄遍注群經、唐孔穎達《五經正義》致古注盡廢）。</td></tr><tr><td><strong>10. 何謂「輯佚」？試論輯佚之意義、主要資料來源，並舉例說明輯佚時須注意之問題。★新題</strong></td><td>翻【第九講】第二至六節：定義與三類散佚（《東觀漢記》/逸詩/《史記》佚文）；起源之爭（王應麟 vs 《相鶴經》）；四大意義；七大來源（類書/史書/古注四大名注/地志/字書慧琳/雜鈔/金石）；三大陷阱（同書異名《別錄》、異人同名、源文獻《意林》錯亂）；清代三大巨著。</td></tr><tr><td><strong>11. 現代電子古籍資料庫（如漢達文庫、四庫電子版等）如何輔助古文獻研究？試舉實例並論使用時須注意之處。</strong></td><td>跨講整合：【第一講】電子文獻；【第五講】漢達文庫他校《荀子》《韓詩外傳》與《史》《漢》《漢紀》；【第六講】漢達類書＆《古今圖書集成》；【第七講】漢達出土文獻；【第八講】四庫電子版（無標點）、四部叢刊09增補版、ctext（錯字多須核原圖）。</td></tr><tr><td><strong>12. 解釋以下古籍版式與文獻學專有名詞（簡答／名詞解釋題）。</strong></td><td>翻【第四講】第三節（版框/朱絲欄/版心/魚尾/象鼻/黑口白口/天頭地腳/書耳/書根/刊語/牌記）；【第一講】著述編譯；【第二講】小序/解題；【第五講】乙正/錯簡/羨文/死校；【第九講】五厄/十厄/散佚三類。</td></tr></tbody></table></div></div>
+    </article>
+    
+</div>
+
+  <!-- PAGE_PAGER_START -->
+<div class="section-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;padding:1.1rem 1.4rem;">
+  <a class="toggle-btn" style="text-decoration:none;" href="index.html">← 上一頁：🏠 首頁總覽</a>
+  <a class="toggle-btn" style="text-decoration:none;" href="pastpaper.html">下一頁：📝 歷屆真題＆範文 →</a>
+</div>
+<!-- PAGE_PAGER_END -->
+
+  </main>
+
+  <button id="backTop" class="back-top" title="回到頂部" aria-label="回到頂部">↑</button>
+  <footer class="site-footer">
+    CHLL 2212A 古文獻學概論（梁德華博士）｜2026 期終 Open Book 考試專屬溫習網站
+  </footer>
+  <script>
+(function() {
+  const savedTheme = localStorage.getItem('chll2212_theme') || 'starry';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+
+  function updateThemeBtn() {
+    const btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    const cur = document.documentElement.getAttribute('data-theme');
+    btn.textContent = cur === 'starry' ? '📜 切換米白書卷' : '🌌 切換深藍星空';
+  }
+
+  function initStarfield() {
+    if (!document.getElementById('skyBackdrop')) {
+      const bg = document.createElement('div');
+      bg.id = 'skyBackdrop';
+      document.body.prepend(bg);
+    }
+    let canvas = document.getElementById('starCanvas');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.id = 'starCanvas';
+      document.body.prepend(canvas);
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let stars = [];
+    let meteors = [];
+
+    function resize() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = Math.max(140, Math.min(240, Math.floor((w * h) / 6500)));
+      const palette = ['#ffffff', '#ffffff', '#e0f2fe', '#dbeafe', '#fef3c7'];
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.55,
+        baseAlpha: Math.random() * 0.55 + 0.4,
+        speed: Math.random() * 0.022 + 0.008,
+        phase: Math.random() * Math.PI * 2,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        bright: Math.random() > 0.84
+      }));
+    }
+
+    function spawnMeteor() {
+      if (meteors.length >= 2) return;
+      meteors.push({
+        x: Math.random() * w * 0.8 + w * 0.1,
+        y: Math.random() * h * 0.35,
+        len: Math.random() * 90 + 60,
+        vx: -(Math.random() * 6 + 6),
+        vy: Math.random() * 3.5 + 2.5,
+        alpha: 1
+      });
+    }
+
+    let frame = 0;
+    function draw() {
+      frame++;
+      const isStarry = document.documentElement.getAttribute('data-theme') !== 'paper';
+      if (isStarry) {
+        ctx.clearRect(0, 0, w, h);
+
+        // Soft glowing stars
+        for (const s of stars) {
+          const twinkle = 0.5 + 0.5 * Math.sin(frame * s.speed + s.phase);
+          const alpha = Math.min(1, s.baseAlpha * (0.55 + 0.55 * twinkle));
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (s.bright) {
+            ctx.globalAlpha = alpha * 0.32;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r * 3.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Occasional gentle shooting star
+        if (Math.random() < 0.0045) spawnMeteor();
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 8, m.y - m.vy * 8);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${m.alpha})`);
+          grad.addColorStop(1, 'rgba(124, 196, 255, 0)');
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m.x - m.vx * 8, m.y - m.vy * 8);
+          ctx.stroke();
+          m.x += m.vx;
+          m.y += m.vy;
+          m.alpha -= 0.018;
+          if (m.alpha <= 0 || m.x < -100 || m.y > h + 100) meteors.splice(i, 1);
+        }
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    draw();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initStarfield();
+    updateThemeBtn();
+
+    const btn = document.getElementById('themeToggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const next = cur === 'starry' ? 'paper' : 'starry';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('chll2212_theme', next);
+        updateThemeBtn();
+      });
+    }
+
+    const topBtn = document.getElementById('backTop');
+    if (topBtn) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 320) topBtn.classList.add('show');
+        else topBtn.classList.remove('show');
+      });
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    document.querySelectorAll('[data-toggle-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-toggle-target'));
+        if (!target) return;
+        const isOpen = target.classList.toggle('open');
+        const openTxt = btn.getAttribute('data-open-text') || '🔼 收起內容';
+        const closeTxt = btn.getAttribute('data-close-text') || '🔽 展開內容';
+        btn.textContent = isOpen ? openTxt : closeTxt;
+      });
+    });
+  });
+})();
+
+</script>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pills = document.querySelectorAll('#notePills .pill');
+  const sections = document.querySelectorAll('.note-section');
+  const search = document.getElementById('noteSearch');
+  let activeFilter = 'all';
+
+  function applyFilter() {
+    const q = search.value.trim().toLowerCase();
+    sections.forEach(sec => {
+      const matchTab = activeFilter === 'all' || sec.dataset.lec === activeFilter;
+      const matchText = !q || sec.innerText.toLowerCase().includes(q);
+      sec.style.display = (matchTab && matchText) ? 'block' : 'none';
+    });
+  }
+
+  pills.forEach(p => {
+    p.addEventListener('click', () => {
+      pills.forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      activeFilter = p.dataset.filter;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+
+  if (window.location.hash) {
+    const el = document.querySelector(window.location.hash);
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 150);
+  }
+});
+</script>
+</body>
+</html>

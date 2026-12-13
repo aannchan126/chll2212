@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="starry">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>歷屆真題與A級範文｜CHLL 2212 古文獻學概論</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+:root, [data-theme="starry"] {
+  --bg-page: linear-gradient(180deg, #000000 0%, #050d22 35%, #0c214a 72%, #163d7d 100%);
+  --bg-card: rgba(10, 22, 48, 0.80);
+  --bg-card-solid: #0c1b3a;
+  --bg-elevated: rgba(20, 39, 78, 0.86);
+  --bg-nav: rgba(3, 7, 18, 0.88);
+  --bg-quote: rgba(18, 54, 78, 0.48);
+  --bg-tip: rgba(66, 48, 18, 0.48);
+  --bg-prompt: rgba(24, 48, 92, 0.62);
+  --text-main: #eef3fb;
+  --text-muted: #a6bbd8;
+  --text-heading: #f8e4a8;
+  --accent: #7cc4ff;
+  --accent-strong: #f2c96b;
+  --border: rgba(135, 178, 240, 0.26);
+  --border-strong: rgba(242, 201, 107, 0.52);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+  --table-head-bg: #183668;
+  --table-head-text: #ffffff;
+  --table-zebra: rgba(255, 255, 255, 0.04);
+  --pill-bg: rgba(124, 196, 255, 0.15);
+  --pill-active-bg: #f2c96b;
+  --pill-active-text: #071024;
+  --success: #4ade80;
+  --danger: #f87171;
+  --star-opacity: 1;
+}
+
+[data-theme="paper"] {
+  --bg-page: linear-gradient(180deg, #f8f4ea 0%, #f1eadc 100%);
+  --bg-card: #fffdf8;
+  --bg-card-solid: #fffdf8;
+  --bg-elevated: #f5efe2;
+  --bg-nav: rgba(255, 252, 245, 0.95);
+  --bg-quote: #eef6f8;
+  --bg-tip: #fdf6e3;
+  --bg-prompt: #edf2f7;
+  --text-main: #1f2937;
+  --text-muted: #556275;
+  --text-heading: #1b365d;
+  --accent: #245c8f;
+  --accent-strong: #9c3d28;
+  --border: #d7cfc0;
+  --border-strong: #245c8f;
+  --shadow: 0 6px 20px rgba(30, 41, 59, 0.08);
+  --table-head-bg: #1b365d;
+  --table-head-text: #ffffff;
+  --table-zebra: #f8f5ee;
+  --pill-bg: #ebe4d5;
+  --pill-active-bg: #1b365d;
+  --pill-active-text: #ffffff;
+  --success: #15803d;
+  --danger: #b91c1c;
+  --star-opacity: 0;
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+  background: #000000;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Noto Serif TC', 'Source Han Serif TC', 'PMingLiU', serif;
+  background: transparent;
+  color: var(--text-main);
+  line-height: 1.8;
+  position: relative;
+  overflow-x: clip;
+  transition: color 0.35s ease;
+}
+
+/* Fixed full-viewport sky backdrop (works reliably on all desktop & mobile browsers) */
+#skyBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--bg-page);
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+
+/* Crisp HTML5 Canvas Starfield */
+#starCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--star-opacity);
+  transition: opacity 0.45s ease;
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.65rem 1.25rem;
+}
+.nav-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--text-heading);
+  font-weight: 900;
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+}
+.brand-badge {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 0.93rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+.nav-links a:hover {
+  background: var(--pill-bg);
+  color: var(--accent);
+}
+.nav-links a.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+}
+.theme-btn {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--pill-bg);
+  color: var(--text-heading);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.theme-btn:hover { transform: translateY(-1px); }
+
+/* Container */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.8rem 1.25rem 4rem;
+}
+
+/* Hero */
+.hero {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 2rem 2rem 1.7rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.8rem;
+  backdrop-filter: blur(8px);
+}
+.hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.95rem;
+  color: var(--text-heading);
+  letter-spacing: 0.04em;
+}
+.hero p.subtitle {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.meta-chip {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.84rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+
+/* Cards & Grid */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.8rem;
+}
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+  color: var(--text-main);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.nav-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+}
+.nav-card .card-icon { font-size: 1.65rem; margin-bottom: 0.4rem; }
+.nav-card h3 { margin: 0 0 0.35rem; color: var(--text-heading); font-size: 1.15rem; }
+.nav-card p { margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; }
+
+.section-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.6rem 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+.section-banner {
+  background: linear-gradient(90deg, #16315e 0%, #244e85 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 1rem 1.3rem;
+  margin-bottom: 1.1rem;
+}
+.section-banner h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+  color: #f8e4a8;
+}
+.section-banner p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #dbeafe;
+}
+
+h2.sec-title {
+  color: var(--text-heading);
+  border-bottom: 2px solid var(--border-strong);
+  padding-bottom: 0.35rem;
+  margin: 1.3rem 0 0.85rem;
+  font-size: 1.25rem;
+}
+h3.sub-title {
+  color: var(--accent);
+  margin: 1rem 0 0.45rem;
+  font-size: 1.08rem;
+}
+
+/* Callouts & Quote Boxes */
+.quote-box {
+  background: var(--bg-quote);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 0.9rem 0;
+}
+.tip-box {
+  background: var(--bg-tip);
+  border-left: 4px solid var(--accent-strong);
+  border-radius: 0 10px 10px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 0.9rem 0;
+}
+.prompt-box {
+  background: var(--bg-prompt);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin: 0.8rem 0 1rem;
+  font-weight: 600;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 0.9rem 0 1.2rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--table-head-bg);
+  color: var(--table-head-text);
+  font-weight: 700;
+}
+tbody tr:nth-child(even) { background: var(--table-zebra); }
+
+/* Pills / Filters / Search */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+.search-input {
+  flex: 1 1 260px;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.2rem;
+}
+.pill {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--pill-bg);
+  color: var(--text-main);
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: transparent;
+}
+
+/* Collapsible Toggle Button */
+.toggle-btn {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border: none;
+  padding: 0.55rem 1.15rem;
+  border-radius: 10px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+.toggle-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.collapsible-panel {
+  display: none;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border-strong);
+}
+.collapsible-panel.open { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Progress Tracker */
+.progress-bar-bg {
+  height: 12px;
+  background: var(--pill-bg);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 0.5rem 0 1rem;
+}
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  transition: width 0.35s ease;
+}
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.55rem;
+}
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.check-item input { width: 17px; height: 17px; accent-color: var(--accent-strong); cursor: pointer; }
+
+/* Essay paragraphs */
+.essay-p {
+  text-indent: 2em;
+  margin: 0.55rem 0;
+  text-align: justify;
+}
+.fable-text p {
+  text-indent: 2em;
+  margin: 0.75rem 0;
+  font-size: 1.03rem;
+  line-height: 1.95;
+}
+
+/* Back to top */
+.back-top {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 90;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--text-heading);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  box-shadow: var(--shadow);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.back-top.show { display: flex; }
+
+/* Games UI */
+.game-panel { display: none; }
+.game-panel.active { display: block; animation: fadeIn 0.25s ease; }
+.opt-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.97rem;
+  padding: 0.75rem 1rem;
+  margin: 0.45rem 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateX(3px); }
+.opt-btn.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--success); color: var(--text-main); font-weight: 700; }
+.opt-btn.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--danger); }
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+@media (max-width: 640px) { .match-grid { grid-template-columns: 1fr; } }
+.match-card {
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  margin-bottom: 0.55rem;
+  transition: all 0.18s ease;
+  font-size: 0.93rem;
+}
+.match-card.selected { border: 2px solid var(--accent-strong); background: var(--pill-bg); }
+.match-card.matched { opacity: 0.55; border-color: var(--success); background: rgba(34, 197, 94, 0.18); pointer-events: none; }
+.match-card.shake { border-color: var(--danger); background: rgba(239, 68, 68, 0.2); }
+
+/* Flashcard 3D */
+.flashcard-wrap { perspective: 1000px; max-width: 720px; margin: 1rem auto; }
+.flashcard {
+  min-height: 250px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s ease;
+  cursor: pointer;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 1.6rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: var(--shadow);
+}
+.fc-back { transform: rotateY(180deg); background: var(--bg-quote); }
+
+footer.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem 2.5rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  position: relative;
+  z-index: 1;
+}
+
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">CHLL 2212 古文獻學概論 <span class="brand-badge">Open Book</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="">🏠 首頁總覽</a>
+<a href="notes.html" class="">📖 溫習筆記</a>
+<a href="pastpaper.html" class="active">📝 歷屆真題＆範文</a>
+<a href="predict.html" class="">🎯 預測十題</a>
+<a href="fables.html" class="">🏮 概念寓言館</a>
+<a href="games.html" class="">🎮 互動小遊戲</a>
+<a href="podcast.html" class="">🎧 溫習 Podcast</a>
+      </nav>
+      <button id="themeToggle" class="theme-btn" type="button">📜 切換米白書卷</button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<section class="hero">
+  <h1>📝 歷屆真題＆ A 級滿分示範答卷</h1>
+  <p class="subtitle">完整收錄 2025/26 CHLL2212A 梁德華老師全卷 3 題滿分作答，以及另外 5 大歷屆高頻必考真題示範範文。</p>
+</section>
+
+<section class="section-card">
+  <h2 class="sec-title">📋 歷屆真題「今年有效考點」篩選總覽</h2>
+  <p style="color:var(--text-muted);font-size:0.93rem;margin-top:0;">已自動替你排除往年合教但不屬今年大綱的題目（如《商君書》《韓非子》法家專篇、《論語注疏》、《項羽本紀》、避諱學），以下全為今年核心射程範圍：</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>年份</th><th>真題原題重點</th><th>對應講次</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2025/26 A班（最新）</strong></td><td>① 古籍分類基於「現實需要」之根據與作用（40%）<br>② 現場分析王念孫《讀書雜志》校《淮南子‧人間》（30%）<br>③ 比較「古類書」與「出土文獻」之性質、作用與局限（30%）</td><td>第 2、3、5、6、7 講<br>（下方已完整作答）</td></tr>
+        <tr><td><strong>2025/26 B班</strong></td><td>古書輯佚的主要材料為何？評論各種輯本的利弊。</td><td>第 9 講（見範文八）</td></tr>
+        <tr><td><strong>2024/25 A/B班</strong></td><td>指出目錄學、類書及出土文獻對研究古籍之作用（30%）。</td><td>第 2、6、7 講</td></tr>
+        <tr><td><strong>2023/24 A/B班</strong></td><td>① 解釋「版」「本」「善本」、古今版本學差異與校勘重要性<br>② 論前代目錄學家因現實需要併入「子部·雜家類」之影響</td><td>第 3、4 講（見範文四＆題一）</td></tr>
+        <tr><td><strong>2022/23 A/B班</strong></td><td>① 古籍善本、校勘學、出土文獻三者對古籍研究之作用<br>② 目錄學著作類型與「辨章學術，考鏡源流」之作用</td><td>第 2、4、5、7 講</td></tr>
+        <tr><td><strong>2021/22 A/B班</strong></td><td>① 古代目錄學體制類型與分類作用；② 古籍訛誤類型與校勘方法</td><td>第 2、5 講（見範文六）</td></tr>
+        <tr><td><strong>2020/21 A/B班</strong></td><td>① 陳垣「校法四例」與唐宋類書校勘利弊；② 目錄、版本、校勘三者關聯</td><td>第 2、4、5、6 講（見範文五、六）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+    <article class="section-card" id="pp1">
+      <div class="section-banner">
+        <h2>2025/26 第一題  （佔 40%）</h2>
+      </div>
+      <div class="prompt-box">有論者指出古代文獻學家對古籍的分類有時基於現實的需要，試據研習所得，舉例並詳細說明此說法的根據及其對了解目錄分類的作用。</div>
+      <div class="tip-box"><p style='margin:0.2rem 0'>★ 拿 A 評分關鍵點：本題如何拿到 36/40 以上（A 級）？</p><p style='margin:0.2rem 0'>• 破題先立「理想 vs 現實」張力：理想是「辨章學術，考鏡源流」，但實踐中處處受現實條件制約。</p><p style='margin:0.2rem 0'>• 必須涵蓋四個維度的「現實需要」證據：① 庋藏列架的卷帙均衡（余嘉錫＋《漢志》東方朔賦）；② 書籍數量消長與四分法演變（《七略》→荀勖→李充→《隋志》）；③ 新體裁湧現與舊學式微（《隋志》與《四庫》雜家類變質、宋立文史類、清末立叢書部）；④ 政治與教化需要（《四庫》子部敘次）。</p><p style='margin:0.2rem 0'>• 後半部緊扣「對了解目錄分類的作用」，點出梁老師專題研究的核心：不可混淆「目錄學的現實分類」與「先秦兩漢的學術流派」（如雜家被誤解為駁雜）。</p></div>
+      <button class="toggle-btn" data-toggle-target="ppAns1" data-open-text="🔼 收起 A 級示範答卷" data-close-text="🔽 展開 A 級示範答卷">🔼 收起 A 級示範答卷</button>
+      <div id="ppAns1" class="collapsible-panel open">
+        <h3 class="sub-title">【A 級滿分示範答卷】</h3>
+        <p class="essay-p"><strong>一、引言：理想與現實的張力。</strong>中國傳統目錄學向以「辨章學術，考鏡源流」為最高宗旨。宋代鄭樵《通志‧校讎略》提出「即類求書，因書究學」、「類例既分，學術自明」，清代王鳴盛亦謂「目錄之學，學中第一緊要事」。由此可見，古代圖書分類在理論上固然以圖書的學術性質與思想淵源為首要依據。然而，典籍既是精神文化的載體，亦是具體的物質藏品，歷代藏書的增減、文體的嬗變與政治環境的更迭，使古代文獻學家在實際編目時，往往不得不出於「現實的需要」而作出權宜調整。深入考察這一現象的根據，對我們客觀理解中國古代目錄分類的演變與學術史真相，具有關鍵作用。</p><p class="essay-p"><strong>二、古籍分類基於「現實需要」的四大根據與實例。</strong>首先，是「庋藏管理與各類卷帙均衡」的現實需要。圖書分類並非紙上談兵，而與國家書庫的實際典藏息息相關。近代目錄學大家余嘉錫於《目錄學發微》中一針見血地指出：「若書則除目錄之外，別有物在。其庋藏也，有閣有殿，有館有庫，分屋列架，故各類相較，不能過多，亦不能過少……故類例雖必推本學術之原，而於簡篇卷帙之多寡，亦須顧及。」此說在《漢書‧藝文志》已有明證。例如《漢志‧諸子略》「雜家類」本以《呂氏春秋》、《淮南子》等「兼儒墨、合名法」的治國之書為典型，然班固卻將《東方朔》二十篇（其中多為賦作）及自注「武帝時作賦」的《臣說》三篇，不入「詩賦略」而併入「雜家類」。除東方朔其學偏雜外，正反映班固在分類時須兼顧實際典藏與各類篇幅均衡的現實考慮。</p><p class="essay-p"><strong>其次，是「歷代書籍數量消長」所引發的分類體系重組。</strong>中國圖書分類從西漢劉向、劉歆《七略》的「六分法」，演變為魏晉以後的「四分法」，本質上即是因應典籍數量劇烈變化的現實調整。西漢時史書數量尚少，故《七略》將《史記》等史籍附庸於「六藝略‧春秋類」之下。及至魏晉，史傳著作大幅增加，而先秦諸子、兵書、數術、方技之書則日漸散佚稀少。於是西晉荀勖編《晉中經簿》，首次將史書獨立為「丙部」，並把諸子、兵書、數術合併為「乙部」；東晉李充重編《晉元帝書目》時，因戰亂藏書由二萬九千餘卷驟減至三千餘卷，遂將乙、丙兩部互換，升史部為乙部，降子部為丙部，確立「經、史、子、集」四部格局，並由唐初《隋書‧經籍志》正式定名。余嘉錫總結謂：「七略之變而為四部，不過因史傳之加多而分之於《春秋》，因諸子、兵書、數術、方技之漸少而合之為一部。」可見「四分法」的誕生，正是順應各類圖書存世多寡之現實需要。</p><p class="essay-p"><strong>再者，是「新興文體湧現與舊有學派式微」所導致的門目增刪與合併。</strong>隨著時代演進，魏晉以後傳統子書衰微，筆記、類書、佛道典籍、詩文評、叢書等新類型著作層出不窮，無法統攝於舊目之中，目錄家遂不得不調整類目以資容納。其最顯著的例子，莫過於「子部‧雜家類」在後世的變質。《漢志》對「雜家」定義極為清晰，乃「出於議官，兼儒墨，合名法，見王治之無不貫」的治國之術。然而至《隋書‧經籍志》，編者為安置無所歸屬的新興著作，竟將崔豹《古今注》、張華《張公雜記》等筆記、《華林遍略》等類書，甚至《高僧傳》等佛道典籍一併歸入「雜家類」，正如高路明所言，使「雜家」由綜合各家變成了「駁雜」。及至清代《四庫全書總目》，館臣見墨家僅存《墨子》、《晏子》二書，名家僅《公孫龍子》等三書，縱橫家僅《鬼谷子》一書，認為「寥寥不能成類」，遂從明代黃虞稷《千頃堂書目》之例，將三家全數併入雜家，並將雜家大肆擴充為「雜學、雜考、雜說、雜品、雜纂、雜編」六屬。此外，如宋代因應詩話詞話大盛而另立「文史類」（後為「詩文評類」，朱自清說），以及清末張之洞《書目答問》因叢書蔚為大觀，遂將其從子部雜家分出，別立「叢書部」而成「五分法」，皆是因應書籍新態而作的現實變通。</p><p class="essay-p"><strong>最後，是「政治教化與當代實用」的現實需要。</strong>官修目錄往往承載統治者的意識形態與經世目標。例如清代紀昀編纂《四庫全書總目‧子部總敘》，將子部定為十四類，一反舊史將農家、醫家置於末簡的慣例，特將儒、兵、法、農、醫、天文算法列於最前（稱「治世者所有事也」），紀昀於《濟眾新編‧序》自言「農者，民命之所關；醫雖一技，亦民命之所關，故升諸他藝術上也」，而將釋、道二家斥為「外學」置於篇末，充分體現了官修書目服務於儒家治世與民生實用的現實考量。</p><p class="essay-p"><strong>三、認識此現象對了解目錄分類的三大作用。</strong>第一，有助於釐清「目錄學的現實分類」與「學術史的流派定義」，避免誤解古人原意。最典型的例子便是後世學者對「雜家」的長期誤讀。近代如蔣伯潛、傅斯年、馮友蘭等學者，每謂「雜而曰家，本不詞」，貶抑《呂氏春秋》、《淮南子》為左拼右砌的類書，甚至將《漢志》「及蕩者為之，則漫羨而無所歸心」（本指末流弊病）誤作雜家本質。事實上，正如李零指先秦諸子有「學」與「術」之分，《漢志》所立「雜家」實乃綜合眾長的「治國之術」，完全可以成家；後世之所以視雜家為「龐雜無歸」，正因受到《隋志》、《四庫》出於現實分類需要而把雜家變成「雜物箱」的影響。唯有明白此種現實權宜，方能還《漢志》雜家以本來面目。</p><p class="essay-p"><strong>第二，有助於從目錄類目的分合增減中，動態把握歷代學術盛衰與文體演變的軌跡。</strong>書目分類既是現實藏書的反映，因而類目的新立往往標誌著一門學問獲得獨立地位（如《四庫總目‧凡例》所謂「古來有是一家，即應立是一類」，宋代立詩文評類、清末立叢書部即其明證）；反之，舊類的裁併（如墨、名、縱橫併入雜家）則直觀揭示了該學派在後世的式微與典籍散佚。學者透過比較歷代史志的分類變遷，便能洞悉整個中國學術史的興衰大勢。</p><p class="essay-p"><strong>第三，有助於指導現代古籍檢索與版本流傳研究，不致「按圖索驥」而遺漏重要文獻。</strong>明乎古人分類常有現實權宜，我們在查找特定典籍或專題資料時，便不會拘泥於單一部類。例如查考先秦墨、名、縱橫家著作，在《漢志》、《隋志》當求諸本類，在《四庫全書》則須往「子部‧雜家類」尋檢；查考古代叢書，清以前當求諸子部雜家「雜編」，清末以後則入「叢書部」。唯有通曉古今分類的因革實情，方能真正做到張之洞所謂「得門而入，事半功倍」。</p><p class="essay-p"><strong>四、結語。</strong>綜上所述，中國古代圖書分類乃「學術理想」與「現實需要」交互作用的產物。從余嘉錫所論的庋藏均衡，到六分法演變為四分法、五分法，乃至雜家類的擴大與變質，無不印證了現實因素對目錄編纂的深刻影響。學者研讀目錄時，既須把握「辨章學術，考鏡源流」的宏旨，亦須具備歷史眼光，體察編目者所面對的現實處境，方能不為表象所惑，真正發揮目錄學作為治學門徑的巨大價值。</p>
+      </div>
+    </article>
+    
+    <article class="section-card" id="pp2">
+      <div class="section-banner">
+        <h2>2025/26 第二題（現場原文校勘實戰題）  （佔 30%）</h2>
+      </div>
+      <div class="prompt-box">試據以下一則《讀書雜志》為例，分析該古籍錯訛的類型，以及王念孫校勘古籍的材料、方法，並評論王氏的見解有否說服力。<br>《讀書雜志九·淮南內篇第十八・人間》：「城中力已盡，糧食匱乏，大夫病。」念孫案：「糧食匱乏」，《太平御覽》引此無「乏」字是也。今本「乏」字，蓋高《注》之誤入正文者耳。高《注》〈主術〉、〈要略〉二篇竝云：「匱，乏也。」此處脫去注文，「乏」字又誤入正文耳。力盡、糧匱、士大夫病，盡、匱、病相對為文，則「匱」下不當有「乏」字。《韓子》、《趙策》皆無「乏」字，是其證。「大夫病」，《御覽》引作「武夫病」。案此本作「武大夫病」，《淮南》一書通謂「士」為「武」，《韓子》作「士大夫羸」，〈趙策〉作「士大夫病」，此作「武大夫病」一也。下文「中行穆伯攻鼓，饋聞倫曰：『請無罷武大夫而鼓可得也』」，是其明證矣。《御覽》作「武夫病」者，不解「武大夫」之語，而刪去「大」字也。今本作「大夫病」者，亦不解「武大夫」之語而刪去「武」字也。士大夫皆病，而但言大夫，則偏而不舉矣。</div>
+      <div class="tip-box"><p style='margin:0.2rem 0'>★ 拿 A 評分關鍵點：本題如何拿到 28/30 以上（A 級）？</p><p style='margin:0.2rem 0'>• 題目有 4 個小問（①錯訛類型、②校勘材料、③校勘方法、④評論說服力），必須用清晰小標題逐一回答，絕不漏答！</p><p style='margin:0.2rem 0'>• 精準使用專業術語：把「乏」字定性為「衍文（注文誤入正文）」，把「大夫病／武夫病」定性為「脫文（不解古語臆刪致脫）」；把校法精準對應陳垣「校法四例」（他校法、本校法、理校法）。</p><p style='margin:0.2rem 0'>• 評論說服力時，必須點出「王念孫善用類書而不盲從類書」（既用《御覽》刪乏字，又糾正《御覽》作「武夫病」之脫誤），並扣合清代校勘家「擇善而從、必待數證」的嚴謹精神。</p></div>
+      <button class="toggle-btn" data-toggle-target="ppAns2" data-open-text="🔼 收起 A 級示範答卷" data-close-text="🔽 展開 A 級示範答卷">🔽 展開 A 級示範答卷</button>
+      <div id="ppAns2" class="collapsible-panel ">
+        <h3 class="sub-title">【A 級滿分示範答卷】</h3>
+        <p class="essay-p"><strong>引言。</strong>清代高郵王念孫《讀書雜志》代表了中國傳統校勘學的巔峰成就，梁啟超譽之為「校法最精最慎，隨校隨釋，妙解環生，實為斯學第一流作品」。題示王氏校勘《淮南子‧人間訓》「城中力已盡，糧食匱乏，大夫病」一則，篇幅雖短，卻堪稱綜合運用多種文獻材料與校勘方法的典範。茲就其錯訛類型、校勘材料、校勘方法及說服力四方面分述如下：</p><p class="essay-p"><strong>一、古籍錯訛的類型分析。</strong>古籍在傳抄翻刻過程中，常見訛（誤字）、脫（漏字）、衍（羨文）、倒（顛倒）四大類錯誤。在本則材料中，今本《淮南子》與《太平御覽》引文主要涉及以下兩類錯訛：</p><p class="essay-p"><strong>（1）衍文（兼涉注文脫漏與混入正文）：</strong>今本「糧食匱乏」句中的「乏」字屬於衍文（羨文）。其致誤原因極具古籍流傳的代表性——原書此處本有東漢高誘的雙行注文「匱，乏也」，後世傳抄刻版時注文脫失，單獨留下一個「乏」字，遂誤混入正文「匱」字之下，變成「糧食匱乏」（此類「注文誤入正文」現象，正如清乾隆武英殿本《後漢書‧郭太傳》將李賢注文混入正文一樣）。</p><p class="essay-p"><strong>（2）脫文（因不解古書特例而臆刪致脫）：</strong>今本「大夫病」與《太平御覽》引作「武夫病」，兩者皆屬脫文。王念孫考證原文當作「武大夫病」（即「士大夫病」）。由於《淮南子》全書有通謂「士」為「武」的特殊用語習慣，後世抄刻者不明「武大夫」即「士大夫」之義，遂各自妄加臆刪：《太平御覽》刪去「大」字而訛作「武夫病」；今本《淮南子》則刪去「武」字而訛作「大夫病」，造成「兩本各脫一字」的奇特現象。</p><p class="essay-p"><strong>二、王念孫校勘所運用的材料。</strong>王念孫在本則校勘中並不依賴單一線索，而是廣泛徵引了三類文獻材料：其一，唐宋古類書材料，即北宋李昉等官修之《太平御覽》，取其引錄《淮南子》早於今本的舊貌（「無乏字」及保留「武」字）；其二，先秦古籍互見材料，即記載同一歷史故事的《韓子》（《韓非子》）與《戰國策‧趙策》，作為外部旁證；其三，本書內部材料，包括東漢高誘為《淮南子》〈主術〉、〈要略〉二篇所作的舊注，以及〈人間〉篇下文本身關於「中行穆伯攻鼓」的內文用例。</p><p class="essay-p"><strong>三、王念孫所運用的校勘方法（對應陳垣「校法四例」）。</strong>現代史學家陳垣於《校勘學釋例》提出「對校、本校、他校、理校」四法。在本則校語中，王念孫並未單純進行機械的同書版本對校，而是靈活結合了「他校法」、「本校法」與「理校法」三種高階方法：</p><p class="essay-p"><strong>（1）他校法（以他書校本書）：</strong>王氏引《太平御覽》證「糧食匱」本無「乏」字，又引先秦互見典籍《韓子》、《趙策》皆無「乏」字以補強；在考證「武大夫病」時，再引《韓子》作「士大夫羸」、〈趙策〉作「士大夫病」，並合勘《御覽》作「武夫病」，以此證明原文必兼有「士（武）」與「大夫」二義。</p><p class="essay-p"><strong>（2）本校法（以本書前後互證）：</strong>針對「乏」字來源，王氏檢索本書〈主術〉、〈要略〉兩篇高誘注，均見「匱，乏也」之訓，從而證明此處「乏」字確係高注竄入；針對「武大夫」之語，王氏憑藉對全書爛熟於胸的功力，歸納出「《淮南》一書通謂『士』為『武』」的用字通例，並舉出〈人間〉篇下文「請無罷武大夫而鼓可得也」作為鐵證，完美展現了「以本書證本書」的本校工夫。</p><p class="essay-p"><strong>（3）理校法（綜合文例與義理推理）：</strong>在「糧食匱乏」條，王氏從修辭排比與文法結構推理，指出「力盡、糧匱、士大夫病」三句乃「盡、匱、病」三字相對為文，故「匱」下絕不當獨衍一「乏」字；在「大夫病」條，王氏從語義邏輯推理，指出圍城危急之際當是「士大夫皆病」，若如今本但言「大夫」，則「偏而不舉」，進而合理推斷今本與《御覽》皆因不解「武大夫」而各自臆刪一字。</p><p class="essay-p"><strong>四、評論王氏見解的說服力。</strong>整體而言，王念孫此則校勘見解極具說服力，邏輯嚴密，無懈可擊，其高明之處體現在兩大層面：</p><p class="essay-p"><strong>第一，多證互足，三法並用，杜絕臆改。</strong>陳垣曾警示理校法「最高妙者此法，最危險者亦此法」，若無確證而妄改古書，必致鹵莽滅裂。王念孫的高妙在於從不以單文孤證立說：校「乏」字衍文，同時具備類書（《御覽》）、先秦互見書（《韓子》《趙策》）、本書高注（本校）及句法對偶（理校）四重證據；校「武大夫病」，更精妙地將今本所存的「大夫」與《御覽》所存的「武夫」拼合還原，再以《淮南子》下文「武大夫」明文坐實，令讀者折服。</p><p class="essay-p"><strong>第二，善用類書而不盲從類書，展現審慎治學態度。</strong>清代朱一新《無邪堂答問》與近代劉文典《三餘札記》皆曾提醒，古類書世無善本且轉抄易訛，「實不可盡恃」。王念孫在此例中完美示範了正確利用類書的態度：他一方面肯定《太平御覽》「無乏字」勝於今本，另一方面卻毫不迷信《御覽》，反而敏銳揭破《御覽》作「武夫病」乃妄刪「大」字之誤，真正做到「擇善而從，必待充分證據而後校改」。由此可見，王氏此說不僅結論確鑿可信，其展現的治學方法更為後世校勘學樹立了最高標準。</p>
+      </div>
+    </article>
+    
+    <article class="section-card" id="pp3">
+      <div class="section-banner">
+        <h2>2025/26 第三題（跨單元比較題）  （佔 30%）</h2>
+      </div>
+      <div class="prompt-box">「古類書」與「出土文獻」在文獻性質上有什麼不同？兩者有什麼作用與局限？試舉例詳細說明。</div>
+      <div class="tip-box"><p style='margin:0.2rem 0'>★ 拿 A 評分關鍵點：本題如何拿到 28/30 以上（A 級）？</p><p style='margin:0.2rem 0'>• 「文獻性質不同」是核心亮點：一定要搬出日本學者太田辰夫的「同時資料」vs「後時資料」理論，加上胡道靜（類書＝資料匯編）與張三夕（出土文獻＝地下文物文字材料）的精準定義！</p><p style='margin:0.2rem 0'>• 結構必須對稱工整：一、文獻性質之異；二、古類書之作用與局限（四大作用＋四大陷阱實例）；三、出土文獻之作用與局限（二重證據法＋三大作用實例＋殘缺與釋讀局限）；四、結語（兩者互補）。</p></div>
+      <button class="toggle-btn" data-toggle-target="ppAns3" data-open-text="🔼 收起 A 級示範答卷" data-close-text="🔽 展開 A 級示範答卷">🔽 展開 A 級示範答卷</button>
+      <div id="ppAns3" class="collapsible-panel ">
+        <h3 class="sub-title">【A 級滿分示範答卷】</h3>
+        <p class="essay-p"><strong>引言。</strong>在中國古文獻學研究中，「古類書」與「出土文獻」皆是校勘古籍、輯錄佚文與考訂史實極為倚重的文獻寶庫。然而，兩者在形成方式、流傳途徑與文獻性質上存在本質差異，因而在學術應用上各有不可替代的作用，同時亦各有其內在局限。以下從文獻性質、各自作用與局限三方面詳加比較說明。</p><p class="essay-p"><strong>一、「古類書」與「出土文獻」在文獻性質上之不同。</strong>若借用日本學者太田辰夫對古典文獻的分類標準——「同時資料」（內容與外形文字同一時期產生之第一手資料）與「後時資料」（外形晚於內容、經轉寫轉刊之資料）——即可清晰界定兩者的本質差異：</p><p class="essay-p"><strong>首先，古類書屬於「傳世的後時資料」與「二手摘抄匯編」。</strong>類書是中國古代的工具書，胡道靜稱其為「百科全書」和「資料匯編」之綜合體。它自三國魏文帝敕撰《皇覽》發端，目的在於采輯前代古籍有關事物，依類或按韻編排，供文人檢索辭藻、掌故事實（重心在摘取文句，不作系統論述）。由於類書是將前人古籍割裂抄撮而成，且後代類書多在前人類書基礎上轉抄（如宋《太平御覽》轉抄北齊《修文殿御覽》、唐《藝文類聚》），又歷經數百年傳抄翻刻，故其性質屬於經過多次過濾的間接材料與「後時資料」。</p><p class="essay-p"><strong>反之，出土文獻屬於「地下的一手實物」與「同時資料」（或近時資料）。</strong>據張三夕《中國古典文獻學》定義，出土文獻是指從地下發現、著於出土文物（甲骨、青銅器、竹簡、帛書、敦煌寫卷等）上的文字材料。它們大多擁有確切的撰著或墓葬下限年代，未經後世數百上千年的反覆傳抄、翻刻或政治刪改。其中的甲骨卜辭、青銅器銘文與同代手稿屬於絕對的「同時資料」，即便是後人抄寫前人著作的墓葬簡帛（如戰國楚墓抄本《老子》），其年代亦遠早於任何傳世印本，保留了最接近作者原貌的第一手歷史狀態。</p><p class="essay-p"><strong>二、古類書的作用與局限。</strong>在作用方面，古類書具有四大文獻價值：（1）查找史料，如唐歐陽詢《藝文類聚》卷廿一〈交友〉提供唐前十九部書三十六條史料與詩賦；（2）查找辭藻典故，如唐徐堅《初學記》每目設「事對」，為寫詩作文及古詩注出典提供便利；（3）輯佚寶庫，類書保存了大量已亡佚古書，如《北堂書鈔》引隋前書八百餘種十佚八九、《太平御覽》引書一千六百九十餘種十佚七八，清邵晉涵及現代陳尚君《舊五代史新輯會證》更藉《永樂大典》與《冊府元龜》輯復《舊五代史》；（4）校勘古籍，乾嘉諸公（如王念孫《讀書雜志》）常據唐宋類書校訂《漢書》脫衍，陳垣亦據《冊府元龜》補《魏書‧樂志》缺頁二百八十九字，李玲玲則據《初學記》校改今本《周易》「圻」字當作「坼」。</p><p class="essay-p"><strong>然而，正如朱一新《無邪堂答問》與劉文典《三餘札記》警示類書「實不可盡恃」，古類書存在四大明顯局限：</strong>（1）轉引致誤，如《藝文類聚》卷四誤將西晉周處《風土記》注文竄入東漢崔寔《四民月令》之下，致使學者誤判牛郎織女傳說始於東漢；（2）隨意刪節拼合，如《太平御覽》卷二七一引西漢劉向《新序》竟接以「又曰」談及後世曹操與袁紹之戰，卷三一六又誤將《論衡》文歸入《論語》；（3）編者憑記憶寫錯，如清《淵鑒類函》引不知何書的《唐太宗記》稱「八月十五中秋節獻鏡」，實乃唐玄宗「八月五日千秋節」之訛誤；（4）流傳翻刻致誤，如《藝文類聚》引晉詩賦兩處「素卯」，據《初學記》證實當為「素卵」之形訛。凡此皆見類書僅可作旁證，不可單文孤證盲從。</p><p class="essay-p"><strong>三、出土文獻的作用與局限。</strong>在作用方面，陳寅恪強調治學須掌握新材料以求「預流」，王國維更於《古史新證》提出「二重證據法」，主張以「地下之新材料」與「紙上之材料」互相釋證。出土文獻對古籍研究有三大突破性貢獻：（1）判別傳世文獻記載之是非，如 1993 年出土戰國中期郭店楚簡《老子》既打破老子為漢初人之說，其甲本作「絕智棄辯……絕偽棄慮」而無今本「絕仁棄義」，更證明先秦老子並不全然否定儒家仁義；又如 1976 年臨潼出土西周青銅器《利簋》記「甲子朝，歲鼎」，令「夏商周斷代工程」得以確定武王伐紂在公元前 1046 年，平息歷代四十四說之爭；（2）填補傳世文獻之空白，如敦煌《雲謠集雜曲子》早於《花間集》，攻破「慢詞創自柳永」等詞學舊說；阜陽漢簡與安大簡《詩經》則揭示民間傳《詩》別派，安大簡〈樛木〉作「葛藟豐之」更勝今本《毛詩》「荒之」；（3）判別傳世文獻之真偽，走出清人過度疑古之風，如河北定縣與阜陽西漢墓出土《儒家者言》證實今本《孔子家語》確有先秦漢初原型，非三國王肅偽造；山東銀雀山漢簡出土《六韜》亦證明此書實為先秦典籍。</p><p class="essay-p"><strong>然而，出土文獻亦非萬能，同樣存在若干局限：</strong>（1）發現具偶然性且文本多殘缺不全，歷經千年埋藏腐朽，竹簡斷裂、帛書殘破屢見不鮮（如阜陽漢簡《詩經》文字殘剩無多、安大簡缺失二十支簡），往往只能局部印證而難窺全豹；（2）古文字釋讀與簡序編連困難，甲骨、金文及戰國楚文字通假異體繁多，竹簡韋編腐絕後次序易亂，學界對字詞隸定與釋義常有分歧（如《利簋》「歲鼎」一說「貞」字、「克昏」一說「聞」字）；（3）部分流散海外拍賣市場的簡牘（如清華簡、上博簡）非經科學田野發掘，缺乏確切墓葬地層資訊，在年代與真偽考辨上須倍加審慎。</p><p class="essay-p"><strong>四、結語。</strong>綜上所述，古類書屬傳世之二手匯編，勝在門類齊備、徵引浩博，卻苦於轉抄訛亂；出土文獻屬地下之一手實物，勝在時代早、原真性高，卻限於殘缺難讀。兩者性質迥異，實則相輔相成。當代古文獻研究者唯有以「二重證據法」為指導，將出土實物與傳世典籍、古類書互校互證，去偽存真，方能真正逼近古代文獻與歷史之真相。</p>
+      </div>
+    </article>
+    
+    <article class="section-card" id="pp4">
+      <div class="section-banner">
+        <h2>範文四（2023/24 乙部第一題）  （對應第四講・版本學）</h2>
+      </div>
+      <div class="prompt-box">試解釋「版」、「本」、「善本」三者之含義，以及指出「版本」早期的定義與現代所謂「古籍版本學」之差異，並舉例說明「版本」、「善本」對古籍校勘之重要性。</div>
+      
+      <button class="toggle-btn" data-toggle-target="ppAns4" data-open-text="🔼 收起 A 級示範答卷" data-close-text="🔽 展開 A 級示範答卷">🔽 展開 A 級示範答卷</button>
+      <div id="ppAns4" class="collapsible-panel ">
+        <h3 class="sub-title">【A 級滿分示範答卷】</h3>
+        <p class="essay-p"><strong>一、「版」、「本」、「善本」三者之釋名。</strong>首先，「版」據許慎《說文解字》釋為「片也，從片，反聲」，而「片」乃「判木也，從半木」，即經過剖析刮削的半木（木板）。古代供書寫的木板又稱為「牘」或「方」，《儀禮‧聘禮》鄭玄注「百名以上書於策，不及百名書於方」，即字數少寫於單片木板（方），逾百字則編簡成策。其次，「本」原義為樹根，最早用以指稱書籍見於西漢劉向《別錄》：「一人持本，一人讀書，若怨家相對」，原指校書所據的國家藏書原本，後逐漸與「書」通用。至於「善本」，並非指紙白版新之書。清代張之洞《輶軒語‧語學篇》明確提出「善本三義」：一曰足本（無闕卷、未刪削）、二曰精本（精校、精注）、三曰舊本（舊刻、舊鈔）。清代丁丙《善本書室藏書志》則歸納為「舊刊、精本、舊鈔、舊校」四準則。至當代編纂《中國古籍善本書目》，更確立以「歷史文物性、學術資料性、藝術代表性」為「三性」，輔以涵蓋元前刻抄本、明清罕見本、名家批校題跋本及精良活字套印本等「九條」作為評定標準。</p><p class="essay-p"><strong>二、早期「版本」定義與現代「古籍版本學」之差異。</strong>「版本」二字連用始於宋代（如《宋史‧崔頤正傳》、朱熹《上蔡語錄》後跋）。由於宋代雕版印書盛行，沈括《夢溪筆談》謂「自馮瀛王始印《五經》，已後典籍，皆為板本」，清代葉德輝《書林清話》亦云「雕板謂之板，藏本謂之本」。可見早期「版本」含義較狹，專指雕版印刷之書，且是相對於手「寫本」而言；傳統藏書家所謂「板本之學」亦多局限於鑒賞宋元舊刻舊鈔。反觀現代「古籍版本學」，其範圍與內涵大為拓展：王欣夫、顧廷龍、毛春翔等學者指出，「版本」實即「異本」（同一種書的各種不同本子），不僅包括雕版刻本，更涵蓋印刷術前的簡策帛書、手寫本、稿本、批校本，以及現代鉛印本、影印本，甚至杜澤遜所言的光盤等「電子版」。現代古籍版本學已發展為一門系統研究各類圖書版本源流演變、異同優劣、印刷裝訂技術、版式行款（如版框、版心、魚尾、象鼻、牌記）及科學鑒定規律的專門學科。</p><p class="essay-p"><strong>三、「版本」、「善本」對古籍校勘之重要性（古今實例）。</strong>讀書治學若誤據劣本，輕則貽笑大方，重則曲解古義。如《顏氏家訓》記江南權貴讀誤本〈蜀都賦〉注「蹲鴟，芋也」作「羊也」，竟以「蹲鴟」謝人贈羊肉；《石林燕語》記教官據福建誤刻本《周易》出題問「坤亦為金（實為釜字脫兩點）」；歐陽修《六一詩話》記眾客補杜詩「身輕一鳥□」皆不及善本「過」字，足證善本一字千金。在實際校勘工作中，版本與善本的關鍵作用體現在三方面：</p><p class="essay-p"><strong>第一，廣求舊本善本對校，方能發現訛誤、還原古籍原貌。</strong>例如清乾隆武英殿刻本《後漢書‧郭太傳》將「初太始至南州……」一段排作正文，清代錢大昕《廿二史考異》敏銳提出四疑（犯范曄父名「泰」諱、與《黃憲傳》重複、叔度書字不書姓、與前文詞重），後得見明嘉靖汪文盛刻本，始證實該段實係唐李賢雙行注文誤混入正文。又如當代《鶡冠子彙校集注》，正是廣求明《道藏》本、《四部叢刊》明翻宋本、明弘治活字本乃至「唐人寫本」殘卷等十種舊本彙校，始能訂正歷代訛脫。</p><p class="essay-p"><strong>第二，域外漢籍善本往往保存本土失傳或未經刪削的佳本。</strong>例如元代辛文房《唐才子傳》十卷足本清初在華亡佚，《四庫》僅從《永樂大典》輯出不全的八卷本，幸賴日本「五山版」和刻本保存十卷全貌；又如南宋李壁注《王荊文公詩》，中國通行本皆經劉辰翁刪節，惟日本蓬左文庫藏「朝鮮活字本」保留多出一倍原注，成為校訂最佳底本。</p><p class="essay-p"><strong>第三，版本意識對現代文學研究與目錄訂誤同樣關鍵。</strong>例如梁慕靈研究張愛玲〈第一爐香〉，比對 1943 年《紫羅蘭》初刊本至台灣皇冠本，發現「觸耳驚心」先在香港增訂本誤作「觸目驚心」，後在皇冠本妄改「刺耳驚心」（與薇龍認同語境相悖），可見即使現代作品亦須以善本初刊校定。此外，梁德華老師親赴台灣國圖、台北故宮及中大善本書庫調閱元代李恕《五經旁訓》原書，更修正了《中國古籍善本書目》將明朱升著陳大科刻本誤歸李恕之訛。凡此皆證，掌握版本與善本乃古籍校勘不可或缺之基石。</p>
+      </div>
+    </article>
+    
+    <article class="section-card" id="pp5">
+      <div class="section-banner">
+        <h2>範文五（2020/21 乙部第四題・跨單元整合必考）  （橫跨第一、二、四、五講）</h2>
+      </div>
+      <div class="prompt-box">試舉例詳細說明目錄學、版本學、校勘學三者之關聯。</div>
+      
+      <button class="toggle-btn" data-toggle-target="ppAns5" data-open-text="🔼 收起 A 級示範答卷" data-close-text="🔽 展開 A 級示範答卷">🔽 展開 A 級示範答卷</button>
+      <div id="ppAns5" class="collapsible-panel ">
+        <h3 class="sub-title">【A 級滿分示範答卷】</h3>
+        <p class="essay-p"><strong>引言。</strong>杜澤遜《文獻學概要》稱「文獻學是通向文獻寶庫的門徑，是打開文獻庫的鎖匙」，而目錄學、版本學與校勘學正是古文獻學的三大核心支柱。清末葉德輝《書林清話》曾謂官私藏書雖分目錄、版本二派，「然二者皆兼校讎，是又為校勘之學」。簡言之，目錄用以知書之內容、作者、類別與存佚；版本用以明書之流傳狀態與優劣源流；校勘用以訂正字句錯訛、還原原貌。三者並非孤立分割，而是環環相扣、互為表裡的有機整體。</p><p class="essay-p"><strong>一、目錄學是版本學與校勘學的「門徑與起點」。</strong>治古籍必先問塗於目錄。王鳴盛《十七史商榷》云「目錄明，方可讀書」，余嘉錫《古籍校讀法》亦指「欲知其時代、撰人及書之真偽、篇之完缺，皆非考之目錄不為功」。在校勘一部古籍之前，學者必須先透過歷代官修、私家及史志目錄，摸清該書的卷帙完缺、書名演變與現存版本線索。例如研究東漢荀悅《漢紀》，透過檢索《隋志》至明清二十種書目皆著錄三十卷，方能確定其全書無殘缺；研究《賈誼新書》，透過查考《漢志》五十八篇、《隋志》十卷、《舊唐志》九卷至《直齋》十一卷，始能掌握其版本分合與流傳軌跡；又如查考《天祿琳琅書目》、《中國古籍善本書目》等版本目錄，方能按圖索驥找到可供校勘的宋元善本。無目錄之導引，版本調查與校勘皆無從下手。</p><p class="essay-p"><strong>二、版本學是校勘學的「前提與依據」，同時反哺並修正目錄著錄。</strong>校勘古籍必先講求版本。陳垣《校勘學釋例》指出「凡校一書，必須先用對校法」，而杜澤遜進一步說明，面對眾多異本時，必須先運用版本學知識審閱序跋、鑑定時代與版式，釐清版本系統，找出各系統的「祖本」進行通校，其餘衍生本僅作參校本，方能事半功倍（如張元濟校《史記》先定黃善夫本與武英殿本通校）。此外，唯有辨明善本，方能糾正通行劣本之誤，如錢大昕藉明嘉靖汪文盛刻本證實殿本《後漢書‧郭太傳》將注文混入正文。更進一步而言，實地版本調查還能反過來修正目錄書的錯誤：例如《中國古籍善本書目》誤記台灣國家圖書館藏有「明萬曆二十四年陳大科刻本」元代李恕《五經旁訓》，梁德華老師透過親赴國圖與台北故宮調閱原書、核對版式序跋，證實陳大科刻本實為明代朱升著作，從而修正了目錄之誤。</p><p class="essay-p"><strong>三、校勘學是版本鑒定的「最終檢驗」，亦深化目錄學的「解題與辨章學術」。</strong>判斷一部古籍是否為「善本」，不能僅憑紙墨新舊或刻工年代，最終必須透過嚴密的校勘來檢驗其文字品質。正如清代顧千里於元刊本《韓詩外傳》跋中所言，該本原無刊刻歲月，顧氏將其與明程榮、毛晉諸刻對校，發現其字句與唐宋注疏及類書所引多合，且「佚字脫句皆未失古意」，遂從文字校勘上坐實其為極佳善本。同時，校勘的成果亦直接體現在高質量的解題目錄之中——遠自西漢劉向《晏子書錄》便在目錄序錄中詳記校讎中外書三十篇定著八篇、改正「夭/芳」「先/牛」等字誤之實況；清代《四庫全書總目》的撰寫亦伴隨大量考證校訂（另成《四庫全書考證》百卷），使目錄解題得以準確揭示各書之優劣真偽。</p><p class="essay-p"><strong>四、結語。</strong>總而言之，目錄學為「導航」，版本學為「選材」，校勘學為「定真」。目錄導引版本調查，版本奠定校勘基礎，校勘則檢驗版本優劣並充實目錄解題。唯有將三者融會貫通、綜合運用，方能真正達到「辨章學術，考鏡源流」與「恢復古籍本來面目」的雙重目標。</p>
+      </div>
+    </article>
+    
+    <article class="section-card" id="pp6">
+      <div class="section-banner">
+        <h2>範文六（2020/21 必答題＋2021/22 乙部第四題整合）  （橫跨第五講・校勘學＋第六講・類書）</h2>
+      </div>
+      <div class="prompt-box">陳垣《校勘學釋例》提出了「校法四例」，試舉例就四法詳加說明。又，有謂唐宋類書有助校勘傳世典籍，然類書本身亦時有訛誤，試舉例分析利用唐宋類書校勘典籍之利弊。</div>
+      
+      <button class="toggle-btn" data-toggle-target="ppAns6" data-open-text="🔼 收起 A 級示範答卷" data-close-text="🔽 展開 A 級示範答卷">🔽 展開 A 級示範答卷</button>
+      <div id="ppAns6" class="collapsible-panel ">
+        <h3 class="sub-title">【A 級滿分示範答卷】</h3>
+        <p class="essay-p"><strong>一、陳垣「校法四例」詳述與舉例。</strong>古籍歷經傳抄翻刻，常生訛、脫、衍、倒四類錯誤。現代史學大師陳垣解剖錯漏極多的沈刻《元典章》，於《校勘學釋例》卷六系統歸納出「對校、本校、他校、理校」四種校勘方法，構成古籍校勘之嚴密體系：</p><p class="essay-p"><strong>（1）對校法：</strong>即以同書之祖本或別本對讀，遇異同則注於旁（又稱「死校」或機械法）。其短處在只校異同、不校是非；長處則在不參己見、最為穩當，能完整保存古本面目（如清人黃丕烈、顧千里之「校宋本」）。凡校一書必先用對校法。例如張元濟以南宋紹興刻本對校明嘉靖聞人詮刻本《舊唐書‧李白傳》，一眼即發現明本脫去「既而玄宗召筠赴京師……」等二十六字。</p><p class="essay-p"><strong>（2）本校法：</strong>即以本書前後互證，循覽上下文義、文法文例、韻例，或以目錄、注文與正文互校。在未得祖本或別本前最宜用之，要求校者熟讀全書。例如聞一多《離騷校補》見「時亦猶其未央」句，檢得《離騷》上文四處皆作「其猶未」（如「雖九死其猶未悔」），又據王逸注「尚未盡」，遂乙正為「其猶未央」；又如清人俞樾據《莊子‧天道》「休焉，休則虛」之文法，訂正〈刻意〉「聖人休休焉，則平易矣」為「聖人休焉，休則平易矣」。</p><p class="essay-p"><strong>（3）他校法：</strong>即以他書校本書，包括本書所採前人舊籍、後人注疏類書引文，或同時並載史料。此法用力雖勞，然有時非此不能證訛。例如近代劉文典《淮南鴻烈集解》遍取《北堂書鈔》、《太平御覽》、《文選注》等引文逾千條互校；又如梁德華老師利用「漢達文庫」排比《史記》、《漢書》與荀悅《漢紀》，校出今本《漢紀》「張耳」實為「張良」之訛、「齊桓公」當作「齊襄公」、「文帝之恭儉」當作「文景之恭儉」。</p><p class="essay-p"><strong>（4）理校法：</strong>遇無古本可據或數本互異無所適從時，綜合本書義理、當時語言文字（音韻訓詁）及歷史文化知識推理判斷（杜澤遜稱綜合考證法）。段玉裁謂定其是非最難，陳垣更警示「最高妙者此法，最危險者亦此法」，須具通識方可為之。例如陳垣《史諱舉例》考《南史‧隱逸傳》「陶潛字淵明。或云深明」，結合《宋書》他校與唐代避高祖諱改「淵」為「深」的歷史知識，推斷乃後人回改顛倒所致；又如王念孫綜合《史記》、《御覽》、《漢書》、姚宏注及《荀子注》五證，將《戰國策》「觸讋」考定為「觸龍言」。</p><p class="essay-p"><strong>二、利用唐宋類書校勘傳世典籍之「利」。</strong>唐宋類書（如《北堂書鈔》、《藝文類聚》、《初學記》、《太平御覽》、《冊府元龜》）屬於他校法極為重要的材料來源，其利有三：其一，所引底本時代遠早於今傳明清刻本，往往保留古籍未訛脫前之原貌。清代汪辟疆指出乾嘉諸公（尤以高郵王念孫為最）皆先檢古本類書考訂群書，如王念孫據《書鈔》、《類聚》、《御覽》校《漢書‧蘇武傳》補「絕不與飲食」之「與」字，破顏師古曲解；校〈張湯傳〉補重「光」字。其二，能補傳世正史之大段缺頁或訛誤，如《冊府元龜》所引十七史為北宋本，中華書局據之改《舊唐書‧李惠登傳》「無拔萃」為「無枝葉」，陳垣更據之補《魏書‧樂志》宋版缺頁二百八十九字。其三，能釐清古書注家混淆，如陳綺婷研究指出《太平御覽》引《淮南子》注部分明標許慎注或高誘注，有助解決兩家舊注相混之難題；李玲玲亦據《初學記》校訂今本《周易》「圻」字當作「坼」。</p><p class="essay-p"><strong>三、利用唐宋類書校勘傳世典籍之「弊」（四大陷阱）。</strong>然而，清代朱一新《無邪堂答問》指類書「世無善本，事出眾手」，劉文典《三餘札記》更直言「實不可盡恃」，數書引文相同亦可能因轉抄沿訛（如唐人避太宗諱改《四民月令》為「人」，宋《御覽》亦沿而不改）。具體而言，引用類書校勘面臨四大弊病：（1）轉引致誤，如《藝文類聚》卷四將西晉《風土記》七夕注文竄入東漢《四民月令》下，誤導後人對牛郎織女傳說年代的判斷；（2）隨意刪節拼合，如《太平御覽》卷二七一引西漢劉向《新序》竟「又曰」提及後世曹操破袁紹，卷三一六又誤引《論衡》為《論語》；（3）憑記憶寫錯，如清《淵鑒類函》訛唐玄宗「八月五日千秋節」為唐太宗「八月十五中秋節」；（4）流傳翻刻致誤，如《藝文類聚》兩處將上巳節浮禽蛋之「素卵」誤刻為「素卯」（據《初學記》可正）。</p><p class="essay-p"><strong>四、結語。</strong>綜上所述，陳垣「校法四例」層層遞進，為古籍校勘奠定了科學規範；而唐宋類書作為他校利器，利弊參半。校勘者唯有仿效高郵王氏之謹嚴精神，廣徵博引、數證互足，善用類書而不盲從類書，方能既得其利、又避其弊，使古籍真正恢復舊觀。</p>
+      </div>
+    </article>
+    
+    <article class="section-card" id="pp7">
+      <div class="section-banner">
+        <h2>範文七（第八講必考預測題）  （對應第八講・叢書及其利用）</h2>
+      </div>
+      <div class="prompt-box">試比較清代《四庫全書》與民國《四部叢刊》在編纂方法與版本價值上之異同，並論叢書對中國古文獻研究之學術作用。</div>
+      
+      <button class="toggle-btn" data-toggle-target="ppAns7" data-open-text="🔼 收起 A 級示範答卷" data-close-text="🔽 展開 A 級示範答卷">🔽 展開 A 級示範答卷</button>
+      <div id="ppAns7" class="collapsible-panel ">
+        <h3 class="sub-title">【A 級滿分示範答卷】</h3>
+        <p class="essay-p"><strong>引言。</strong>叢書者，據《中國叢書綜錄‧前言》所言，乃「彙集許多種重要著作，依一定的原則、體例編輯的書」。自明代程榮《漢魏叢書》首次將「叢書」用於今義以來，歷代叢書蔚為大觀，其中尤以清乾隆朝官修《四庫全書》與民國張元濟輯印《四部叢刊》最具代表性。兩者雖同屬依經、史、子、集四部編排的大型綜合性雜纂叢書，但在編纂方法與版本價值上卻存在根本分野。</p><p class="essay-p"><strong>一、《四庫全書》與《四部叢刊》在編纂方法與版本價值上之異同。</strong>就相同點而言，兩者皆旨在大規模彙集四部典籍，保存中國傳統文化精華，並同樣採用傳統四部分類法。然而，兩者在「刊印製作方法」與「對待古書底本之態度」上截然不同，直接決定了兩者版本價值之高下：</p><p class="essay-p"><strong>（1）編纂方法之根本分別（人工手抄刪改 vs 石印影印原貌）：</strong>清代《四庫全書》由乾隆三十七年徵書及朱筠建議從《永樂大典》輯佚引發，歷經徵集（約一萬五千四百種）、整理甄別（成《四庫全書考證》）、抄寫底本（動員抄手二千八百四十一人）及校訂四步驟，歷時十餘年抄成北四閣、南三閣共七部，收書約三千四百六十種、七億字，為古代規模最大之叢書。惟其採用「人工謄錄手抄」，不僅抄寫過程中難免出現大量訛誤（乾隆曾下令重校兩次仍未能免），更嚴重的是編纂過程貫徹清廷政治意圖，館臣肆意篡改底本原文與格式。反之，民國張元濟等輯印之《四部叢刊》（分初編、續編、三編，共收四百七十七種、一萬一千九百二十一卷），完全揚棄重新抄寫排印之舊法，而是廣向公私藏家購借宋、金、元、明珍稀善本（初編即含宋本四十五種、元本十九種、影寫宋元本及日韓舊刻本等），直接採用現代「石印」技術，略小其匡、不併其葉，按原版面貌影印刊行。</p><p class="essay-p"><strong>（2）版本價值之高下優劣：</strong>《四庫全書》固然有「存舊之功」（如保存元代趙汸《周易文詮》及大量從《永樂大典》輯出之佚書，反觀漏收的《衛生十全文》今已失傳），但其版本價值卻因兩大硬傷而大打折扣：一是大規模政治禁毀（禁毀書籍逾三千一百種，幾與收書數相當）；二是公然刪改古人原文，凡南宋斥金、明初斥元之語皆奉諭篡改。最觸目驚心的例子，便是岳飛〈滿江紅〉「壯志飢餐胡虜肉，笑談渴飲匈奴血」二句，在《四庫全書》中竟被不同抄手改成三種面貌：《岳武穆遺文》改為「壯志肯忘飛食肉，笑談欲灑盈腔淚」，《西湖遊覽志》改「狼虎肉」，《宋稗類鈔》改「讎恨肉」。魯迅於《且介亭雜文‧病後雜談之餘》痛批其「最陰險的是刪改了古書的內容」。反觀《四部叢刊》，張元濟〈刊行啟〉歸納其「七善」：皆必需要籍、仍存原本全貌（不似《大典》《集成》剪裁）、廣借秘帙舊本、彙於一編省時、冊小字大便藏悅目、版型劃一精雅、廉價預約便於流通。正因《四部叢刊》以影印善本完整保存了古籍原真，故今日出版新式標點古籍與進行學術校勘，皆多奉《四部叢刊》為底本（後世 1994–2002 年《續修四庫全書》亦沿襲此「擇善本複印」之法），版本價值遠勝《四庫全書》。</p><p class="essay-p"><strong>二、叢書對中國古文獻研究的三大歷史作用。</strong>第一，保存典籍，免於失傳。單行小書傳本稀少極易散亡，叢書將眾書彙為一編，產生規模效應而受藏家重視。如南宋汪應辰《石林燕語辨》無單行本，幸賴《儒學警悟》保存至今；南宋左圭《百川學海》（綜合性叢書之祖）收唐宋雜著未經刪削，亦為學林所重。第二，集中存放，便於查找。我國古籍總數約十四萬種，叢書所收約九萬多種，佔比高達三分之二。許多孤本、稿本或域外珍本賴叢書刊印始得流傳，如清末黎庶昌從日本搜二十六種珍本摹印《古逸叢書》，清胡世琦《小爾雅義證》賴台灣《清代稿本百種匯刊》重見天日；輔以上海圖書館編《中國叢書綜錄》（收叢書二千七百九十七種，分總目、子目、索引三冊），更使學者一索即得。第三，方便專題研究。尤以專科性叢書最稱便利，如《中國古代易學叢書》（五十卷）彙集周至清末易學代表作，嚴式誨《音韻學叢書》（二十種）集顧炎武、戴震、段玉裁、王念孫等音韻名著，極大節省學者搜訪之勞。</p><p class="essay-p"><strong>三、結語。</strong>綜上所述，《四庫全書》勝在卷帙宏富與輯佚存舊，卻敗於手抄訛誤與政治刪改；《四部叢刊》則以現代石印影印善本之法，為古籍保存原真樹立典範。善用叢書資源並明辨其版本優劣，輔以《中國叢書綜錄》等檢索工具，實為研治中國古文獻的必由之路。</p>
+      </div>
+    </article>
+    
+    <article class="section-card" id="pp8">
+      <div class="section-banner">
+        <h2>範文八（2025/26 B班第四題・第九講輯佚學必考）  （對應第九講・古籍聚散與輯佚學）</h2>
+      </div>
+      <div class="prompt-box">試述中國古籍散佚的主要原因，並詳論古書輯佚的意義、主要資料來源及輯佚時須注意之問題。</div>
+      
+      <button class="toggle-btn" data-toggle-target="ppAns8" data-open-text="🔼 收起 A 級示範答卷" data-close-text="🔽 展開 A 級示範答卷">🔽 展開 A 級示範答卷</button>
+      <div id="ppAns8" class="collapsible-panel ">
+        <h3 class="sub-title">【A 級滿分示範答卷】</h3>
+        <p class="essay-p"><strong>引言。</strong>中國古代典籍浩如煙海，然歷經數千年滄桑，散佚極為慘重。《漢書‧藝文志》所載五百五十二家，至梁阮孝緒《七錄》僅存四十四家，其中「小說家」典籍更已全數亡佚。隋代牛弘〈請開獻書之路表〉總結隋前有秦始皇焚書、王莽戰亂、董卓兵亂、西晉永嘉之亂、梁元帝江陵焚書「五厄」；明代胡應麟《少室山房筆叢》再補隋大業、唐安史、唐黃巢、北宋靖康、南宋蒙古「五厄」合成「十厄」（另論八盛八厄）；至近現代復有日軍侵華與文化大革命之劫。正因典籍屢遭浩劫，「輯佚學」——即從現存文獻中逐一摘錄散佚之書（如《東觀漢記》）、散佚之篇（如逸詩）及脫佚之文（如《史記》佚文），使之復現流傳——遂成為古文獻學至為關鍵的一環，清末皮錫瑞甚至將「輯佚書」列為清儒三大功績之首。</p><p class="essay-p"><strong>一、古籍散佚的四大主要原因（特別留意「集大成書籍」因素）。</strong>除歷史書厄外，古書散佚可歸納為四大原因：（1）統治者禁燬，如秦始皇從李斯議焚民間詩書百家語；明太祖朱元璋不滿《孟子》民貴君輕思想，命劉三吾刪節八十五條成《孟子節文》；（2）大規模社會動亂，如東漢末董卓兵亂致辟雍、東觀藏書被剖作帷蓋縢囊，長安之亂焚蕩泯盡；唐代安史之亂與黃巢起義使唐廷逾五萬六千卷藏書「尺簡無存」；（3）保管不善與自然災害，如《左傳‧哀公三年》記魯國司鐸火災，近代廣東徐信符「南州書樓」逾六百萬卷藏書於 1932 年淫雨大水中毀去四百餘箱；（4）一個極為特別的學術原因——「集大成性質書籍的出現」。當權威的集大成著作通行後，舊說舊注便遭自然淘汰而失傳。例如東漢鄭玄遍注群經、融會今古文，皮錫瑞指「鄭《易注》行而施、孟、梁丘、京之《易》不行……鄭《詩箋》行而魯、齊、韓之《詩》不行」；唐太宗命孔穎達撰《五經正義》頒行科舉，元代戈直指其直接導致漢以來「其他數十百家盡廢」。</p><p class="essay-p"><strong>二、輯佚的四大意義與七大資料來源。</strong>自南宋王應麟輯《三家詩考》、《鄭氏周易注》（葉德輝另舉北宋陳景元輯《相鶴經》為鼻祖）以降，輯佚工作對學術史發揮了四大作用：（1）恢復舊典，如《太平御覽》保存《尚書考靈曜》「地恒動不止……譬如人在大舟中」之漢代科學史料，《四庫》從《永樂大典》輯出佚書三百八十五種，中華書局更輯出宋元方志一百七十餘種；（2）完備時代資料，如李步嘉《韋昭〈漢書音義〉輯佚》揭示顏師古明引暗引舊注之實；（3）保存文獻，如清代馬國翰《玉函山房輯佚書》輯佚書六百一十七種，保存大量魏晉群經佚注（中大「漢達文庫」三國《詩經》著述八成據此輸入）；（4）存目備考，如宋代《秘書省四庫闕書目》雖原書不存，仍有助考察官府藏書與學術變遷。</p><p class="essay-p"><strong>明代祁承㸁《澹生堂藏書約》指出「書有著於三代而亡於漢者，然漢人之引經多據之……」，凡前人正文引用、注解徵據與纂集皆可輯佚。</strong>具體而言，輯佚有七大主要資料來源：① 類書（胡應麟讚宋初《御覽》《英華》《廣記》保存六代史乘、三唐文賦與五朝小說；《四庫》從《永樂大典》輯四部書數百種）；② 史書（如從《史記》輯《世本》，《漢書》多載經世奏疏，清嚴可均《全上古三代秦漢三國六朝文》大量採自正史）；③ 古注（尤以裴松之《三國志注》、酈道元《水經注》、劉孝標《世說新語注》、李善《文選注》四大名注最要）；④ 地志／方志（章學誠譽為「一方之全史」，如宋樂史《太平寰宇記》保存百餘種亡佚地志）；⑤ 字書（如唐釋慧琳《一切經音義》引書七百餘種大半已佚，丁福保讚為「輯隋唐前逸書之一大淵海」）；⑥ 雜鈔（如唐馬總《意林》、魏徵《群書治要》、宋《太平廣記》，魯迅藉《廣記》輯《古小說鈎沉》）；⑦ 金石（如清王昶《金石萃編》收石刻千五百餘件，嚴可均輯錄金石文二百餘篇）。此外，海外亦存大量珍稀佚籍，如日人林衡《佚存叢書》與清黎庶昌《古逸叢書》。</p><p class="essay-p"><strong>三、輯佚時必須注意的三大問題（輯本之局限與陷阱）。</strong>輯佚工作雖功在學林，惟前人輯本亦常因失察而產生錯輯、漏輯之弊，學者使用或從事輯佚時須嚴防三大陷阱：（1）同書異名、異書同名。前者如《括地志》又名《坤元錄》，劉向「書錄」合稱《別錄》，清代嚴可均《全漢文》竟將九篇完整書錄（卷三七）與《別錄》（卷三八）割裂分輯，屬嚴重失察；後者如《隋志》醫方類載崔浩、劉休等七種書省稱皆叫《食經》，不察必誤混為一書。（2）同人異名、異人同名。古人有字、號、諡號、郡望，又常尊稱「某子」，致使古書著錄有兩個孟子、荀子，三個賈子、莊子，五個孫子，若不細加辨析必張冠李戴。（3）輯佚源文獻本身有誤。例如《太平御覽》卷四二〇引謝承《後漢書》「姜肱」條與范曄《後漢書》李賢注異，清汪文台未察而誤收；又如道藏本《意林》將《傅子》、《中論》、《物理論》條文嚴重錯亂（如《物理論》第五至九十七條實為《傅子》），清代孫星衍、黃奭輕信《意林》，結果既誤將《傅子》輯入《物理論》，又漏輯了真《物理論》之文。</p><p class="essay-p"><strong>四、結語。</strong>綜上所述，古籍散佚雖是歷史常態，然歷代學者憑藉類書、史書、古注、地志、字書、雜鈔、金石七大寶庫，薪火相傳，尤以清代嚴可均、黃奭、馬國翰等巨擘成就最著，令無數珍貴典籍起死回生。唯有在輯佚與使用輯本時，兼顧目錄、版本與校勘工夫，嚴防同名異書與源文獻訛亂之弊，方能真正發揮輯佚學「恢復舊典、嘉惠學林」的崇高價值。</p>
+      </div>
+    </article>
+    
+
+  <!-- PAGE_PAGER_START -->
+<div class="section-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;padding:1.1rem 1.4rem;">
+  <a class="toggle-btn" style="text-decoration:none;" href="notes.html">← 上一頁：📖 溫習筆記館</a>
+  <a class="toggle-btn" style="text-decoration:none;" href="predict.html">下一頁：🎯 2026 預測十題 →</a>
+</div>
+<!-- PAGE_PAGER_END -->
+
+  </main>
+
+  <button id="backTop" class="back-top" title="回到頂部" aria-label="回到頂部">↑</button>
+  <footer class="site-footer">
+    CHLL 2212A 古文獻學概論（梁德華博士）｜2026 期終 Open Book 考試專屬溫習網站
+  </footer>
+  <script>
+(function() {
+  const savedTheme = localStorage.getItem('chll2212_theme') || 'starry';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+
+  function updateThemeBtn() {
+    const btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    const cur = document.documentElement.getAttribute('data-theme');
+    btn.textContent = cur === 'starry' ? '📜 切換米白書卷' : '🌌 切換深藍星空';
+  }
+
+  function initStarfield() {
+    if (!document.getElementById('skyBackdrop')) {
+      const bg = document.createElement('div');
+      bg.id = 'skyBackdrop';
+      document.body.prepend(bg);
+    }
+    let canvas = document.getElementById('starCanvas');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.id = 'starCanvas';
+      document.body.prepend(canvas);
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let stars = [];
+    let meteors = [];
+
+    function resize() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = Math.max(140, Math.min(240, Math.floor((w * h) / 6500)));
+      const palette = ['#ffffff', '#ffffff', '#e0f2fe', '#dbeafe', '#fef3c7'];
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.55,
+        baseAlpha: Math.random() * 0.55 + 0.4,
+        speed: Math.random() * 0.022 + 0.008,
+        phase: Math.random() * Math.PI * 2,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        bright: Math.random() > 0.84
+      }));
+    }
+
+    function spawnMeteor() {
+      if (meteors.length >= 2) return;
+      meteors.push({
+        x: Math.random() * w * 0.8 + w * 0.1,
+        y: Math.random() * h * 0.35,
+        len: Math.random() * 90 + 60,
+        vx: -(Math.random() * 6 + 6),
+        vy: Math.random() * 3.5 + 2.5,
+        alpha: 1
+      });
+    }
+
+    let frame = 0;
+    function draw() {
+      frame++;
+      const isStarry = document.documentElement.getAttribute('data-theme') !== 'paper';
+      if (isStarry) {
+        ctx.clearRect(0, 0, w, h);
+
+        // Soft glowing stars
+        for (const s of stars) {
+          const twinkle = 0.5 + 0.5 * Math.sin(frame * s.speed + s.phase);
+          const alpha = Math.min(1, s.baseAlpha * (0.55 + 0.55 * twinkle));
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (s.bright) {
+            ctx.globalAlpha = alpha * 0.32;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r * 3.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Occasional gentle shooting star
+        if (Math.random() < 0.0045) spawnMeteor();
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 8, m.y - m.vy * 8);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${m.alpha})`);
+          grad.addColorStop(1, 'rgba(124, 196, 255, 0)');
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m.x - m.vx * 8, m.y - m.vy * 8);
+          ctx.stroke();
+          m.x += m.vx;
+          m.y += m.vy;
+          m.alpha -= 0.018;
+          if (m.alpha <= 0 || m.x < -100 || m.y > h + 100) meteors.splice(i, 1);
+        }
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    draw();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initStarfield();
+    updateThemeBtn();
+
+    const btn = document.getElementById('themeToggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const next = cur === 'starry' ? 'paper' : 'starry';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('chll2212_theme', next);
+        updateThemeBtn();
+      });
+    }
+
+    const topBtn = document.getElementById('backTop');
+    if (topBtn) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 320) topBtn.classList.add('show');
+        else topBtn.classList.remove('show');
+      });
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    document.querySelectorAll('[data-toggle-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-toggle-target'));
+        if (!target) return;
+        const isOpen = target.classList.toggle('open');
+        const openTxt = btn.getAttribute('data-open-text') || '🔼 收起內容';
+        const closeTxt = btn.getAttribute('data-close-text') || '🔽 展開內容';
+        btn.textContent = isOpen ? openTxt : closeTxt;
+      });
+    });
+  });
+})();
+
+</script>
+  
+</body>
+</html>

@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="starry">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首頁總覽｜CHLL 2212 古文獻學概論</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+:root, [data-theme="starry"] {
+  --bg-page: linear-gradient(180deg, #000000 0%, #050d22 35%, #0c214a 72%, #163d7d 100%);
+  --bg-card: rgba(10, 22, 48, 0.80);
+  --bg-card-solid: #0c1b3a;
+  --bg-elevated: rgba(20, 39, 78, 0.86);
+  --bg-nav: rgba(3, 7, 18, 0.88);
+  --bg-quote: rgba(18, 54, 78, 0.48);
+  --bg-tip: rgba(66, 48, 18, 0.48);
+  --bg-prompt: rgba(24, 48, 92, 0.62);
+  --text-main: #eef3fb;
+  --text-muted: #a6bbd8;
+  --text-heading: #f8e4a8;
+  --accent: #7cc4ff;
+  --accent-strong: #f2c96b;
+  --border: rgba(135, 178, 240, 0.26);
+  --border-strong: rgba(242, 201, 107, 0.52);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+  --table-head-bg: #183668;
+  --table-head-text: #ffffff;
+  --table-zebra: rgba(255, 255, 255, 0.04);
+  --pill-bg: rgba(124, 196, 255, 0.15);
+  --pill-active-bg: #f2c96b;
+  --pill-active-text: #071024;
+  --success: #4ade80;
+  --danger: #f87171;
+  --star-opacity: 1;
+}
+
+[data-theme="paper"] {
+  --bg-page: linear-gradient(180deg, #f8f4ea 0%, #f1eadc 100%);
+  --bg-card: #fffdf8;
+  --bg-card-solid: #fffdf8;
+  --bg-elevated: #f5efe2;
+  --bg-nav: rgba(255, 252, 245, 0.95);
+  --bg-quote: #eef6f8;
+  --bg-tip: #fdf6e3;
+  --bg-prompt: #edf2f7;
+  --text-main: #1f2937;
+  --text-muted: #556275;
+  --text-heading: #1b365d;
+  --accent: #245c8f;
+  --accent-strong: #9c3d28;
+  --border: #d7cfc0;
+  --border-strong: #245c8f;
+  --shadow: 0 6px 20px rgba(30, 41, 59, 0.08);
+  --table-head-bg: #1b365d;
+  --table-head-text: #ffffff;
+  --table-zebra: #f8f5ee;
+  --pill-bg: #ebe4d5;
+  --pill-active-bg: #1b365d;
+  --pill-active-text: #ffffff;
+  --success: #15803d;
+  --danger: #b91c1c;
+  --star-opacity: 0;
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+  background: #000000;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Noto Serif TC', 'Source Han Serif TC', 'PMingLiU', serif;
+  background: transparent;
+  color: var(--text-main);
+  line-height: 1.8;
+  position: relative;
+  overflow-x: clip;
+  transition: color 0.35s ease;
+}
+
+/* Fixed full-viewport sky backdrop (works reliably on all desktop & mobile browsers) */
+#skyBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--bg-page);
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+
+/* Crisp HTML5 Canvas Starfield */
+#starCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--star-opacity);
+  transition: opacity 0.45s ease;
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.65rem 1.25rem;
+}
+.nav-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--text-heading);
+  font-weight: 900;
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+}
+.brand-badge {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 0.93rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+.nav-links a:hover {
+  background: var(--pill-bg);
+  color: var(--accent);
+}
+.nav-links a.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+}
+.theme-btn {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--pill-bg);
+  color: var(--text-heading);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.theme-btn:hover { transform: translateY(-1px); }
+
+/* Container */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.8rem 1.25rem 4rem;
+}
+
+/* Hero */
+.hero {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 2rem 2rem 1.7rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.8rem;
+  backdrop-filter: blur(8px);
+}
+.hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.95rem;
+  color: var(--text-heading);
+  letter-spacing: 0.04em;
+}
+.hero p.subtitle {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.meta-chip {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.84rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+
+/* Cards & Grid */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.8rem;
+}
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+  color: var(--text-main);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.nav-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+}
+.nav-card .card-icon { font-size: 1.65rem; margin-bottom: 0.4rem; }
+.nav-card h3 { margin: 0 0 0.35rem; color: var(--text-heading); font-size: 1.15rem; }
+.nav-card p { margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; }
+
+.section-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.6rem 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+.section-banner {
+  background: linear-gradient(90deg, #16315e 0%, #244e85 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 1rem 1.3rem;
+  margin-bottom: 1.1rem;
+}
+.section-banner h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+  color: #f8e4a8;
+}
+.section-banner p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #dbeafe;
+}
+
+h2.sec-title {
+  color: var(--text-heading);
+  border-bottom: 2px solid var(--border-strong);
+  padding-bottom: 0.35rem;
+  margin: 1.3rem 0 0.85rem;
+  font-size: 1.25rem;
+}
+h3.sub-title {
+  color: var(--accent);
+  margin: 1rem 0 0.45rem;
+  font-size: 1.08rem;
+}
+
+/* Callouts & Quote Boxes */
+.quote-box {
+  background: var(--bg-quote);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 0.9rem 0;
+}
+.tip-box {
+  background: var(--bg-tip);
+  border-left: 4px solid var(--accent-strong);
+  border-radius: 0 10px 10px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 0.9rem 0;
+}
+.prompt-box {
+  background: var(--bg-prompt);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin: 0.8rem 0 1rem;
+  font-weight: 600;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 0.9rem 0 1.2rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--table-head-bg);
+  color: var(--table-head-text);
+  font-weight: 700;
+}
+tbody tr:nth-child(even) { background: var(--table-zebra); }
+
+/* Pills / Filters / Search */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+.search-input {
+  flex: 1 1 260px;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.2rem;
+}
+.pill {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--pill-bg);
+  color: var(--text-main);
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: transparent;
+}
+
+/* Collapsible Toggle Button */
+.toggle-btn {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border: none;
+  padding: 0.55rem 1.15rem;
+  border-radius: 10px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+.toggle-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.collapsible-panel {
+  display: none;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border-strong);
+}
+.collapsible-panel.open { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Progress Tracker */
+.progress-bar-bg {
+  height: 12px;
+  background: var(--pill-bg);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 0.5rem 0 1rem;
+}
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  transition: width 0.35s ease;
+}
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.55rem;
+}
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.check-item input { width: 17px; height: 17px; accent-color: var(--accent-strong); cursor: pointer; }
+
+/* Essay paragraphs */
+.essay-p {
+  text-indent: 2em;
+  margin: 0.55rem 0;
+  text-align: justify;
+}
+.fable-text p {
+  text-indent: 2em;
+  margin: 0.75rem 0;
+  font-size: 1.03rem;
+  line-height: 1.95;
+}
+
+/* Back to top */
+.back-top {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 90;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--text-heading);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  box-shadow: var(--shadow);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.back-top.show { display: flex; }
+
+/* Games UI */
+.game-panel { display: none; }
+.game-panel.active { display: block; animation: fadeIn 0.25s ease; }
+.opt-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.97rem;
+  padding: 0.75rem 1rem;
+  margin: 0.45rem 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateX(3px); }
+.opt-btn.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--success); color: var(--text-main); font-weight: 700; }
+.opt-btn.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--danger); }
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+@media (max-width: 640px) { .match-grid { grid-template-columns: 1fr; } }
+.match-card {
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  margin-bottom: 0.55rem;
+  transition: all 0.18s ease;
+  font-size: 0.93rem;
+}
+.match-card.selected { border: 2px solid var(--accent-strong); background: var(--pill-bg); }
+.match-card.matched { opacity: 0.55; border-color: var(--success); background: rgba(34, 197, 94, 0.18); pointer-events: none; }
+.match-card.shake { border-color: var(--danger); background: rgba(239, 68, 68, 0.2); }
+
+/* Flashcard 3D */
+.flashcard-wrap { perspective: 1000px; max-width: 720px; margin: 1rem auto; }
+.flashcard {
+  min-height: 250px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s ease;
+  cursor: pointer;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 1.6rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: var(--shadow);
+}
+.fc-back { transform: rotateY(180deg); background: var(--bg-quote); }
+
+footer.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem 2.5rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  position: relative;
+  z-index: 1;
+}
+
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">CHLL 2212 古文獻學概論 <span class="brand-badge">Open Book</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">🏠 首頁總覽</a>
+<a href="notes.html" class="">📖 溫習筆記</a>
+<a href="pastpaper.html" class="">📝 歷屆真題＆範文</a>
+<a href="predict.html" class="">🎯 預測十題</a>
+<a href="fables.html" class="">🏮 概念寓言館</a>
+<a href="games.html" class="">🎮 互動小遊戲</a>
+<a href="podcast.html" class="">🎧 溫習 Podcast</a>
+      </nav>
+      <button id="themeToggle" class="theme-btn" type="button">📜 切換米白書卷</button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<section class="hero">
+  <h1>CHLL 2212 古文獻學概論｜全能溫習網站</h1>
+  <p class="subtitle">專為 Open Book 期終考試打造：涵蓋第 1–9 講終極詳細筆記、歷屆真題與 A 級範文、2026 預測十題、9 則研究所級寓言故事與 5 款互動溫習小遊戲。</p>
+  <div class="meta-row">
+    <span class="meta-chip">👨‍🏫 任課老師：梁德華博士</span>
+    <span class="meta-chip">📅 考試日期：2026 年 12 月 16 日</span>
+    <span class="meta-chip">📖 考試形式：Open Book（佔 50%）</span>
+    <span class="meta-chip">✨ 雙主題自由切換（右上角）</span>
+  </div>
+</section>
+
+<section class="grid-3">
+  <a class="nav-card" href="notes.html">
+    <div class="card-icon">📖</div>
+    <h3>溫習筆記館（第 1–9 講）</h3>
+    <p>完整收錄所有學者觀點、必引原文與古籍實例，支援即時關鍵字搜尋與講次一鍵跳轉。</p>
+  </a>
+  <a class="nav-card" href="pastpaper.html">
+    <div class="card-icon">📝</div>
+    <h3>歷屆真題＆ A 級範文</h3>
+    <p>收錄 2025/26 最新全卷完整作答＋5 大高頻必考真題示範答卷，直接掌握梁老師出題套路。</p>
+  </a>
+  <a class="nav-card" href="predict.html">
+    <div class="card-icon">🎯</div>
+    <h3>2026 預測十題（滿分範文）</h3>
+    <p>鎖定去年輪空章節（叢書、輯佚、版本）與最新實戰校勘題型，附拿 A 關鍵得分點。</p>
+  </a>
+  <a class="nav-card" href="fables.html">
+    <div class="card-icon">🏮</div>
+    <h3>研究所概念寓言館（9 則）</h3>
+    <p>每一講挑出核心專業概念寫成引人入勝的寓言故事，預設隱藏解析，讀完再點按鈕揭曉！</p>
+  </a>
+  <a class="nav-card" href="games.html">
+    <div class="card-icon">🎮</div>
+    <h3>互動溫習小遊戲（5 款）</h3>
+    <p>古籍急診室、名家配對王、善本鑑定師、古代圖書分類員、必引原文翻翻卡，邊玩邊記！</p>
+  </a>
+  <a class="nav-card" href="podcast.html">
+    <div class="card-icon">🎧</div>
+    <h3>深夜溫習 Podcast 電台（10 集）</h3>
+    <p>雙主持輕鬆對談第 1–9 講＋考前衝刺，支援廣東話／普通話語音、同步高亮逐字稿與睡眠定時器！</p>
+  </a>
+</section>
+
+<section class="section-card">
+  <h2 class="sec-title">📊 我的省電模式溫習進度追蹤</h2>
+  <p style="margin:0 0 0.4rem;color:var(--text-muted);font-size:0.93rem;">每次看完一講（或玩完對應小遊戲）就打個勾，進度會自動儲存在瀏覽器裡！目前進度：<strong id="progText" style="color:var(--accent-strong)">0 / 9（0%）</strong></p>
+  <div class="progress-bar-bg"><div id="progFill" class="progress-bar-fill"></div></div>
+  <div class="check-grid">
+    <label class="check-item"><input type="checkbox" data-lec="lec1"><span>第一講：導論</span></label><label class="check-item"><input type="checkbox" data-lec="lec2"><span>第二講：目錄學</span></label><label class="check-item"><input type="checkbox" data-lec="lec3"><span>第三講：雜家釋論</span></label><label class="check-item"><input type="checkbox" data-lec="lec4"><span>第四講：版本學</span></label><label class="check-item"><input type="checkbox" data-lec="lec5"><span>第五講：校勘學</span></label><label class="check-item"><input type="checkbox" data-lec="lec6"><span>第六講：古類書</span></label><label class="check-item"><input type="checkbox" data-lec="lec7"><span>第七講：出土文獻</span></label><label class="check-item"><input type="checkbox" data-lec="lec8"><span>第八講：叢書</span></label><label class="check-item"><input type="checkbox" data-lec="lec9"><span>第九講：輯佚學</span></label>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2 class="sec-title">⚡ 考場 5 秒速查索引表（點擊直達對應講義）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:185px">講次（點擊跳轉）</th><th>涵蓋核心考點與關鍵詞</th></tr></thead>
+      <tbody><tr><td><a class="pill" href="notes.html#lec1">第一講：導論</a></td><td>文獻定義演變（論語→文獻通考→永樂大典）、文獻學（梁啟超、杜澤遜）、7種載體、著述編譯、流布5法</td></tr><tr><td><a class="pill" href="notes.html#lec2">第二講：目錄學</a></td><td>目錄釋名（劉向《別錄》《晏子書錄》、劉歆《七略》）、辨章學術考鏡源流、3大類別、3種體制、六分法→四分法→五分法、7大作用</td></tr><tr><td><a class="pill" href="notes.html#lec3">第三講：雜家釋論</a></td><td>前人三派爭議（蔣/傅/馮 vs 胡/熊 vs 江/張）、《漢志》四定義、《隋志》《四庫》變質、梁老師「治國之術」結論（李零半學半術）</td></tr><tr><td><a class="pill" href="notes.html#lec4">第四講：版本學</a></td><td>版/本/版本釋名、寫本4類與刻本、單頁版式8項與外形7項、域外漢籍、善本三義與「三性九條」、張愛玲〈第一爐香〉、李恕《五經旁訓》</td></tr><tr><td><a class="pill" href="notes.html#lec5">第五講：校勘學</a></td><td>校/勘/校讎釋名、四大訛誤（訛、脫、衍、倒＋兩重誤）、陳垣「校法四例」（對校、本校、他校、理校）全部實例、漢達文庫他校</td></tr><tr><td><a class="pill" href="notes.html#lec6">第六講：古類書</a></td><td>類書與百科/辭書之別（《佩文韻府》）、起源《皇覽》、三分類、唐宋四部名著、四大利用、引用四大陷阱、漢達與《古今圖書集成》</td></tr><tr><td><a class="pill" href="notes.html#lec7">第七講：出土文獻</a></td><td>陳寅恪「預流」、王國維「二重證據法」、太田辰夫「同時/後時資料」、古今出土發現、三大利用＋六大實例（郭店老子/利簋/雲謠集/安大簡/家語/六韜）</td></tr><tr><td><a class="pill" href="notes.html#lec8">第八講：叢書</a></td><td>叢書廣狹義、起源之爭（《百川學海》vs《儒學警悟》）、《四庫全書》（岳飛滿江紅三改、魯迅批評）vs《四部叢刊》（張元濟七善）、《中國叢書綜錄》</td></tr><tr><td><a class="pill" href="notes.html#lec9">第九講：輯佚學</a></td><td>牛弘五厄、胡應麟十厄、散佚四大原因（含集大成書籍出現）、輯佚三類、四大意義、七大資料來源、輯佚三大陷阱、清代三大巨著</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+  <!-- PAGE_PAGER_START -->
+<div class="section-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;padding:1.1rem 1.4rem;">
+  <span></span>
+  <a class="toggle-btn" style="text-decoration:none;" href="notes.html">下一頁：📖 溫習筆記館 →</a>
+</div>
+<!-- PAGE_PAGER_END -->
+
+  </main>
+
+  <button id="backTop" class="back-top" title="回到頂部" aria-label="回到頂部">↑</button>
+  <footer class="site-footer">
+    CHLL 2212A 古文獻學概論（梁德華博士）｜2026 期終 Open Book 考試專屬溫習網站
+  </footer>
+  <script>
+(function() {
+  const savedTheme = localStorage.getItem('chll2212_theme') || 'starry';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+
+  function updateThemeBtn() {
+    const btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    const cur = document.documentElement.getAttribute('data-theme');
+    btn.textContent = cur === 'starry' ? '📜 切換米白書卷' : '🌌 切換深藍星空';
+  }
+
+  function initStarfield() {
+    if (!document.getElementById('skyBackdrop')) {
+      const bg = document.createElement('div');
+      bg.id = 'skyBackdrop';
+      document.body.prepend(bg);
+    }
+    let canvas = document.getElementById('starCanvas');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.id = 'starCanvas';
+      document.body.prepend(canvas);
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let stars = [];
+    let meteors = [];
+
+    function resize() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = Math.max(140, Math.min(240, Math.floor((w * h) / 6500)));
+      const palette = ['#ffffff', '#ffffff', '#e0f2fe', '#dbeafe', '#fef3c7'];
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.55,
+        baseAlpha: Math.random() * 0.55 + 0.4,
+        speed: Math.random() * 0.022 + 0.008,
+        phase: Math.random() * Math.PI * 2,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        bright: Math.random() > 0.84
+      }));
+    }
+
+    function spawnMeteor() {
+      if (meteors.length >= 2) return;
+      meteors.push({
+        x: Math.random() * w * 0.8 + w * 0.1,
+        y: Math.random() * h * 0.35,
+        len: Math.random() * 90 + 60,
+        vx: -(Math.random() * 6 + 6),
+        vy: Math.random() * 3.5 + 2.5,
+        alpha: 1
+      });
+    }
+
+    let frame = 0;
+    function draw() {
+      frame++;
+      const isStarry = document.documentElement.getAttribute('data-theme') !== 'paper';
+      if (isStarry) {
+        ctx.clearRect(0, 0, w, h);
+
+        // Soft glowing stars
+        for (const s of stars) {
+          const twinkle = 0.5 + 0.5 * Math.sin(frame * s.speed + s.phase);
+          const alpha = Math.min(1, s.baseAlpha * (0.55 + 0.55 * twinkle));
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (s.bright) {
+            ctx.globalAlpha = alpha * 0.32;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r * 3.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Occasional gentle shooting star
+        if (Math.random() < 0.0045) spawnMeteor();
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 8, m.y - m.vy * 8);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${m.alpha})`);
+          grad.addColorStop(1, 'rgba(124, 196, 255, 0)');
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m.x - m.vx * 8, m.y - m.vy * 8);
+          ctx.stroke();
+          m.x += m.vx;
+          m.y += m.vy;
+          m.alpha -= 0.018;
+          if (m.alpha <= 0 || m.x < -100 || m.y > h + 100) meteors.splice(i, 1);
+        }
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    draw();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initStarfield();
+    updateThemeBtn();
+
+    const btn = document.getElementById('themeToggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const next = cur === 'starry' ? 'paper' : 'starry';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('chll2212_theme', next);
+        updateThemeBtn();
+      });
+    }
+
+    const topBtn = document.getElementById('backTop');
+    if (topBtn) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 320) topBtn.classList.add('show');
+        else topBtn.classList.remove('show');
+      });
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    document.querySelectorAll('[data-toggle-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-toggle-target'));
+        if (!target) return;
+        const isOpen = target.classList.toggle('open');
+        const openTxt = btn.getAttribute('data-open-text') || '🔼 收起內容';
+        const closeTxt = btn.getAttribute('data-close-text') || '🔽 展開內容';
+        btn.textContent = isOpen ? openTxt : closeTxt;
+      });
+    });
+  });
+})();
+
+</script>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const KEY = 'chll2212_progress_v1';
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const boxes = document.querySelectorAll('input[data-lec]');
+  function updateProg() {
+    let done = 0;
+    boxes.forEach(b => { if (b.checked) done++; });
+    const pct = Math.round((done / boxes.length) * 100);
+    document.getElementById('progText').textContent = `${done} / ${boxes.length}（${pct}%）`;
+    document.getElementById('progFill').style.width = pct + '%';
+  }
+  boxes.forEach(b => {
+    const id = b.getAttribute('data-lec');
+    if (saved[id]) b.checked = true;
+    b.addEventListener('change', () => {
+      saved[id] = b.checked;
+      localStorage.setItem(KEY, JSON.stringify(saved));
+      updateProg();
+    });
+  });
+  updateProg();
+});
+</script>
+</body>
+</html>

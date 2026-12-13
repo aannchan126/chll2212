@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="starry">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>互動溫習小遊戲｜CHLL 2212 古文獻學概論</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+:root, [data-theme="starry"] {
+  --bg-page: linear-gradient(180deg, #000000 0%, #050d22 35%, #0c214a 72%, #163d7d 100%);
+  --bg-card: rgba(10, 22, 48, 0.80);
+  --bg-card-solid: #0c1b3a;
+  --bg-elevated: rgba(20, 39, 78, 0.86);
+  --bg-nav: rgba(3, 7, 18, 0.88);
+  --bg-quote: rgba(18, 54, 78, 0.48);
+  --bg-tip: rgba(66, 48, 18, 0.48);
+  --bg-prompt: rgba(24, 48, 92, 0.62);
+  --text-main: #eef3fb;
+  --text-muted: #a6bbd8;
+  --text-heading: #f8e4a8;
+  --accent: #7cc4ff;
+  --accent-strong: #f2c96b;
+  --border: rgba(135, 178, 240, 0.26);
+  --border-strong: rgba(242, 201, 107, 0.52);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+  --table-head-bg: #183668;
+  --table-head-text: #ffffff;
+  --table-zebra: rgba(255, 255, 255, 0.04);
+  --pill-bg: rgba(124, 196, 255, 0.15);
+  --pill-active-bg: #f2c96b;
+  --pill-active-text: #071024;
+  --success: #4ade80;
+  --danger: #f87171;
+  --star-opacity: 1;
+}
+
+[data-theme="paper"] {
+  --bg-page: linear-gradient(180deg, #f8f4ea 0%, #f1eadc 100%);
+  --bg-card: #fffdf8;
+  --bg-card-solid: #fffdf8;
+  --bg-elevated: #f5efe2;
+  --bg-nav: rgba(255, 252, 245, 0.95);
+  --bg-quote: #eef6f8;
+  --bg-tip: #fdf6e3;
+  --bg-prompt: #edf2f7;
+  --text-main: #1f2937;
+  --text-muted: #556275;
+  --text-heading: #1b365d;
+  --accent: #245c8f;
+  --accent-strong: #9c3d28;
+  --border: #d7cfc0;
+  --border-strong: #245c8f;
+  --shadow: 0 6px 20px rgba(30, 41, 59, 0.08);
+  --table-head-bg: #1b365d;
+  --table-head-text: #ffffff;
+  --table-zebra: #f8f5ee;
+  --pill-bg: #ebe4d5;
+  --pill-active-bg: #1b365d;
+  --pill-active-text: #ffffff;
+  --success: #15803d;
+  --danger: #b91c1c;
+  --star-opacity: 0;
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+  background: #000000;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Noto Serif TC', 'Source Han Serif TC', 'PMingLiU', serif;
+  background: transparent;
+  color: var(--text-main);
+  line-height: 1.8;
+  position: relative;
+  overflow-x: clip;
+  transition: color 0.35s ease;
+}
+
+/* Fixed full-viewport sky backdrop (works reliably on all desktop & mobile browsers) */
+#skyBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--bg-page);
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+
+/* Crisp HTML5 Canvas Starfield */
+#starCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--star-opacity);
+  transition: opacity 0.45s ease;
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.65rem 1.25rem;
+}
+.nav-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--text-heading);
+  font-weight: 900;
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+}
+.brand-badge {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 0.93rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+.nav-links a:hover {
+  background: var(--pill-bg);
+  color: var(--accent);
+}
+.nav-links a.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+}
+.theme-btn {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--pill-bg);
+  color: var(--text-heading);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.theme-btn:hover { transform: translateY(-1px); }
+
+/* Container */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.8rem 1.25rem 4rem;
+}
+
+/* Hero */
+.hero {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 2rem 2rem 1.7rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.8rem;
+  backdrop-filter: blur(8px);
+}
+.hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.95rem;
+  color: var(--text-heading);
+  letter-spacing: 0.04em;
+}
+.hero p.subtitle {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.meta-chip {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 0.84rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+
+/* Cards & Grid */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.8rem;
+}
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+  color: var(--text-main);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.nav-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+}
+.nav-card .card-icon { font-size: 1.65rem; margin-bottom: 0.4rem; }
+.nav-card h3 { margin: 0 0 0.35rem; color: var(--text-heading); font-size: 1.15rem; }
+.nav-card p { margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; }
+
+.section-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.6rem 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+.section-banner {
+  background: linear-gradient(90deg, #16315e 0%, #244e85 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 1rem 1.3rem;
+  margin-bottom: 1.1rem;
+}
+.section-banner h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+  color: #f8e4a8;
+}
+.section-banner p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #dbeafe;
+}
+
+h2.sec-title {
+  color: var(--text-heading);
+  border-bottom: 2px solid var(--border-strong);
+  padding-bottom: 0.35rem;
+  margin: 1.3rem 0 0.85rem;
+  font-size: 1.25rem;
+}
+h3.sub-title {
+  color: var(--accent);
+  margin: 1rem 0 0.45rem;
+  font-size: 1.08rem;
+}
+
+/* Callouts & Quote Boxes */
+.quote-box {
+  background: var(--bg-quote);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 0.9rem 0;
+}
+.tip-box {
+  background: var(--bg-tip);
+  border-left: 4px solid var(--accent-strong);
+  border-radius: 0 10px 10px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 0.9rem 0;
+}
+.prompt-box {
+  background: var(--bg-prompt);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin: 0.8rem 0 1rem;
+  font-weight: 600;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 0.9rem 0 1.2rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--table-head-bg);
+  color: var(--table-head-text);
+  font-weight: 700;
+}
+tbody tr:nth-child(even) { background: var(--table-zebra); }
+
+/* Pills / Filters / Search */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+.search-input {
+  flex: 1 1 260px;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.2rem;
+}
+.pill {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--pill-bg);
+  color: var(--text-main);
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: transparent;
+}
+
+/* Collapsible Toggle Button */
+.toggle-btn {
+  font-family: 'Noto Sans TC', sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border: none;
+  padding: 0.55rem 1.15rem;
+  border-radius: 10px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+.toggle-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.collapsible-panel {
+  display: none;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border-strong);
+}
+.collapsible-panel.open { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Progress Tracker */
+.progress-bar-bg {
+  height: 12px;
+  background: var(--pill-bg);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 0.5rem 0 1rem;
+}
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  transition: width 0.35s ease;
+}
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.55rem;
+}
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.check-item input { width: 17px; height: 17px; accent-color: var(--accent-strong); cursor: pointer; }
+
+/* Essay paragraphs */
+.essay-p {
+  text-indent: 2em;
+  margin: 0.55rem 0;
+  text-align: justify;
+}
+.fable-text p {
+  text-indent: 2em;
+  margin: 0.75rem 0;
+  font-size: 1.03rem;
+  line-height: 1.95;
+}
+
+/* Back to top */
+.back-top {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 90;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  color: var(--text-heading);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  box-shadow: var(--shadow);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.back-top.show { display: flex; }
+
+/* Games UI */
+.game-panel { display: none; }
+.game-panel.active { display: block; animation: fadeIn 0.25s ease; }
+.opt-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.97rem;
+  padding: 0.75rem 1rem;
+  margin: 0.45rem 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateX(3px); }
+.opt-btn.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--success); color: var(--text-main); font-weight: 700; }
+.opt-btn.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--danger); }
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+@media (max-width: 640px) { .match-grid { grid-template-columns: 1fr; } }
+.match-card {
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  margin-bottom: 0.55rem;
+  transition: all 0.18s ease;
+  font-size: 0.93rem;
+}
+.match-card.selected { border: 2px solid var(--accent-strong); background: var(--pill-bg); }
+.match-card.matched { opacity: 0.55; border-color: var(--success); background: rgba(34, 197, 94, 0.18); pointer-events: none; }
+.match-card.shake { border-color: var(--danger); background: rgba(239, 68, 68, 0.2); }
+
+/* Flashcard 3D */
+.flashcard-wrap { perspective: 1000px; max-width: 720px; margin: 1rem auto; }
+.flashcard {
+  min-height: 250px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s ease;
+  cursor: pointer;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 1.6rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: var(--shadow);
+}
+.fc-back { transform: rotateY(180deg); background: var(--bg-quote); }
+
+footer.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem 2.5rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  position: relative;
+  z-index: 1;
+}
+
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">CHLL 2212 古文獻學概論 <span class="brand-badge">Open Book</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="">🏠 首頁總覽</a>
+<a href="notes.html" class="">📖 溫習筆記</a>
+<a href="pastpaper.html" class="">📝 歷屆真題＆範文</a>
+<a href="predict.html" class="">🎯 預測十題</a>
+<a href="fables.html" class="">🏮 概念寓言館</a>
+<a href="games.html" class="active">🎮 互動小遊戲</a>
+<a href="podcast.html" class="">🎧 溫習 Podcast</a>
+      </nav>
+      <button id="themeToggle" class="theme-btn" type="button">📜 切換米白書卷</button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<section class="hero">
+  <h1>🎮 互動溫習小遊戲（全部 5 款）</h1>
+  <p class="subtitle">不用死背！透過 5 款專為 CHLL 2212 設計的互動小遊戲（選項全部隨機洗牌），邊玩邊把所有高頻考點、學者名著與校勘陷阱記牢！</p>
+</section>
+
+<div class="pill-bar" id="gameTabs">
+  <button class="pill active" data-game="g1">🏥 1. 古籍急診室</button>
+  <button class="pill" data-game="g2">🔗 2. 文獻名家配對王</button>
+  <button class="pill" data-game="g3">🔍 3. 善本鑑定師</button>
+  <button class="pill" data-game="g4">📚 4. 古代圖書分類員</button>
+  <button class="pill" data-game="g5">🃏 5. 必引原文翻翻卡</button>
+</div>
+
+<!-- GAME 1: 古籍急診室 -->
+<section class="section-card game-panel active" id="g1">
+  <div class="section-banner">
+    <h2>🏥 遊戲 1：古籍急診室（訛脫衍倒 ＋ 校法四例）</h2>
+    <p>你是古籍主治醫師！請根據病歷（講義真實案例），診斷出最精準的錯訛類型或陳垣校勘方法。</p>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;flex-wrap:wrap;gap:0.5rem;">
+    <span class="meta-chip" id="g1Prog">第 1 / 10 題</span>
+    <span class="meta-chip" id="g1Score">得分：0</span>
+    <button class="pill" onclick="initG1()">🔄 重新開始</button>
+  </div>
+  <div class="prompt-box" id="g1Prompt"></div>
+  <div id="g1Opts"></div>
+  <div id="g1Feedback" class="tip-box" style="display:none;"></div>
+  <button id="g1Next" class="toggle-btn" style="display:none;" onclick="nextG1()">下一位病人 →</button>
+</section>
+
+<!-- GAME 2: 文獻名家配對王 -->
+<section class="section-card game-panel" id="g2">
+  <div class="section-banner">
+    <h2>🔗 遊戲 2：文獻名家配對王（4 關共 20 組高頻配對）</h2>
+    <p>先點選左欄「學者／典籍」，再點選右欄對應的「核心理論／貢獻」，全部配對成功即過關！</p>
+  </div>
+  <div class="pill-bar" id="g2Levels">
+    <button class="pill active" onclick="loadG2(0, this)">第 1 關：導論＆目錄學</button>
+    <button class="pill" onclick="loadG2(1, this)">第 2 關：版本＆校勘學</button>
+    <button class="pill" onclick="loadG2(2, this)">第 3 關：類書＆出土文獻</button>
+    <button class="pill" onclick="loadG2(3, this)">第 4 關：叢書＆輯佚學</button>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
+    <span class="meta-chip" id="g2Status">已配對：0 / 5</span>
+    <button class="pill" onclick="loadG2(curG2Lvl)">🔀 洗牌重玩本關</button>
+  </div>
+  <div class="match-grid">
+    <div id="g2Left"></div>
+    <div id="g2Right"></div>
+  </div>
+  <div id="g2Msg" class="tip-box" style="display:none;"></div>
+</section>
+
+<!-- GAME 3: 善本鑑定師 -->
+<section class="section-card game-panel" id="g3">
+  <div class="section-banner">
+    <h2>🔍 遊戲 3：善本鑑定師（考場陷阱快篩・12 題）</h2>
+    <p>古文獻學考場暗藏無數陷阱！請快速鑑定以下說法是「✅ 正確／可信」還是「⚠️ 有陷阱／錯誤」。</p>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;flex-wrap:wrap;gap:0.5rem;">
+    <span class="meta-chip" id="g3Prog">第 1 / 12 題</span>
+    <span class="meta-chip" id="g3Score">鑑定準確率：0 / 0</span>
+    <button class="pill" onclick="initG3()">🔄 重新鑑定</button>
+  </div>
+  <div class="prompt-box" id="g3Prompt" style="font-size:1.05rem;"></div>
+  <div style="display:flex;gap:0.8rem;flex-wrap:wrap;margin:0.8rem 0;">
+    <button class="toggle-btn" id="g3TrueBtn" style="flex:1;justify-content:center;background:#166534;color:#fff;" onclick="answerG3(true)">✅ 正確／可信</button>
+    <button class="toggle-btn" id="g3FalseBtn" style="flex:1;justify-content:center;background:#991b1b;color:#fff;" onclick="answerG3(false)">⚠️ 有陷阱／錯誤</button>
+  </div>
+  <div id="g3Feedback" class="tip-box" style="display:none;"></div>
+  <button id="g3Next" class="toggle-btn" style="display:none;" onclick="nextG3()">下一件藏品 →</button>
+</section>
+
+<!-- GAME 4: 古代圖書分類員 -->
+<section class="section-card game-panel" id="g4">
+  <div class="section-banner">
+    <h2>📚 遊戲 4：古代圖書分類員（六分法→四分法→五分法）</h2>
+    <p>化身歷代皇家圖書館員！請根據指定朝代書目的體例，把以下 10 部古籍放進正確的分類書架。</p>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;flex-wrap:wrap;gap:0.5rem;">
+    <span class="meta-chip" id="g4Prog">第 1 / 10 本</span>
+    <span class="meta-chip" id="g4Score">得分：0</span>
+    <button class="pill" onclick="initG4()">🔄 重新整理書庫</button>
+  </div>
+  <div class="prompt-box" id="g4Prompt"></div>
+  <div id="g4Opts"></div>
+  <div id="g4Feedback" class="tip-box" style="display:none;"></div>
+  <button id="g4Next" class="toggle-btn" style="display:none;" onclick="nextG4()">下一本書 →</button>
+</section>
+
+<!-- GAME 5: 必引原文翻翻卡 -->
+<section class="section-card game-panel" id="g5">
+  <div class="section-banner">
+    <h2>🃏 遊戲 5：必引原文翻翻卡（考場 15 句最高分金句）</h2>
+    <p>點擊卡片翻面！正面看考點提示，背面看【必引原文】與白話用法，考前 5 分鐘快速掃瞄最強神器。</p>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;flex-wrap:wrap;gap:0.5rem;">
+    <span class="meta-chip" id="g5Prog">第 1 / 15 張</span>
+    <span class="meta-chip" id="g5Known">已熟記：0 / 15</span>
+    <div style="display:flex;gap:0.4rem;">
+      <button class="pill" onclick="shuffleG5()">🔀 隨機洗牌</button>
+      <button class="pill" onclick="markKnownG5()">⭐ 標記已熟記</button>
+    </div>
+  </div>
+  <div class="flashcard-wrap">
+    <div class="flashcard" id="flashcard" onclick="this.classList.toggle('flipped')">
+      <div class="fc-face fc-front">
+        <span class="meta-chip" id="fcTag" style="align-self:flex-start;margin-bottom:0.7rem;"></span>
+        <h3 id="fcFront" style="margin:0 0 0.6rem;color:var(--text-heading);font-size:1.25rem;"></h3>
+        <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">👆 點擊卡片翻面查看【必引原文】與考場用法</p>
+      </div>
+      <div class="fc-face fc-back">
+        <p id="fcQuote" style="margin:0 0 0.7rem;font-weight:700;font-size:1.02rem;line-height:1.7;"></p>
+        <p id="fcNote" style="margin:0;color:var(--text-muted);font-size:0.92rem;"></p>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:center;gap:0.8rem;margin-top:1rem;">
+    <button class="pill" onclick="moveG5(-1)">← 上一張</button>
+    <button class="pill" onclick="moveG5(1)">下一張 →</button>
+  </div>
+</section>
+
+  <!-- PAGE_PAGER_START -->
+<div class="section-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;padding:1.1rem 1.4rem;">
+  <a class="toggle-btn" style="text-decoration:none;" href="fables.html">← 上一頁：🏮 研究所概念寓言館</a>
+  <a class="toggle-btn" style="text-decoration:none;" href="podcast.html">下一頁：🎧 深夜溫習 Podcast →</a>
+</div>
+<!-- PAGE_PAGER_END -->
+
+  </main>
+
+  <button id="backTop" class="back-top" title="回到頂部" aria-label="回到頂部">↑</button>
+  <footer class="site-footer">
+    CHLL 2212A 古文獻學概論（梁德華博士）｜2026 期終 Open Book 考試專屬溫習網站
+  </footer>
+  <script>
+(function() {
+  const savedTheme = localStorage.getItem('chll2212_theme') || 'starry';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+
+  function updateThemeBtn() {
+    const btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    const cur = document.documentElement.getAttribute('data-theme');
+    btn.textContent = cur === 'starry' ? '📜 切換米白書卷' : '🌌 切換深藍星空';
+  }
+
+  function initStarfield() {
+    if (!document.getElementById('skyBackdrop')) {
+      const bg = document.createElement('div');
+      bg.id = 'skyBackdrop';
+      document.body.prepend(bg);
+    }
+    let canvas = document.getElementById('starCanvas');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.id = 'starCanvas';
+      document.body.prepend(canvas);
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let stars = [];
+    let meteors = [];
+
+    function resize() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = Math.max(140, Math.min(240, Math.floor((w * h) / 6500)));
+      const palette = ['#ffffff', '#ffffff', '#e0f2fe', '#dbeafe', '#fef3c7'];
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.55,
+        baseAlpha: Math.random() * 0.55 + 0.4,
+        speed: Math.random() * 0.022 + 0.008,
+        phase: Math.random() * Math.PI * 2,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        bright: Math.random() > 0.84
+      }));
+    }
+
+    function spawnMeteor() {
+      if (meteors.length >= 2) return;
+      meteors.push({
+        x: Math.random() * w * 0.8 + w * 0.1,
+        y: Math.random() * h * 0.35,
+        len: Math.random() * 90 + 60,
+        vx: -(Math.random() * 6 + 6),
+        vy: Math.random() * 3.5 + 2.5,
+        alpha: 1
+      });
+    }
+
+    let frame = 0;
+    function draw() {
+      frame++;
+      const isStarry = document.documentElement.getAttribute('data-theme') !== 'paper';
+      if (isStarry) {
+        ctx.clearRect(0, 0, w, h);
+
+        // Soft glowing stars
+        for (const s of stars) {
+          const twinkle = 0.5 + 0.5 * Math.sin(frame * s.speed + s.phase);
+          const alpha = Math.min(1, s.baseAlpha * (0.55 + 0.55 * twinkle));
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (s.bright) {
+            ctx.globalAlpha = alpha * 0.32;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r * 3.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Occasional gentle shooting star
+        if (Math.random() < 0.0045) spawnMeteor();
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 8, m.y - m.vy * 8);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${m.alpha})`);
+          grad.addColorStop(1, 'rgba(124, 196, 255, 0)');
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m.x - m.vx * 8, m.y - m.vy * 8);
+          ctx.stroke();
+          m.x += m.vx;
+          m.y += m.vy;
+          m.alpha -= 0.018;
+          if (m.alpha <= 0 || m.x < -100 || m.y > h + 100) meteors.splice(i, 1);
+        }
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    draw();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initStarfield();
+    updateThemeBtn();
+
+    const btn = document.getElementById('themeToggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const next = cur === 'starry' ? 'paper' : 'starry';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('chll2212_theme', next);
+        updateThemeBtn();
+      });
+    }
+
+    const topBtn = document.getElementById('backTop');
+    if (topBtn) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 320) topBtn.classList.add('show');
+        else topBtn.classList.remove('show');
+      });
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    document.querySelectorAll('[data-toggle-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-toggle-target'));
+        if (!target) return;
+        const isOpen = target.classList.toggle('open');
+        const openTxt = btn.getAttribute('data-open-text') || '🔼 收起內容';
+        const closeTxt = btn.getAttribute('data-close-text') || '🔽 展開內容';
+        btn.textContent = isOpen ? openTxt : closeTxt;
+      });
+    });
+  });
+})();
+
+</script>
+  <script>
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Tab switching
+document.querySelectorAll('#gameTabs .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#gameTabs .pill').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.game).classList.add('active');
+  });
+});
+
+// ================== GAME 1: 古籍急診室 ==================
+const g1Data = [
+  {
+    q: "【病例 1】《呂氏春秋‧察傳》載有人讀史記曰「晉師三豕涉河」，子夏據字形文義斷定當作「晉師己亥涉河」。這屬於哪種錯訛？",
+    ans: "訛（形近致誤）",
+    opts: ["訛（形近致誤）", "脫（漏字）", "衍（羨文）", "倒（倒文）"],
+    exp: "「己」與「三」相近、「豕」與「亥」相似，屬於典型的「訛」（形近誤字）。"
+  },
+  {
+    q: "【病例 2】王念孫校《淮南子‧人間》「家富良馬」，據諸類書引文證與「家富」相對，當作「家富馬良」。這屬於哪種錯訛？",
+    ans: "倒（倒文，須乙正）",
+    opts: ["倒（倒文，須乙正）", "訛（音近致誤）", "脫（脫簡）", "衍（涉下文而衍）"],
+    exp: "「良馬」二字位置顛倒，糾正顛倒稱「乙正」或「乙轉」。"
+  },
+  {
+    q: "【病例 3】王念孫校《漢書‧賈誼傳》「為官名悉更，奏之」，據《史記》證當作「為官名，悉更秦之法」。這屬於哪種錯訛？",
+    ans: "兩重錯誤：既訛且脫（秦訛為奏，又脫法字）",
+    opts: ["兩重錯誤：既訛且脫（秦訛為奏，又脫法字）", "單純衍文（衍奏字）", "單純倒文（更奏互倒）", "注文誤入正文"],
+    exp: "「秦」形訛作「奏」，句末又脫「法」字，屬「既訛且脫」兩重錯誤。"
+  },
+  {
+    q: "【病例 4】梁德華校荀悅《漢紀》「令兩女子洗足」，結合《漢書》「使兩女子洗」及《論衡》「洗，去足垢」，證「足」字乃後人妄加。這屬於哪種錯訛？",
+    ans: "衍（臆加而衍／羨文）",
+    opts: ["衍（臆加而衍／羨文）", "脫（漏字）", "訛（形近致誤）", "倒（錯簡）"],
+    exp: "漢代「洗」字本有洗足之義，後人不明古義而妄加「足」字，屬「衍文」。"
+  },
+  {
+    q: "【病例 5】清乾隆武英殿本《後漢書‧郭太傳》將唐李賢雙行注文「初太始至南州…」誤排作正文。清代錢大昕如何最終鐵案坐實？",
+    ans: "以明嘉靖汪文盛刻本與殿本「對校」",
+    opts: ["以明嘉靖汪文盛刻本與殿本「對校」", "僅憑主觀猜測「理校」", "翻查《太平御覽》「他校」", "根據出土竹簡「二重證據」"],
+    exp: "錢大昕先用本校／理校提出「四疑」，最終得見明嘉靖汪文盛善本「對校」，坐實該段確係注文。"
+  },
+  {
+    q: "【病例 6】聞一多《離騷校補》見「時亦猶其未央」，舉《離騷》自身四處「其猶未」句式及王逸注，乙正為「其猶未央」。這運用了陳垣哪一種校法？",
+    ans: "本校法（以本書前後互證）",
+    opts: ["本校法（以本書前後互證）", "對校法（機械死校）", "他校法（以他書校本書）", "理校法（避諱推理）"],
+    exp: "在同一部《離騷》內部尋找文法通例與注文互證，正是「本校法」典範。"
+  },
+  {
+    q: "【病例 7】張元濟以南宋紹興刻本與明嘉靖聞人詮刻本《舊唐書‧李白傳》逐字比讀，發現明本脫去 26 字。這屬於陳垣哪一種校法？",
+    ans: "對校法（以同書祖本或別本對讀）",
+    opts: ["對校法（以同書祖本或別本對讀）", "本校法（上下文互證）", "他校法（以類書校史書）", "理校法（綜合考證）"],
+    exp: "用同一部《舊唐書》的不同版本（宋本 vs 明本）直接對讀，即「對校法」。"
+  },
+  {
+    q: "【病例 8】清初閻若璩因《漢書》孔安國獻書與《史記》孔安國「蚤卒」矛盾，讀荀悅《漢紀》「孔安國家獻之」，遂補上《漢書》脫去的「家」字。這是哪種校法？",
+    ans: "他校法（以他書校本書）",
+    opts: ["他校法（以他書校本書）", "對校法（同書異本對讀）", "本校法（目錄正文互校）", "死校法（只校異同）"],
+    exp: "用另一部書（荀悅《漢紀》）去校正《漢書》的脫文，屬於「他校法」。"
+  },
+  {
+    q: "【病例 9】陳垣考《南史‧隱逸傳》「陶潛字淵明。或云深明」，指出唐人避高祖李淵諱改「淵」為「深」，後人回改顛倒致誤。這種結合歷史避諱知識的推理屬於？",
+    ans: "理校法（最高妙亦最危險）",
+    opts: ["理校法（最高妙亦最危險）", "對校法（機械法）", "本校法（韻例互證）", "輯佚法（恢復舊典）"],
+    exp: "結合唐代避諱歷史文化知識分析致誤原因，正是陳垣所論「最高妙亦最危險」的理校法。"
+  },
+  {
+    q: "【病例 10】王念孫校《淮南子‧人間》「糧食匱乏，大夫病」（2025/26 真題），指今本「乏」字乃高誘注誤入正文，而今本「大夫病」與《御覽》「武夫病」則各脫一字。原文當作？",
+    ans: "「糧食匱，武大夫病」（高注誤入致衍＋臆刪致脫）",
+    opts: ["「糧食匱，武大夫病」（高注誤入致衍＋臆刪致脫）", "「糧食乏，士大夫病」", "「糧食匱乏，武夫病」", "「糧食盡，大夫病」"],
+    exp: "《淮南子》通謂「士」為「武」，原句作「糧食匱，武大夫病」；今本與《御覽》因不解「武大夫」各刪一字！"
+  }
+];
+let g1List = [], g1Idx = 0, g1Score = 0;
+function initG1() {
+  g1List = shuffle(g1Data);
+  g1Idx = 0; g1Score = 0;
+  renderG1();
+}
+function renderG1() {
+  const item = g1List[g1Idx];
+  document.getElementById('g1Prog').textContent = `第 ${g1Idx + 1} / ${g1List.length} 題`;
+  document.getElementById('g1Score').textContent = `得分：${g1Score}`;
+  document.getElementById('g1Prompt').textContent = item.q;
+  document.getElementById('g1Feedback').style.display = 'none';
+  document.getElementById('g1Next').style.display = 'none';
+  const box = document.getElementById('g1Opts');
+  box.innerHTML = '';
+  shuffle(item.opts).forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = opt;
+    b.onclick = () => {
+      box.querySelectorAll('button').forEach(x => {
+        x.disabled = true;
+        if (x.textContent === item.ans) x.classList.add('correct');
+      });
+      const fb = document.getElementById('g1Feedback');
+      if (opt === item.ans) {
+        g1Score++;
+        fb.innerHTML = `<strong>✅ 診斷正確！</strong> ${item.exp}`;
+      } else {
+        b.classList.add('wrong');
+        fb.innerHTML = `<strong>❌ 診斷有誤（正確答案：${item.ans}）</strong><br>${item.exp}`;
+      }
+      document.getElementById('g1Score').textContent = `得分：${g1Score}`;
+      fb.style.display = 'block';
+      const nxt = document.getElementById('g1Next');
+      nxt.textContent = g1Idx + 1 < g1List.length ? '下一位病人 →' : `🎉 完成急診！（總分 ${g1Score}/${g1List.length}）再玩一次`;
+      nxt.style.display = 'inline-flex';
+    };
+    box.appendChild(b);
+  });
+}
+function nextG1() {
+  if (g1Idx + 1 < g1List.length) { g1Idx++; renderG1(); }
+  else initG1();
+}
+
+// ================== GAME 2: 文獻名家配對王 ==================
+const g2Levels = [
+  [
+    ["馬端臨《文獻通考》", "「獻」轉向奏疏評論等書面材料（文獻詞義縮小轉折）"],
+    ["杜澤遜《文獻學概要》", "「文獻學是打開文獻庫的鎖匙」；文獻形成分著、述、編、譯"],
+    ["王鳴盛《十七史商榷》", "「目錄之學，學中第一緊要事；目錄明，方可讀書」"],
+    ["東晉‧李充", "重編《晉元帝書目》，互換乙丙部確立經史子集四部次序"],
+    ["余嘉錫《目錄學發微》", "提出庋藏「分屋列架」現實需要；傳統目錄學在「辨章學術」"]
+  ],
+  [
+    ["清‧張之洞《輶軒語》", "提出「善本三義」（足本、精本、舊本）及《書目答問》五分法"],
+    ["元‧李恕《五經旁訓》", "梁德華親赴台灣國圖與故宮調閱原書，修正《善本書目》張冠李戴"],
+    ["張愛玲〈第一爐香〉", "「觸耳驚心→觸目驚心→刺耳驚心」證明現代文學亦有版本變異"],
+    ["王念孫《讀書雜志》", "清代校勘學第一流作品，善用類書而不盲從，總結62種誤例"],
+    ["陳垣《校勘學釋例》", "以沈刻《元典章》為反面教材，系統提出「校法四例」"]
+  ],
+  [
+    ["魏文帝《皇覽》", "中國古代類書之祖（割裂古書分隸門目）"],
+    ["唐‧徐堅《初學記》", "每目分「敘事、事對、詩文」；引《周易》「坼」證阮元校勘"],
+    ["北宋《冊府元龜》", "輯歷代君臣事跡、不注出處；陳垣據之補《魏書‧樂志》缺頁"],
+    ["王國維《古史新證》", "提出「二重證據法」（地下新材料與紙上材料互相釋證）"],
+    ["日本‧太田辰夫", "將古典文獻劃分為「同時資料」與「後時資料」"]
+  ],
+  [
+    ["南宋左圭《百川學海》", "真正「綜合性叢書之祖」（收書豐富未經刪削）"],
+    ["民國張元濟《四部叢刊》", "現代石印直接影印宋元明善本，〈刊行啟〉列舉「七善」"],
+    ["隋‧牛弘", "〈請開獻書之路表〉總結隋前古籍「五厄」（胡應麟補成十厄）"],
+    ["東漢鄭玄＆唐孔穎達", "集大成性質書籍出現，導致前代數十百家經學舊注盡廢失傳"],
+    ["清‧嚴可均", "輯《全上古三代秦漢三國六朝文》成就最大，卻誤割裂劉向《別錄》"]
+  ]
+];
+let curG2Lvl = 0, selL = null, selR = null, matchedCnt = 0;
+function loadG2(lvl, btnEl) {
+  curG2Lvl = lvl; selL = null; selR = null; matchedCnt = 0;
+  if (btnEl) {
+    document.querySelectorAll('#g2Levels .pill').forEach(x => x.classList.remove('active'));
+    btnEl.classList.add('active');
+  }
+  const pairs = g2Levels[lvl];
+  document.getElementById('g2Status').textContent = `已配對：0 / ${pairs.length}`;
+  document.getElementById('g2Msg').style.display = 'none';
+  const leftDiv = document.getElementById('g2Left');
+  const rightDiv = document.getElementById('g2Right');
+  leftDiv.innerHTML = ''; rightDiv.innerHTML = '';
+
+  const leftItems = shuffle(pairs.map((p, i) => ({ id: i, text: p[0] })));
+  const rightItems = shuffle(pairs.map((p, i) => ({ id: i, text: p[1] })));
+
+  leftItems.forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'match-card';
+    d.textContent = item.text;
+    d.dataset.id = item.id;
+    d.onclick = () => selectG2('L', d);
+    leftDiv.appendChild(d);
+  });
+  rightItems.forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'match-card';
+    d.textContent = item.text;
+    d.dataset.id = item.id;
+    d.onclick = () => selectG2('R', d);
+    rightDiv.appendChild(d);
+  });
+}
+function selectG2(side, el) {
+  if (el.classList.contains('matched')) return;
+  if (side === 'L') {
+    document.querySelectorAll('#g2Left .match-card').forEach(x => x.classList.remove('selected'));
+    el.classList.add('selected'); selL = el;
+  } else {
+    document.querySelectorAll('#g2Right .match-card').forEach(x => x.classList.remove('selected'));
+    el.classList.add('selected'); selR = el;
+  }
+  if (selL && selR) {
+    if (selL.dataset.id === selR.dataset.id) {
+      selL.classList.remove('selected'); selR.classList.remove('selected');
+      selL.classList.add('matched'); selR.classList.add('matched');
+      matchedCnt++;
+      document.getElementById('g2Status').textContent = `已配對：${matchedCnt} / 5`;
+      if (matchedCnt === 5) {
+        const msg = document.getElementById('g2Msg');
+        msg.innerHTML = '<strong>🎉 完美通關！</strong> 這 5 組核心名家與貢獻你已經全部掌握了！快去挑戰下一關吧！';
+        msg.style.display = 'block';
+      }
+    } else {
+      const a = selL, b = selR;
+      a.classList.add('shake'); b.classList.add('shake');
+      setTimeout(() => { a.classList.remove('shake','selected'); b.classList.remove('shake','selected'); }, 450);
+    }
+    selL = null; selR = null;
+  }
+}
+
+// ================== GAME 3: 善本鑑定師 ==================
+const g3Data = [
+  { q: "清代《佩文韻府》按韻編排，看起來像字書，所以它在古文獻學中應歸類為「辭書／字書」，而非「類書」。", isTrue: false, exp: "陷阱！《佩文韻府》編輯目的不是歸納釋義，而是彙集詞藻、重心在摘句，仍屬「音系類書」。" },
+  { q: "《藝文類聚》引東漢《四民月令》記載七夕向河鼓織女祈請，可作為牛郎織女傳說始於東漢的鐵證。", isTrue: false, exp: "陷阱！這是類書「轉引致誤」經典案例：該段實為西晉周處《風土記》注文竄入《四民月令》下。" },
+  { q: "《漢書‧藝文志》批評雜家「及蕩者為之，則漫羨而無所歸心」，這句話針對的是雜家的「末流弊病」，而非雜家本身沒有中心思想。", isTrue: true, exp: "正確！《漢志》論儒、道、陰陽各家文末皆批末流，馮友蘭誤將此句當作雜家本質。" },
+  { q: "南宋俞鼎孫《儒學警悟》（1202）雖然年代早於左圭《百川學海》（1273），但因所收六書皆入子部，實非「綜合性叢書之祖」。", isTrue: true, exp: "正確！真正「綜合性叢書之祖」為南宋左圭《百川學海》（收書豐富且未經刪削）。" },
+  { q: "陳垣「校法四例」中，理校法因結合義理、音韻與歷史推理，是最安全、最沒有風險的校勘方法。", isTrue: false, exp: "陷阱！陳垣明確警示理校法「最高妙者此法，最危險者亦此法」，最穩當安全的是「對校法」。" },
+  { q: "清代《四庫全書》雖大規模禁毀書籍，但對收錄進去的古書原文則完全照抄，沒有進行政治刪改。", isTrue: false, exp: "陷阱！《四庫》肆意刪改古書原文，如岳飛〈滿江紅〉「胡虜肉」在書內竟出現三種不同改本，遭魯迅痛批。" },
+  { q: "郭店楚簡《老子》甲本並無今本「絕仁棄義」四字，證明先秦老子並不全然否定儒家仁義。", isTrue: true, exp: "正確！郭店甲本作「絕智棄辯…絕偽棄慮」，還原了《老子》早期思想面貌。" },
+  { q: "古代典籍的「善本」就是指紙張雪白、版面嶄新、沒有任何舊人塗寫批注的新印本。", isTrue: false, exp: "陷阱！張之洞明言「善本非紙白版新之謂」，而重足本、精本、舊本；名家批校本更是「三性九條」極珍貴的善本。" },
+  { q: "日本蓬左文庫收藏的「朝鮮活字本」南宋李壁注《王荊文公詩》，保留了比中國通行本多至一倍的原注。", isTrue: true, exp: "正確！中國現存刻本經劉辰翁刪節，賴域外漢籍朝鮮活字本保存未刪節宋刻原貌。" },
+  { q: "東漢鄭玄遍注群經、唐太宗命孔穎達撰《五經正義》等集大成著作的出現，直接導致前代數十百家古注本失傳。", isTrue: true, exp: "正確！這是第九講特別強調的古書散佚「學術原因」，寫進論文非常加分！" },
+  { q: "清代嚴可均《全上古三代秦漢三國六朝文》成就極高，在輯錄西漢劉向《別錄》時處理得天衣無縫、毫無失察。", isTrue: false, exp: "陷阱！嚴可均把劉向九篇完整「書錄」（卷37）與《別錄》（卷38）割裂分輯，屬於「同書異名」的嚴重失察。" },
+  { q: "免費古籍網站「中國哲學書電子化計劃」（ctext.org）文字非常準確，可直接複製引用而不必核對原書圖像。", isTrue: false, exp: "陷阱！第八講 PPT 明確提醒 ctext 錯別字多，難以直接使用，必須核對原文掃描圖像。" }
+];
+let g3List = [], g3Idx = 0, g3Right = 0, g3Done = 0;
+function initG3() {
+  g3List = shuffle(g3Data); g3Idx = 0; g3Right = 0; g3Done = 0;
+  renderG3();
+}
+function renderG3() {
+  const item = g3List[g3Idx];
+  document.getElementById('g3Prog').textContent = `第 ${g3Idx + 1} / ${g3List.length} 題`;
+  document.getElementById('g3Score').textContent = `鑑定準確率：${g3Right} / ${g3Done}`;
+  document.getElementById('g3Prompt').textContent = `「${item.q}」`;
+  document.getElementById('g3Feedback').style.display = 'none';
+  document.getElementById('g3Next').style.display = 'none';
+  document.getElementById('g3TrueBtn').disabled = false;
+  document.getElementById('g3FalseBtn').disabled = false;
+}
+function answerG3(choice) {
+  const item = g3List[g3Idx];
+  document.getElementById('g3TrueBtn').disabled = true;
+  document.getElementById('g3FalseBtn').disabled = true;
+  g3Done++;
+  const fb = document.getElementById('g3Feedback');
+  if (choice === item.isTrue) {
+    g3Right++;
+    fb.innerHTML = `<strong>🎯 鑑定精準！</strong> ${item.exp}`;
+  } else {
+    fb.innerHTML = `<strong>💥 踩中陷阱！</strong> ${item.exp}`;
+  }
+  document.getElementById('g3Score').textContent = `鑑定準確率：${g3Right} / ${g3Done}`;
+  fb.style.display = 'block';
+  const nxt = document.getElementById('g3Next');
+  nxt.textContent = g3Idx + 1 < g3List.length ? '下一件藏品 →' : `🎉 鑑定完畢！（${g3Right}/${g3List.length}）再玩一次`;
+  nxt.style.display = 'inline-flex';
+}
+function nextG3() {
+  if (g3Idx + 1 < g3List.length) { g3Idx++; renderG3(); }
+  else initG3();
+}
+
+// ================== GAME 4: 古代圖書分類員 ==================
+const g4Data = [
+  { q: "請將司馬遷《史記》放入【西漢《七略》／《漢書‧藝文志》】的正確部類：", ans: "六藝略‧春秋類（此時史部尚未獨立）", opts: ["六藝略‧春秋類（此時史部尚未獨立）", "史部‧正史類", "諸子略‧雜家類", "丙部‧史記類"], exp: "西漢時史書尚少，附庸於六藝略《春秋》之下；直至西晉荀勖才首次獨立為丙部。" },
+  { q: "請將《東方朔》二十篇（多為賦作）放入【《漢書‧藝文志》】中班固實際歸入的部類：", ans: "諸子略‧雜家類", opts: ["諸子略‧雜家類", "詩賦略‧雜賦", "六藝略‧小學", "集部‧別集類"], exp: "余嘉錫指除東方朔其學偏雜外，亦反映班固庋藏分屋列架須顧及卷帙多寡的現實考慮。" },
+  { q: "請將佛教人物傳記《高僧傳》放入【唐初《隋書‧經籍志》】實際著錄的部類：", ans: "子部‧雜家類", opts: ["子部‧雜家類", "史部‧雜傳類", "集部‧總集類", "經部‧小學類"], exp: "《隋志》出於現實需要將筆記、類書甚至佛道著作《高僧傳》全塞進子部雜家類，令雜家變質為「駁雜」。" },
+  { q: "請將先秦《墨子》、《公孫龍子》、《鬼谷子》放入【清代《四庫全書總目》】的正確部類：", ans: "子部‧雜家類（因傳世書寥寥併入雜家）", opts: ["子部‧雜家類（因傳世書寥寥併入雜家）", "子部‧墨家／名家／縱橫家各自獨立", "經部‧五經總義類", "集部‧詩文評類"], exp: "《四庫》從黃虞稷《千頃堂書目》，見墨、名、縱橫傳世書太少，遂全併入子部雜家。" },
+  { q: "請將《孫子兵法》放入【西漢《七略》】的正確大類：", ans: "兵書略（獨立為六大類之一）", opts: ["兵書略（獨立為六大類之一）", "諸子略‧兵家", "子部‧兵家類", "史部‧政書類"], exp: "《七略》將兵書、數術、方技各自獨立成略；直到魏晉四分法才全部合併進「子部」。" },
+  { q: "請將《漢魏叢書》放入【清末張之洞《書目答問》】的正確部類：", ans: "叢書部（別立第五部，成五分法）", opts: ["叢書部（別立第五部，成五分法）", "子部‧雜家類‧雜編之屬", "集部‧總集類", "史部‧目錄類"], exp: "清代《四庫》將叢書入子部雜家雜編；清末張之洞《書目答問》首次別立「叢書部」，成經史子集叢五分法。" },
+  { q: "請將宋代大量出現的詩話、詞話系統著作放入【宋代以後】新設的專屬類目：", ans: "文史類 → 詩文評類（集部）", opts: ["文史類 → 詩文評類（集部）", "子部‧小說家類", "經部‧詩類", "史部‧史評類"], exp: "朱自清舉例：詩文評著作至宋代另立「文史類」（後變「詩文評類」），標誌該學科獲得獨立地位。" },
+  { q: "請將《太平御覽》、《藝文類聚》放入【清代《四庫全書總目》】的正確部類：", ans: "子部‧類書類", opts: ["子部‧類書類", "史部‧目錄類", "經部‧小學類", "集部‧總集類"], exp: "《四庫》子部十四類中，將譜錄、雜家、類書、小說歸為「旁資參考者四家」。" },
+  { q: "在【西晉荀勖《晉中經簿》】中，「史記、舊事、皇覽簿、雜事」排在哪一部？", ans: "丙部（第三位；東晉李充才升至乙部）", opts: ["丙部（第三位；東晉李充才升至乙部）", "乙部（第二位）", "甲部（第一位）", "丁部（第四位）"], exp: "西晉荀勖排史書在丙部、子書在乙部；東晉李充將乙、丙互換，才定型為經、史、子、集次序。" },
+  { q: "在【清代《四庫全書總目‧子部總敘》】中，紀昀將「釋家、道家」排在十四類的哪個位置？", ans: "最末兩位（「二氏，外學也，終焉」）", opts: ["最末兩位（「二氏，外學也，終焉」）", "最前兩位（與儒家並列）", "中間位置（排在農家醫家之前）", "歸入集部楚辭類"], exp: "紀昀為彰顯儒家治世與民生實用，將儒兵法農醫天文排最前，釋道二氏斥為外學置於篇末。" }
+];
+let g4List = [], g4Idx = 0, g4Score = 0;
+function initG4() {
+  g4List = shuffle(g4Data); g4Idx = 0; g4Score = 0;
+  renderG4();
+}
+function renderG4() {
+  const item = g4List[g4Idx];
+  document.getElementById('g4Prog').textContent = `第 ${g4Idx + 1} / ${g4List.length} 本`;
+  document.getElementById('g4Score').textContent = `得分：${g4Score}`;
+  document.getElementById('g4Prompt').textContent = item.q;
+  document.getElementById('g4Feedback').style.display = 'none';
+  document.getElementById('g4Next').style.display = 'none';
+  const box = document.getElementById('g4Opts');
+  box.innerHTML = '';
+  shuffle(item.opts).forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = opt;
+    b.onclick = () => {
+      box.querySelectorAll('button').forEach(x => {
+        x.disabled = true;
+        if (x.textContent === item.ans) x.classList.add('correct');
+      });
+      const fb = document.getElementById('g4Feedback');
+      if (opt === item.ans) {
+        g4Score++;
+        fb.innerHTML = `<strong>✅ 上架正確！</strong> ${item.exp}`;
+      } else {
+        b.classList.add('wrong');
+        fb.innerHTML = `<strong>❌ 放錯書架了（應入：${item.ans}）</strong><br>${item.exp}`;
+      }
+      document.getElementById('g4Score').textContent = `得分：${g4Score}`;
+      fb.style.display = 'block';
+      const nxt = document.getElementById('g4Next');
+      nxt.textContent = g4Idx + 1 < g4List.length ? '下一本書 →' : `🎉 書庫整理完畢！（${g4Score}/${g4List.length}）再玩一次`;
+      nxt.style.display = 'inline-flex';
+    };
+    box.appendChild(b);
+  });
+}
+function nextG4() {
+  if (g4Idx + 1 < g4List.length) { g4Idx++; renderG4(); }
+  else initG4();
+}
+
+// ================== GAME 5: 必引原文翻翻卡 ==================
+const g5Data = [
+  { tag: "第一講・文獻原義", front: "《論語‧八佾》孔子論「文獻」最早出處", quote: "「夏禮，吾能言之，杞不足徵也。殷禮，吾能言之，宋不足徵也。文獻不足故也。足，則吾能徵之矣。」", note: "用法：破題必引！配朱熹「文，典籍也；獻，賢也」說明文獻由「書＋人」縮小為專指書。" },
+  { tag: "第一講・文獻學定義", front: "杜澤遜《文獻學概要》最經典金句", quote: "「一句話，文獻學是通向文獻寶庫的門徑，是打開文獻庫的鎖匙。」", note: "用法：寫任何文獻學總論或三學關聯題的開頭破題萬用句。" },
+  { tag: "第二講・目錄重要性", front: "清‧王鳴盛《十七史商榷》論目錄學", quote: "「目錄之學，學中第一緊要事，必從此問塗，方能得其門而入。」／「目錄明，方可讀書，不明，終是亂讀。」", note: "用法：凡考目錄學重要性、體制與作用必引！" },
+  { tag: "第二講・目錄宗旨", front: "宋‧鄭樵《通志‧校讎略》論圖書分類兩大目的", quote: "「即類求書，因書究學。」／「類例既分，學術自明。」", note: "用法：說明分類既便查找，又能總結學術源流（「辨章學術，考鏡源流」）。" },
+  { tag: "第二講・庋藏現實需要", front: "余嘉錫《目錄學發微》論古籍分類之現實需要", quote: "「若書則除目錄之外，別有物在。其庋藏也，分屋列架，故各類相較，不能過多，亦不能過少……於簡篇卷帙之多寡，亦須顧及。」", note: "用法：2025/26 頭號大題核心引文！配《漢志》收東方朔賦論證。" },
+  { tag: "第三講・雜家定義", front: "《漢書‧藝文志‧諸子略》雜家小序原文", quote: "「雜家者流，蓋出於議官。兼儒、墨，合名、法，知國體之有此，見王治之無不貫，此其所長也。及蕩者為之，則漫羨而無所歸心。」", note: "用法：寫雜家專題必抄！特別點明「蕩者」僅指末流弊病，非雜家本質。" },
+  { tag: "第四講・善本定義", front: "清‧張之洞《輶軒語》「善本三義」", quote: "「善本非紙白版新之謂……善本之義有三：一、足本（無闕卷，未刪削）；二、精本（精校、精注）；三、舊本（舊刻、舊鈔）。」", note: "用法：考版本與善本必引，再銜接當代《中國古籍善本書目》「三性九條」。" },
+  { tag: "第四講・域外漢籍", front: "1752 年日本崇文堂重刻《漢隸字源》序", quote: "「原本微有可疑，亦弗妄加一毫私意以增損之，具有其舊，他日重考。」", note: "用法：證明域外漢籍刻家翻刻態度嚴肅、不妄改底本之高文獻價值。" },
+  { tag: "第五講・理校警示", front: "陳垣《校勘學釋例》評論「理校法」金句", quote: "「遇無古本可據，或數本互異，而無所適從之時，則須用此法……故最高妙者此法，最危險者亦此法。」", note: "用法：凡考校勘學、校法四例或現場分析校勘原文，必引此句展現思辨深度！" },
+  { tag: "第六講・類書不可盡恃", front: "近代劉文典《三餘札記》警示引用類書校勘", quote: "「然類書引文，實不可盡恃，往往有數書所引文句相同，猶未可據以訂正者，蓋最初一書有誤，後代諸書亦隨之而誤也。」", note: "用法：寫類書校勘弊病／四大陷阱的黃金過渡句！" },
+  { tag: "第七講・預流說", front: "陳寅恪〈陳垣燉煌劫餘錄序〉「預流」說", quote: "「一時代之學術，必有其新材料與新問題。取用此材料，以研求問題，則為此時代學術之新潮流。得預於此潮流者，謂之預流。」", note: "用法：寫出土文獻題目的最強氣勢開頭！" },
+  { tag: "第七講・二重證據法", front: "王國維《古史新證》「二重證據法」原文", quote: "「吾輩生於今日，幸於紙上之材料外，更得地下之新材料。由此種材料，我輩固得據以補正紙上之材料，亦得證明古書之某部分全為實錄。」", note: "用法：出土文獻必引核心理論，配郭店《老子》、《利簋》等實例。" },
+  { tag: "第八講・批評四庫刪改", front: "魯迅《且介亭雜文‧病後雜談之餘》評《四庫全書》", quote: "「全毀，抽毀，剜去之類也且不說，最陰險的是刪改了古書的內容……使天下士子閱讀，永不會覺得我們中國的作者裡面，也曾經有過很有些骨氣的人。」", note: "用法：比較《四庫全書》與《四部叢刊》時的滿分亮點引文（配岳飛〈滿江紅〉三改）！" },
+  { tag: "第九講・集大成致散佚", front: "清末皮錫瑞論東漢鄭玄遍注群經致舊說亡佚", quote: "「鄭《易注》行而施、孟、梁丘、京之《易》不行；鄭《書注》行而歐陽大小夏侯之《書》不行；鄭《詩箋》行而魯、齊、韓之《詩》不行。」", note: "用法：答古書散佚「特別學術原因」必引，再配唐孔穎達《五經正義》！" },
+  { tag: "第九講・類書輯佚之功", front: "明‧胡應麟《少室山房類稿》讚宋初三大類書", quote: "「非《御覽》，西京以迄六代諸史乘煨燼矣；非《英華》，典午以迄三唐諸文賦煙埃矣；非《廣記》，汲冢以迄五朝諸小說烏有矣。」", note: "用法：寫類書與輯佚資料來源時的極佳文采引文！" }
+];
+let g5List = g5Data.slice(), g5Idx = 0, g5KnownSet = new Set();
+function renderG5() {
+  const card = document.getElementById('flashcard');
+  card.classList.remove('flipped');
+  const item = g5List[g5Idx];
+  document.getElementById('g5Prog').textContent = `第 ${g5Idx + 1} / ${g5List.length} 張`;
+  document.getElementById('g5Known').textContent = `已熟記：${g5KnownSet.size} / ${g5List.length}`;
+  document.getElementById('fcTag').textContent = item.tag + (g5KnownSet.has(item.front) ? ' ⭐已熟記' : '');
+  document.getElementById('fcFront').textContent = item.front;
+  document.getElementById('fcQuote').textContent = item.quote;
+  document.getElementById('fcNote').textContent = item.note;
+}
+function moveG5(step) {
+  g5Idx = (g5Idx + step + g5List.length) % g5List.length;
+  renderG5();
+}
+function shuffleG5() {
+  g5List = shuffle(g5List); g5Idx = 0; renderG5();
+}
+function markKnownG5() {
+  const key = g5List[g5Idx].front;
+  if (g5KnownSet.has(key)) g5KnownSet.delete(key);
+  else g5KnownSet.add(key);
+  renderG5();
+}
+
+// Initialize all 5 games on load
+document.addEventListener('DOMContentLoaded', () => {
+  initG1();
+  loadG2(0);
+  initG3();
+  initG4();
+  renderG5();
+});
+</script>
+</body>
+</html>
